@@ -1,4 +1,4 @@
-<!-- VERSION: v7.61-xoa-diem-danh -->
+<!-- VERSION: v7.62-giam-luot-doc -->
 <!-- v7.22 — Cẩm nang v2.2: trình xem nhận số vùng theo dữ liệu (không cố định 248) – liên kết số vùng, trang 'N vùng theo số', ô trang đầu; trang danh mục vùng ghi đúng là số trong sách xếp theo nhóm; kiểm tra file nạp: 248–400 vùng, số vùng liền mạch 1..N. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.21 — Cẩm nang v2.1: gom 'Vấn đề' và 'VĐ quan trọng' thành một mục 'VĐ' (trang VĐ theo nhóm / mục lục / A–Z gồm cả VĐ hay gặp; bộ phận có một mục 'VĐ ở bộ phận này'; tìm kiếm một loại 'VĐ'); thẻ VĐ có mục 'Chi tiết đầy đủ' (ct, mở sẵn khi vào thẳng thẻ); ô trang đầu 'VĐ' và 'Bộ phận A–Z'; kiểm tra file nạp thêm card.ct, nVdAll. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.20 — Cẩm nang v2.0: trang 'Bộ phận cơ thể (nam – nữ)' (#bp-az, lọc #bp-nam / #bp-nu) theo 13 vùng cơ thể; thẻ bộ phận kind 'b' (là gì Tây y · hay gặp · Trung y · vùng gần nhất trên máy · cân bằng · đi khám) cho bộ phận máy không có vùng riêng (dương vật, âm hộ, lưỡi, móng…); trang thẻ #bp-*; mục 'Bộ phận nhỏ xem ở vùng này' ở từng bộ phận; A–Z và tìm kiếm có bộ phận bổ sung; kiểm tra file nạp thêm db.bp/organ.bp/card.al. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
@@ -3127,12 +3127,27 @@ async function fsGet(docName){
   var s=await m.getDoc(m.doc(fbDb,'users',fbUser.uid,'data',docName));
   return s.exists()?s.data():null;
 }
-async function fsGetUser(uid,docName){
-  // QTV đọc 1 document dữ liệu của tài khoản khác (chỉ ĐỌC — Rules chặn ghi).
+// v7.62 — BỘ NHỚ TẠM ĐỌC DỮ LIỆU ĐỘI (giảm phí Firestore): tab Quản trị chạy 5 lượt quét toàn đội cùng lúc
+//   (Hiện diện, Duyệt dữ liệu, ID mới, Năng động, Không hoạt động) + Phân tích → trước đây đọc lại cùng 1 doc
+//   của mọi tài khoản nhiều lần, và đọc lại hết mỗi lần trang Quản trị vẽ lại. Nay: gom chung 1 lần đọc,
+//   giữ 10 phút (accounts 5 phút). Nút "Quét lại"/"🔄" xoá bộ nhớ tạm → đọc mới. Ghi của QTV tự xoá mục liên quan.
+var _rdCache={},RD_TTL=600000,RD_TTL_ACCTS=300000;
+function rdCacheClear(){_rdCache={};}
+function _rdGet(key,ttl,fresh,loader){
+  var c=_rdCache[key],now=Date.now();
+  if(!fresh&&c&&now-c.t<ttl)return c.p;
+  var p=loader();_rdCache[key]={t:now,p:p};
+  p.catch(function(){if(_rdCache[key]&&_rdCache[key].p===p)delete _rdCache[key];});
+  return p;
+}
+async function fsGetUser(uid,docName,fresh){
+  // QTV đọc 1 document dữ liệu của tài khoản khác (chỉ ĐỌC — Rules chặn ghi). fresh=true → bỏ qua bộ nhớ tạm.
   if(!fbDb||!fbUser||!uid)return null;
-  var m=await import(FB_STORE);
-  var s=await m.getDoc(m.doc(fbDb,'users',uid,'data',docName));
-  return s.exists()?s.data():null;
+  return _rdGet('u|'+uid+'|'+docName,RD_TTL,fresh,async function(){
+    var m=await import(FB_STORE);
+    var s=await m.getDoc(m.doc(fbDb,'users',uid,'data',docName));
+    return s.exists()?s.data():null;
+  });
 }
 async function fsSetUser(uid,docName,data){
   // QTV GHI 1 document dữ liệu CLB của tài khoản khác (chỉ location/clubs — Rules v6.7 isAdmin cho phép).
@@ -3140,6 +3155,7 @@ async function fsSetUser(uid,docName,data){
   if(!fbDb||!fbUser||!uid)throw new Error('no-fb');
   var m=await import(FB_STORE);
   data.updatedAt=new Date().toISOString();
+  delete _rdCache['u|'+uid+'|'+docName];
   await m.setDoc(m.doc(fbDb,'users',uid,'data',docName),data);
 }
 async function fsGetGlobal(docName){
@@ -3176,7 +3192,12 @@ function fmtDT(iso){
   try{var d=new Date(iso);if(isNaN(d.getTime()))return '—';var p=function(n){return (n<10?'0':'')+n;};
     return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}catch(e){return '—';}
 }
-async function fetchAccounts(){
+async function fetchAccounts(fresh){
+  // v7.62 — dùng chung 1 lần đọc cho mọi lượt quét (5 phút); trả BẢN SAO để nơi gọi lọc/sửa không ảnh hưởng nhau
+  var arr=await _rdGet('accounts',RD_TTL_ACCTS,fresh,_fetchAccountsRaw);
+  return arr.map(function(a){return Object.assign({},a);});
+}
+async function _fetchAccountsRaw(){
   if(!fbReady)await loadFirebase();
   var m=await import(FB_STORE);
   var snap=await m.getDocs(m.collection(fbDb,'accounts'));
@@ -3319,6 +3340,7 @@ function renderPresenceBox(){
 async function deleteAccountDoc(uid){ // QTV xoá bản ghi accounts/{uid} (v6.3)
   if(!fbReady)await loadFirebase();
   var m=await import(FB_STORE);
+  rdCacheClear(); // v7.62
   await m.deleteDoc(m.doc(fbDb,'accounts',uid));
 }
 async function deleteUserData(uid){ // QTV xoá toàn bộ dữ liệu users/{uid}/data/* (sơ đồ, thành viên, CLB, việc...) (v6.4)
@@ -3874,8 +3896,8 @@ async function mirrorPublicClubsFor(uid){
   if(!fbDb||!fbUser||!uid)return;
   try{
     var m=await import(FB_STORE);
-    var loc=await fsGetUser(uid,'location').catch(function(){return null;});
-    var ex=await fsGetUser(uid,'clubs').catch(function(){return null;});
+    var loc=await fsGetUser(uid,'location',true).catch(function(){return null;});
+    var ex=await fsGetUser(uid,'clubs',true).catch(function(){return null;});
     var prev=null;try{var ps=await m.getDoc(m.doc(fbDb,'publicClubs',uid));if(ps.exists())prev=ps.data();}catch(e){}
     var name=(prev&&prev.name)||'';
     await m.setDoc(m.doc(fbDb,'publicClubs',uid),{uid:uid,name:name,clubs:_pubClubArr(loc,ex,name),updatedAt:new Date().toISOString()},{merge:true}); // merge: giữ field 'health' (Kết quả SK)
@@ -5048,7 +5070,7 @@ function saveAdminClubEdit(){
     var _cur=_findClub(ed.uid,1,'')||{};f.photo=_cur.photo||'';f.rating=_cur.rating||null; // v6.22 — giữ ảnh/đánh giá khi QTV sửa
     job=fsSetUser(ed.uid,'location',f);
   }else{
-    job=fsGetUser(ed.uid,'clubs').then(function(d){
+    job=fsGetUser(ed.uid,'clubs',true).then(function(d){
       var list=(d&&d.list)?d.list.slice():[],found=false;
       list=list.map(function(c){
         if(c.id!==ed.id)return c;
@@ -5072,7 +5094,7 @@ function adminDelClub(uid,primary,id){
   if(primary){
     job=fsSetUser(uid,'location',{}); // xoá CLB chính = ghi rỗng → mất toạ độ → ẩn khỏi bản đồ/danh bạ
   }else{
-    job=fsGetUser(uid,'clubs').then(function(d){
+    job=fsGetUser(uid,'clubs',true).then(function(d){
       var list=(d&&d.list)?d.list.filter(function(c){return c.id!==id;}):[];
       return fsSetUser(uid,'clubs',{list:list});
     });
@@ -6025,8 +6047,11 @@ function watchLocalMirror(){
   }).catch(function(){});
 }
 // Gộp dữ liệu localmirror của 1 TÀI KHOẢN (doc cũ + mọi mảnh) → {kv,ts}. Dùng cho QTV xem/đồng bộ đội.
-async function fsGetUserMirror(uid){
+async function fsGetUserMirror(uid,fresh){
   if(!fbDb||!fbUser||!uid)return null;
+  return _rdGet('mirror|'+uid,RD_TTL,fresh,function(){return _fsGetUserMirrorRaw(uid);}); // v7.62 — bộ nhớ tạm 10 phút
+}
+async function _fsGetUserMirrorRaw(uid){
   var m=await import(FB_STORE);
   var kv={},ts='';
   try{var od=await m.getDoc(m.doc(fbDb,'users',uid,'data','localmirror'));if(od.exists()){var d=od.data()||{};if(d.kv)Object.keys(d.kv).forEach(function(k){kv[k]=d.kv[k];});if(d.ts&&d.ts>ts)ts=d.ts;}}catch(e){}
@@ -6345,7 +6370,7 @@ var _skPullAt=0,_skPulling=false;
 async function skPullDownline(force){
   if(!fbDb||!fbUser||(typeof viewOnlyMode!=='undefined'&&viewOnlyMode)||dreamMode||_skPulling)return;
   if(!treeNodes.length||!members.length)return;
-  if(!force&&Date.now()-_skPullAt<60000)return; // tối đa 1 lần/phút
+  if(!force&&Date.now()-_skPullAt<600000)return; // v7.62 — tối đa 1 lần/10 phút (đọc cả publicClubs)
   _skPulling=true;_skPullAt=Date.now();
   try{
     var m=await import(FB_STORE);
@@ -14173,9 +14198,9 @@ function renderAdminPage(){
     }
     el.innerHTML=h;
     compactAdminBoxes(); // v6.37 — gom nhóm + gấp/mở gọn gàng (trước các mount; id giữ nguyên)
-    if(accounts&&accounts.length)_presAccts=accounts; // v6.40 — hiện danh sách ngay từ dữ liệu vừa tải, snapshot real-time sẽ thay thế
+    if(accounts&&accounts.length&&!_presUnsub)_presAccts=accounts; // v7.62 đang nghe real-time thì giữ số liệu sống · v6.40 — hiện danh sách ngay từ dữ liệu vừa tải, snapshot real-time sẽ thay thế
     renderPresenceBox();
-    if(document.getElementById('presence-list'))watchPresence();else stopPresenceWatch(); // v6.36 — ai đang online (real-time)
+    if(document.getElementById('presence-list')){if(!_presUnsub)watchPresence();}else stopPresenceWatch(); // v7.62 — đang nghe rồi thì giữ, khỏi đọc lại cả accounts mỗi lần vẽ lại; // v6.36 — ai đang online (real-time)
     if(document.getElementById('teamsync-inbox'))mountTeamSync(); // v6.36 — dữ liệu đội chờ duyệt
     if(document.getElementById('newid-inbox'))mountNewIdInbox(); // v6.25 — tự quét ID mới toàn đội
     if(document.getElementById('nangdong-remind'))mountNangDongRemind(); // v6.27 — danh sách nhắc đóng Năng động
@@ -15192,7 +15217,7 @@ document.addEventListener('click',function(e){
   if(t){var _cov=document.getElementById(t.getAttribute('data-close-ov'));if(_cov)_cov.classList.remove('open');return;}
   if(e.target.id==='anpick-ov'||e.target.id==='bdpop-ov'){e.target.classList.remove('open');return;}
   t=e.target.closest('[data-ina]');
-  if(t){if(t.getAttribute('data-ina')==='rescan')mountInactiveRemind(true);else copyText(inactiveCopyText());return;}
+  if(t){if(t.getAttribute('data-ina')==='rescan'){rdCacheClear();mountInactiveRemind(true);}else copyText(inactiveCopyText());return;}
   t=e.target.closest('[data-an-pick]');
   if(t){openAnPick(t.getAttribute('data-an-pick'));return;}
   t=e.target.closest('[data-adm-report]'); // v7.33 — nút lớn đầu trang Quản trị
@@ -15311,13 +15336,13 @@ document.addEventListener('click',function(e){
     if(!_ndm){showToast('Hãy chọn Tháng đóng Năng động');return;}
     saveNangDong(_ndm,_ndy);renderNangDong();showToast('✓ Đã lưu tháng đóng Năng động');return;
   }
-  if(e.target.id==='btn-nd-rescan'){mountNangDongRemind();return;}
-  if(e.target.id==='btn-tsync-scan'){mountTeamSync();return;} // v6.36 — quét dữ liệu đội chờ duyệt
+  if(e.target.id==='btn-nd-rescan'){rdCacheClear();mountNangDongRemind();return;}
+  if(e.target.id==='btn-tsync-scan'){rdCacheClear();mountTeamSync();return;} // v6.36 — quét dữ liệu đội chờ duyệt
   t=e.target.closest('[data-ts-apply]');
   if(t){tsApply(t.getAttribute('data-ts-apply'));return;}
   t=e.target.closest('[data-ts-skip]');
   if(t){tsSkip(t.getAttribute('data-ts-skip'));return;}
-  if(e.target.id==='btn-newid-scan'){mountNewIdInbox();return;}
+  if(e.target.id==='btn-newid-scan'){rdCacheClear();mountNewIdInbox();return;}
   if(e.target.id==='btn-newid-readall'){var _ib=newidInbox();_ib.forEach(function(x){x.read=true;});_newidSave(NEWID_INBOX_KEY,_ib);renderNewIdInbox(false);return;}
   t=e.target.closest('[data-nid-read],[data-nid-unread],[data-nid-del]'); // v7.06 — từng thông báo
   if(t){
@@ -15735,7 +15760,7 @@ document.addEventListener('click',function(e){
 
   // Copy Firestore Rules
   if(e.target.id==='btn-copy-rules'){copyText(FIRESTORE_RULES);return;}
-  if(e.target.id==='btn-pb-sync'){showToast('⏳ Đang đồng bộ danh bạ SĐT tuyến trên…');pbSyncQtv(true);return;} // v7.59
+  if(e.target.id==='btn-pb-sync'){showToast('⏳ Đang đồng bộ danh bạ SĐT tuyến trên…');rdCacheClear();pbSyncQtv(true);return;} // v7.59
 
   // Focus nhánh (pill)
   t=e.target.closest('[data-hidelk]'); // v7.40 — ẩn nhánh F1 khỏi hàng tiếp cận nhanh
@@ -17305,11 +17330,11 @@ function openAccountView(uid,name){
   document.getElementById('acctview-body').innerHTML='<div style="color:#999;text-align:center;padding:24px">Đang tải toàn bộ nội dung tài khoản…</div>';
   ov.classList.add('open');
   var docs=['tree','members','prospects','actplans','tasks','wheel','wheelgoal','anngoals','income','guests','location','clubs','vbindex','localmirror','nangdong','activity'];
-  Promise.all([Promise.all(docs.map(function(d){return fsGetUser(uid,d).catch(function(){return null;});})),fsGetUserMirror(uid).catch(function(){return null;})]).then(function(rr){
+  Promise.all([Promise.all(docs.map(function(d){return fsGetUser(uid,d,true).catch(function(){return null;});})),fsGetUserMirror(uid,true).catch(function(){return null;})]).then(function(rr){
     var r=rr[0];var data={};docs.forEach(function(d,i){data[d]=r[i];});
     if(rr[1])data.localmirror=rr[1]; // v6.61 — dùng bản gộp doc cũ + mảnh shard (điểm danh/KPI/kỹ năng đầy đủ)
     var idx=(data.vbindex&&data.vbindex.boards)||[];
-    return Promise.all(idx.slice(0,12).map(function(it){return fsGetUser(uid,'vboard_'+it.id).catch(function(){return null;});})).then(function(bs){
+    return Promise.all(idx.slice(0,12).map(function(it){return fsGetUser(uid,'vboard_'+it.id,true).catch(function(){return null;});})).then(function(bs){
       data.vboards=bs.map(function(x){return x&&x.board;}).filter(Boolean);
       data.vboardRaw={};idx.slice(0,12).forEach(function(it,i){if(bs[i]&&bs[i].board)data.vboardRaw[it.id]=bs[i].board;});
       _avData={uid:uid,name:name,nodes:(data.tree&&data.tree.nodes)||[],members:(data.members&&data.members.members)||[],data:data};
