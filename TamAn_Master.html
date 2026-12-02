@@ -1,4 +1,4 @@
-<!-- VERSION: v7.59-danh-ba-tuyen-tren -->
+<!-- VERSION: v7.60-zoom-bo-qua-cum-tu -->
 <!-- v7.22 — Cẩm nang v2.2: trình xem nhận số vùng theo dữ liệu (không cố định 248) – liên kết số vùng, trang 'N vùng theo số', ô trang đầu; trang danh mục vùng ghi đúng là số trong sách xếp theo nhóm; kiểm tra file nạp: 248–400 vùng, số vùng liền mạch 1..N. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.21 — Cẩm nang v2.1: gom 'Vấn đề' và 'VĐ quan trọng' thành một mục 'VĐ' (trang VĐ theo nhóm / mục lục / A–Z gồm cả VĐ hay gặp; bộ phận có một mục 'VĐ ở bộ phận này'; tìm kiếm một loại 'VĐ'); thẻ VĐ có mục 'Chi tiết đầy đủ' (ct, mở sẵn khi vào thẳng thẻ); ô trang đầu 'VĐ' và 'Bộ phận A–Z'; kiểm tra file nạp thêm card.ct, nVdAll. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.20 — Cẩm nang v2.0: trang 'Bộ phận cơ thể (nam – nữ)' (#bp-az, lọc #bp-nam / #bp-nu) theo 13 vùng cơ thể; thẻ bộ phận kind 'b' (là gì Tây y · hay gặp · Trung y · vùng gần nhất trên máy · cân bằng · đi khám) cho bộ phận máy không có vùng riêng (dương vật, âm hộ, lưỡi, móng…); trang thẻ #bp-*; mục 'Bộ phận nhỏ xem ở vùng này' ở từng bộ phận; A–Z và tìm kiếm có bộ phận bổ sung; kiểm tra file nạp thêm db.bp/organ.bp/card.al. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
@@ -5234,6 +5234,8 @@ async function doGoogle(){
 //   • Xong tour → chain sang cổng cập nhật thông tin BẮT BUỘC (checkRequiredUpdates).
 // ================================================================
 var WHATS_NEW=[
+  { id:'v760-zoom-bo-qua', ver:'7.60', icon:'🗑', title:'Điểm danh Zoom: bấm 🗑 là bỏ qua vĩnh viễn',
+    desc:'Ở mục <b>Chưa gán</b>, bấm 🗑 trên một cụm chữ (giờ, chữ rác, chữ giao diện…) thì từ nay app <b>không coi cụm đó là tên nữa</b> — lần quét sau tự loại, không bắt chọn lại. Lỡ tay thì mở mục <b>🚫 Cụm từ đã bỏ qua</b> để khôi phục.' },
   { id:'v759-sdt-tuyen-tren', ver:'7.59', icon:'📱', title:'Số điện thoại ID Gốc: chỉ tuyến trên xem được',
     desc:'Số điện thoại bạn nhập cho ID Gốc tự cập nhật lên đúng ID của bạn trên cây của <b>tuyến trên</b> (cả nhánh đặt cây lẫn tuyến bảo trợ), khớp theo <b>Mã ID</b>. Ngoài tuyến trên và Quản trị viên, không ai đọc được số này.' },
   { id:'v757-hanh-trinh', ver:'7.57', icon:'🎯', title:'Hành trình Tâm An: 20 bước dùng thạo app + huy hiệu Người dẫn',
@@ -16193,13 +16195,16 @@ function bindIdStatsEvents(){
 // chưa được chỉ định → xuống mục "Chưa gán" để chỉ định (lưu alias) sau.
 // Lưu: nmGet/nmSet 'zoomalias' + Firestore doc 'zoomalias' {alias,pending}.
 // ================================================================
-var _zAlias={},_zPending=[],_zTessLoaded=false,_zTessLoading=null,_zWorker=null;
+var _zAlias={},_zPending=[],_zIgnore={},_zTessLoaded=false,_zTessLoading=null,_zWorker=null;
 var _zatt={buoi:'toi',mode:'list',imgs:[],dets:[],scanning:false,prog:0,done:0,pick:{}};
 // Chữ giao diện Zoom (KHÔNG phải tên người) — lọc bỏ dù OCR có sai lệch đôi chút
 var Z_CHROME=['audio','video','participants','participant','chat','react','reactions','reaction','share','sharing','host','cohost','tools','hosttools','settings','setting','more','leave','end','mute','unmute','muteall','view','views','speaker','gallery','recording','record','recuil','waiting','room','workplace','meeting','meetingchat','invite','security','apps','app','whiteboard','notes','note','camera','microphone','mic','stop','start','raise','hand','raisehand','ask','askto','screen','phone','pin','spotlight','rename','allow','admit','you','search','pinned','minimize','close','fullscreen','exit','enter','captions','caption','cc','live','transcript','poll','polls','breakout','profile','avatar','more','zoom','cancel',
   '2g','3g','4g','5g','lte','wifi','zalo']; // thanh trạng thái điện thoại (KHÔNG thêm 'huy'/'all' vì trùng tên thật)
-function loadZoomAliasLocal(){try{var s=nmGet('zoomalias');if(s){var o=JSON.parse(s)||{};_zAlias=o.alias||{};_zPending=Array.isArray(o.pending)?o.pending:[];}}catch(e){_zAlias={};_zPending=[];}}
-function saveZoomAlias(){var o={alias:_zAlias,pending:_zPending};try{nmSet('zoomalias',JSON.stringify(o));}catch(e){}if(fbDb&&fbUser)fsSet('zoomalias',o).catch(function(){});}
+function loadZoomAliasLocal(){try{var s=nmGet('zoomalias');if(s){var o=JSON.parse(s)||{};_zAlias=o.alias||{};_zPending=Array.isArray(o.pending)?o.pending:[];_zIgnore=(o.ignore&&typeof o.ignore==='object')?o.ignore:{};}}catch(e){_zAlias={};_zPending=[];_zIgnore={};}}
+// v7.60 — CỤM TỪ BỎ QUA VĨNH VIỄN (bấm 🗑 ở Chưa gán): {khoá gọn → chữ gốc}; lần quét sau tự loại, không hiện để chọn
+function _zIgKey(raw){return _zCompact(_zNorm(String(raw||'').replace(/\s#\d+$/,'')));}
+function _zIsIgnored(raw){var k=_zIgKey(raw);return !!(k&&_zIgnore[k]);}
+function saveZoomAlias(){var o={alias:_zAlias,pending:_zPending,ignore:_zIgnore};try{nmSet('zoomalias',JSON.stringify(o));}catch(e){}if(fbDb&&fbUser)fsSet('zoomalias',o).catch(function(){});}
 // v7.34 — GỘP (không ghi đè) bảng nhớ máy + đám mây: chỉ định làm trên máy trước khi mây tải xong / trên máy khác
 //   không còn bị mất. Trùng khoá → lấy bản đám mây; máy có thêm khoá mới → đẩy bản gộp lên mây.
 function loadZoomAliasCloud(){if(!fbDb||!fbUser)return;loadZoomAliasLocal();fsGet('zoomalias').then(function(d){if(!d)d={};
@@ -16208,7 +16213,8 @@ function loadZoomAliasCloud(){if(!fbDb||!fbUser)return;loadZoomAliasLocal();fsGe
   Object.keys(ca).forEach(function(k){merged[k]=ca[k];});
   var pend={};(Array.isArray(d.pending)?d.pending:[]).concat(_zPending).forEach(function(p){var n=_zNorm(p);if(n&&!merged[n]&&!pend[n])pend[n]=p;});
   _zAlias=merged;_zPending=Object.keys(pend).map(function(k){return pend[k];});
-  if(extra)saveZoomAlias();else{try{nmSet('zoomalias',JSON.stringify({alias:_zAlias,pending:_zPending}));}catch(e){}}
+  var ci=(d.ignore&&typeof d.ignore==='object')?d.ignore:{};Object.keys(_zIgnore).forEach(function(k){if(!(k in ci))extra++;});Object.keys(ci).forEach(function(k){_zIgnore[k]=ci[k];});
+  if(extra)saveZoomAlias();else{try{nmSet('zoomalias',JSON.stringify({alias:_zAlias,pending:_zPending,ignore:_zIgnore}));}catch(e){}}
   if(document.getElementById('zatt-ov')&&document.getElementById('zatt-ov').classList.contains('open'))renderZoomAtt();
   if(document.getElementById('list-ngay'))renderDailyCombined();}).catch(function(){});}
 // Người có thể điểm danh = thành viên (ID) + khách (chưa có ID)
@@ -16552,7 +16558,7 @@ function _zCountHtml(){
   // v7.52 — ĐỐI CHIẾU với số Zoom báo ở tiêu đề "Participants (N)" → biết ngay có sót hay không
   var zt=_zatt.zoomTotal||0,un=(_zatt.unread||[]).length,chk='';
   if(zt){
-    var got=n+un;
+    var got=n+un+(_zatt.ignoredN||0);
     if(got===zt)chk='<div class="zc-ok">✅ Khớp số Zoom báo: <b>'+zt+'</b> người — không sót dòng nào'+(un?' (còn '+un+' dòng chưa đọc rõ, gõ tay ở dưới)':'')+'.</div>';
     else if(got<zt)chk='<div class="zc-bad">⚠️ Zoom báo <b>'+zt+'</b> người, app mới thấy <b>'+got+'</b> dòng → <b>thiếu '+(zt-got)+'</b>. <b>Kiểm tra đã chọn đủ ảnh, nhất là ảnh CUỐI danh sách.</b> Nếu chưa, chụp thêm phần danh sách còn thiếu (cuộn tới cuối, chụp chồng lên nhau 1–2 dòng) rồi chọn thêm ảnh, hoặc gõ tay ở mục "Thêm tên thủ công".</div>';
     else chk='<div class="zc-warn">ℹ️ Zoom báo <b>'+zt+'</b> người, app thấy <b>'+got+'</b> dòng (nhiều hơn '+(got-zt)+') — '+(un?'có thể vài dòng ở mục "Dòng chưa đọc rõ" không phải tên người (hàng nút, hình) → bấm 🗑 bỏ; hoặc ':'')+'1 người bị đọc thành 2 dòng ở 2 ảnh khác nhau (xem các tên gần giống ở mục Chưa gán).</div>';
@@ -16604,7 +16610,7 @@ function renderZoomAtt(){
   // pending = dets chưa khớp (theo norm, unique) ∪ pending đã lưu
   var pendMap={};
   _zatt.dets.forEach(function(de){if(!de.mid&&de.norm&&!pendMap[de.norm])pendMap[de.norm]={raw:de.raw,norm:de.norm,det:de};});
-  _zPending.forEach(function(p){var nm=_zNorm(p);if(nm&&!pendMap[nm]&&(!_zAlias[nm]||_zatt.pick[nm]))pendMap[nm]={raw:p,norm:nm};});
+  _zPending.forEach(function(p){var nm=_zNorm(p);if(nm&&!pendMap[nm]&&!_zIsIgnored(p)&&(!_zAlias[nm]||_zatt.pick[nm]))pendMap[nm]={raw:p,norm:nm};});
   var pend=Object.keys(pendMap).map(function(k){return pendMap[k];});
   if(_zatt.dets.length||pend.length){
     // Đã khớp
@@ -16631,7 +16637,7 @@ function renderZoomAtt(){
        +'<div class="zatt-nm" title="'+escHtml(pe.raw)+'">'+escHtml(pe.raw)+'<span class="zsrc">📷 tên đọc từ ảnh Zoom'+(pe.det&&pe.det.crop?' (ảnh gốc ở dưới)':'')+'</span></div>'+camBtn(pe.det)
        +'<div class="zatt-pick"><input class="zatt-pick-inp" data-zpicknorm="'+encodeURIComponent(pe.norm)+'" value="'+(chP?escHtml(chP.name):'')+'" placeholder="'+escHtml(ph)+'" autocomplete="off"><div class="zatt-pick-sug"></div></div>'
        +'<button class="zatt-gbtn" data-zpendguest="'+encodeURIComponent(pe.norm)+'" title="Người này chưa có ID trên cây → lưu làm Khách">👤 Khách</button>'
-       +'<button class="zatt-del" data-zpenddel="'+encodeURIComponent(pe.norm)+'" title="Bỏ tên này">🗑</button>'+(pe.det&&pe.det.crop?'<div class="zatt-cropline"><img src="'+pe.det.crop+'" alt="ảnh dòng này trong Zoom"></div>':'')+'</div>';
+       +'<button class="zatt-del" data-zpenddel="'+encodeURIComponent(pe.norm)+'" title="Không phải tên người — bỏ qua VĨNH VIỄN (lần quét sau tự loại)">🗑</button>'+(pe.det&&pe.det.crop?'<div class="zatt-cropline"><img src="'+pe.det.crop+'" alt="ảnh dòng này trong Zoom"></div>':'')+'</div>';
     });
   }
   // v7.52 — DÒNG CHƯA ĐỌC RÕ: app thấy có 1 dòng người nhưng không ra chữ → hiện ẢNH CẮT dòng đó để gõ tay (không bỏ âm thầm)
@@ -16645,6 +16651,13 @@ function renderZoomAtt(){
        +'<button class="zatt-gbtn" data-zunradd="'+ix+'" style="color:#1B5E20;border-color:#81C784;background:#E8F5E9">＋ Thêm</button>'
        +'<button class="zatt-del" data-zunrdel="'+ix+'" title="Không phải tên người — bỏ">🗑</button></div>';
     });
+  }
+  // v7.60 — danh sách cụm từ đã bỏ qua (khôi phục nếu lỡ tay)
+  var igK=Object.keys(_zIgnore);
+  if(igK.length){
+    h+='<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:#757575;font-size:13px">🚫 Cụm từ đã bỏ qua ('+igK.length+')'+(_zatt.ignoredN?' · lần quét này tự loại '+_zatt.ignoredN:'')+'</summary><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">';
+    igK.forEach(function(k){h+='<span style="display:inline-flex;align-items:center;gap:4px;background:#F5F5F5;border:1px solid #E0E0E0;border-radius:14px;padding:3px 4px 3px 10px;font-size:12.5px">'+escHtml(String(_zIgnore[k]||k))+'<button data-zunignore="'+encodeURIComponent(k)+'" title="Khôi phục — coi lại là tên" style="border:none;background:#E8F5E9;color:#2E7D32;border-radius:10px;cursor:pointer;font-size:12px;padding:2px 7px">↩</button></span>';});
+    h+='</div></details>';
   }
   // Thêm tên thủ công (nếu OCR bỏ sót)
   h+='<div class="zatt-sec">✍️ Thêm tên thủ công (nếu ảnh bỏ sót)</div>';
@@ -16921,6 +16934,7 @@ async function _zRunScan(){
     var r=_zMatch(it.norm,pmap,it.acc);
     return {raw:it.raw,norm:it.norm,acc:it.acc,mid:r?r.p.id:null,how:r?r.how:null,checked:true,cam:it.cam,crop:it.crop||''};
   });
+  var nIg=dets.length;dets=dets.filter(function(de){return de.mid||!_zIsIgnored(de.raw);});_zatt.ignoredN=nIg-dets.length; // v7.60 — cụm đã bỏ qua
   _zatt.dets=dets;_zatt.scanning=false;_zatt.prog=100;
   renderZoomAtt();
   var m=dets.filter(function(x){return x.mid;}).length,u=dets.length-m;
@@ -17026,18 +17040,22 @@ function bindZoomAttEvents(){
     t=e.target.closest('[data-zpick]');if(t){document.getElementById('zatt-file').click();return;}
     t=e.target.closest('[data-zimgdel]');if(t){_zatt.imgs.splice(parseInt(t.getAttribute('data-zimgdel'),10),1);renderZoomAtt();return;}
     t=e.target.closest('[data-zscan]');if(t){_zRunScan();return;}
-    t=e.target.closest('[data-zpenddel]');if(t){var nm=decodeURIComponent(t.getAttribute('data-zpenddel'));delete _zatt.pick[nm];_zPending=_zPending.filter(function(p){return _zNorm(p)!==nm;});_zatt.dets=_zatt.dets.filter(function(de){return de.norm!==nm;});saveZoomAlias();renderZoomAtt();return;}
+    t=e.target.closest('[data-zunignore]');if(t){delete _zIgnore[decodeURIComponent(t.getAttribute('data-zunignore'))];saveZoomAlias();renderZoomAtt();showToast('↩ Đã khôi phục — lần quét sau sẽ hiện lại cụm này');return;}
+    t=e.target.closest('[data-zpenddel]');if(t){var nm=decodeURIComponent(t.getAttribute('data-zpenddel'));
+      var igd=_zatt.dets.filter(function(de){return de.norm===nm;})[0],igRaw=igd?igd.raw:(_zPending.filter(function(p){return _zNorm(p)===nm;})[0]||nm),igk=_zIgKey(igRaw);
+      if(igk){_zIgnore[igk]=igRaw;if(igd)_zatt.ignoredN=(_zatt.ignoredN||0)+1;showToast('🗑 Đã bỏ qua vĩnh viễn "'+igRaw+'"');}
+      delete _zatt.pick[nm];_zPending=_zPending.filter(function(p){return _zNorm(p)!==nm;});_zatt.dets=_zatt.dets.filter(function(de){return de.norm!==nm;});saveZoomAlias();renderZoomAtt();return;}
     t=e.target.closest('[data-zclearpend]');if(t){if(!confirm('Xoá hết các tên đang "Chưa gán"? (không ảnh hưởng ai đã điểm danh)'))return;_zPending=[];_zatt.dets=_zatt.dets.filter(function(de){return de.mid;});_zatt.pick={};saveZoomAlias();renderZoomAtt();return;}
     t=e.target.closest('[data-zunradd]');if(t){ // v7.52 — gõ tay tên cho dòng chưa đọc rõ (giữ ảnh cắt)
       var ui=parseInt(t.getAttribute('data-zunradd'),10),uu=(_zatt.unread||[])[ui],inpU=document.querySelector('[data-zunrinp="'+ui+'"]');
       var uv=(inpU&&inpU.value||'').trim();if(!uu)return;if(!uv){showToast('Gõ tên như trong ảnh');if(inpU)inpU.focus();return;}
-      var un=_zNorm(uv);if(!un)return;var ua=_zAcc(uv),ur=_zMatch(un,null,ua);
+      var un=_zNorm(uv);if(!un)return;delete _zIgnore[_zIgKey(uv)];var ua=_zAcc(uv),ur=_zMatch(un,null,ua);
       if(!_zatt.dets.some(function(de){return de.norm===un;}))_zatt.dets.push({raw:uv,norm:un,acc:ua,mid:ur?ur.p.id:null,how:ur?ur.how:null,checked:true,cam:null,crop:uu.crop||''});
       _zatt.unread.splice(ui,1);renderZoomAtt();return;}
     t=e.target.closest('[data-zunrdel]');if(t){_zatt.unread.splice(parseInt(t.getAttribute('data-zunrdel'),10),1);renderZoomAtt();return;}
     t=e.target.closest('[data-zmanual]');if(t){
       var mi=document.getElementById('zatt-manual');var v=(mi&&mi.value||'').trim();if(!v)return;
-      var mnorm=_zNorm(v);if(mnorm){var mr=_zMatch(mnorm);
+      var mnorm=_zNorm(v);if(mnorm){delete _zIgnore[_zIgKey(v)];var mr=_zMatch(mnorm);
         if(!_zatt.dets.some(function(de){return de.norm===mnorm;}))_zatt.dets.push({raw:v,norm:mnorm,mid:mr?mr.p.id:null,how:mr?mr.how:null,checked:true});}
       renderZoomAtt();return;}
     t=e.target.closest('[data-zguestadd]');if(t){
