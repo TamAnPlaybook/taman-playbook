@@ -1,4 +1,4 @@
-<!-- VERSION: v7.60-zoom-bo-qua-cum-tu -->
+<!-- VERSION: v7.61-xoa-diem-danh -->
 <!-- v7.22 — Cẩm nang v2.2: trình xem nhận số vùng theo dữ liệu (không cố định 248) – liên kết số vùng, trang 'N vùng theo số', ô trang đầu; trang danh mục vùng ghi đúng là số trong sách xếp theo nhóm; kiểm tra file nạp: 248–400 vùng, số vùng liền mạch 1..N. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.21 — Cẩm nang v2.1: gom 'Vấn đề' và 'VĐ quan trọng' thành một mục 'VĐ' (trang VĐ theo nhóm / mục lục / A–Z gồm cả VĐ hay gặp; bộ phận có một mục 'VĐ ở bộ phận này'; tìm kiếm một loại 'VĐ'); thẻ VĐ có mục 'Chi tiết đầy đủ' (ct, mở sẵn khi vào thẳng thẻ); ô trang đầu 'VĐ' và 'Bộ phận A–Z'; kiểm tra file nạp thêm card.ct, nVdAll. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.20 — Cẩm nang v2.0: trang 'Bộ phận cơ thể (nam – nữ)' (#bp-az, lọc #bp-nam / #bp-nu) theo 13 vùng cơ thể; thẻ bộ phận kind 'b' (là gì Tây y · hay gặp · Trung y · vùng gần nhất trên máy · cân bằng · đi khám) cho bộ phận máy không có vùng riêng (dương vật, âm hộ, lưỡi, móng…); trang thẻ #bp-*; mục 'Bộ phận nhỏ xem ở vùng này' ở từng bộ phận; A–Z và tìm kiếm có bộ phận bổ sung; kiểm tra file nạp thêm db.bp/organ.bp/card.al. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
@@ -1404,6 +1404,9 @@ table.adash th.adash-dayh:hover{background:#FFF3C4;color:#8A6D1A}
 table.adash td.adash-selday,table.adash th.adash-selday{background:#FFE9A6;box-shadow:inset 0 0 0 2px #F6C445}
 table.adash td.adash-nm.adash-on{background:#EAF7EE;color:#14663F}
 table.adash td.adash-nm.adash-on .adash-nmtxt{font-weight:800}
+.adash-delone{border:1px solid #F3C2C2;background:#FFF5F5;color:#C62828;border-radius:8px;font-size:12px;padding:1px 6px;cursor:pointer;margin-left:4px;vertical-align:middle;opacity:.75}
+.adash-delone:hover{opacity:1;background:#FDECEC}
+.adash-delday{border:1px solid #EF9A9A;background:#FDECEC;color:#C62828;border-radius:10px;font-size:12.5px;font-weight:700;padding:5px 12px;cursor:pointer}
 table.adash td.adash-nm.adash-off{color:#B4AF9F}
 table.adash td.adash-nm.adash-off .adash-ord{color:#CFC9B6}
 tr.adash-sec.adash-secOn td{background:#E3F5EA;color:#1A7A5E}
@@ -5234,6 +5237,8 @@ async function doGoogle(){
 //   • Xong tour → chain sang cổng cập nhật thông tin BẮT BUỘC (checkRequiredUpdates).
 // ================================================================
 var WHATS_NEW=[
+  { id:'v761-xoa-diem-danh', ver:'7.61', icon:'🗑', title:'Xoá điểm danh để chấm lại',
+    desc:'Trong bảng <b>Hiện diện tháng</b>, bấm <b>số ngày</b> trên đầu cột → hiện nút <b>🗑 Xoá điểm danh CẢ NGÀY</b> (khi điểm danh lộn cả buổi) và nút 🗑 nhỏ cạnh tên từng người có mặt (xoá riêng 1 người ngày đó). Xoá xong điểm danh lại bình thường; các máy khác của bạn cũng tự xoá theo.' },
   { id:'v760-zoom-bo-qua', ver:'7.60', icon:'🗑', title:'Điểm danh Zoom: bấm 🗑 là bỏ qua vĩnh viễn',
     desc:'Ở mục <b>Chưa gán</b>, bấm 🗑 trên một cụm chữ (giờ, chữ rác, chữ giao diện…) thì từ nay app <b>không coi cụm đó là tên nữa</b> — lần quét sau tự loại, không bắt chọn lại. Lỡ tay thì mở mục <b>🚫 Cụm từ đã bỏ qua</b> để khôi phục.' },
   { id:'v759-sdt-tuyen-tren', ver:'7.59', icon:'📱', title:'Số điện thoại ID Gốc: chỉ tuyến trên xem được',
@@ -5847,7 +5852,9 @@ function acctGet(k){try{var v=localStorage.getItem(acctKey(k));if(v!==null)retur
 function acctSet(k,v){try{localStorage.setItem(acctKey(k),v);}catch(e){}}
 function acctDel(k){try{localStorage.removeItem(acctKey(k));}catch(e){}}
 function nmGet(k,def){try{var v=localStorage.getItem(nmKey(k));return v!==null?v:(def||'');}catch(e){return def||'';}}
-function nmSet(k,v){if(viewOnlyMode)return;try{localStorage.setItem(nmKey(k),v);}catch(e){}if(_isLocalSyncKey(k))scheduleLocalMirrorPush();} // chặn ghi khi đang XEM tài khoản khác; v6.26 đồng bộ đa thiết bị các key chỉ-lưu-máy
+function nmSet(k,v){if(viewOnlyMode)return;try{localStorage.setItem(nmKey(k),v);}catch(e){}
+  if(v&&k.charCodeAt(0)===100&&k.indexOf('d_')===0){try{var _xk=nmKey('dx_'+k),_xv=localStorage.getItem(_xk);if(_xv&&_xv!=='0')localStorage.setItem(_xk,'0');}catch(e){}} /* v7.61 chấm lại → huỷ dấu xoá */
+  if(_isLocalSyncKey(k))scheduleLocalMirrorPush();} // chặn ghi khi đang XEM tài khoản khác; v6.26 đồng bộ đa thiết bị các key chỉ-lưu-máy
 function dk(){var d=currentDay;return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function mk2(){return currentMonth.y+'-'+currentMonth.m;}
 // ── Kỳ đo lường (tab Mục tiêu - kết quả) ──
@@ -5897,7 +5904,7 @@ function pSet(mid,f,v){nmSet('p_'+mid+'_'+f,v);}
 //   • Gom vào 1 document users/{uid}/data/localmirror = {kv,ts}.
 //   • "Bản mới nhất thắng" (so ts toàn document). KHÔNG cần Rules mới (chủ tự ghi users/** của mình).
 // ================================================================
-var LOCAL_SYNC_PREFIXES=['d_','mo_','p_','goals_','pareto_'];
+var LOCAL_SYNC_PREFIXES=['d_','dx_','mo_','p_','goals_','pareto_'];
 function _isLocalSyncKey(k){
   if(k==='custom_lks'||k==='hidden_lks'||k==='myids')return true;
   for(var i=0;i<LOCAL_SYNC_PREFIXES.length;i++){if(k.indexOf(LOCAL_SYNC_PREFIXES[i])===0)return true;}
@@ -5932,6 +5939,12 @@ function _lmMerge(kv){
     var cv=kv[bare],lk=pfx+bare,lv=localStorage.getItem(lk);
     if((cv===''||cv==null)&&lv!==null&&lv!=='')return; // cloud rỗng nhưng máy đã có → giữ của máy
     try{localStorage.setItem(lk,cv);}catch(e){}
+  });
+  // v7.61 — dấu xoá điểm danh từ máy khác: lần đầu thấy → xoá ô tương ứng ở máy này
+  Object.keys(kv).forEach(function(bare){
+    if(bare.indexOf('dx_')!==0)return;var tv=kv[bare];if(!tv||tv==='0')return;
+    var tgt=bare.slice(3),sk=pfx+'lmxseen_'+tgt;
+    try{if(localStorage.getItem(sk)===tv)return;localStorage.setItem(pfx+tgt,'');localStorage.setItem(sk,tv);}catch(e){}
   });
 }
 function applyLocalMirror(kv){ // ghi đè trực tiếp (giữ cho tương thích — không kích hoạt push lại)
@@ -6761,6 +6774,23 @@ function _attCellsHtml(v,CLR){
   return h;
 }
 function dGetAt(mid,y,m1,d,f){return nmGet('d_'+mid+'_'+y+'-'+m1+'-'+d+'_'+f);} // đọc điểm danh 1 ngày bất kỳ (m1: 1-12, không pad — đúng chuẩn dk())
+// v7.61 — XOÁ ĐIỂM DANH (cả ngày / 1 người 1 ngày) để điểm danh lại khi lỡ chấm lộn.
+//   Xoá = ghi '' + để "dấu xoá" dx_<khoá>=thời điểm (đồng bộ) → máy khác nhận dấu thì xoá theo
+//   (vì đồng bộ cố ý KHÔNG cho ô trống đè điểm danh đã có). Chấm lại sau đó → dấu thành '0' (huỷ).
+var ATT_DEL_RE=/_(\d{4}-\d{1,2}-\d{1,2})_(sang|trua|toi)(_cam)?$/;
+function attDelKeys(dateKey,mid){ // các khoá điểm danh (buổi + camera) của 1 ngày; mid rỗng = mọi người
+  var pfx='ta_'+NS+'_',out=[];
+  try{for(var i=0;i<localStorage.length;i++){var full=localStorage.key(i);if(!full||full.indexOf(pfx+'d_')!==0)continue;
+    var bare=full.slice(pfx.length),mm=bare.match(ATT_DEL_RE);if(!mm||mm[1]!==dateKey)continue;
+    if(mid&&bare.indexOf('d_'+mid+'_'+dateKey+'_')!==0)continue;
+    if(localStorage.getItem(full))out.push(bare);}}catch(e){}
+  return out;
+}
+function attDelApply(keys){
+  if(viewOnlyMode||!keys.length)return 0;var ts=new Date().toISOString(),pfx='ta_'+NS+'_';
+  keys.forEach(function(k){try{localStorage.setItem(pfx+'lmxseen_'+k,ts);}catch(e){}nmSet('dx_'+k,ts);nmSet(k,'');});
+  return keys.length;
+}
 function attDashHtml(list){
   var b=_attDashBase(),y=b.y,mo=b.m;
   var nDays=new Date(y,mo+1,0).getDate();
@@ -6806,7 +6836,9 @@ _attComputeShowD(y,mo,nDays,todayD);
     var clk=it.tn?' data-attdash-drill="'+it.tn.id+'" title="Xem DS từ '+escHtml(it.m.name)+' trở xuống"':' data-open-mid="'+it.m.id+'" data-open-type="kh"';
     var hh='<tr><td class="'+nmCls+'"'+clk+'><b class="adash-ord">'+ord+'.</b> '+attAbsBadge(abs.map[it.m.id]);
     if(it.rk>0)hh+='<span class="badge" style="background:'+RANKS[it.rk-1].color+';color:#fff">'+RANKS[it.rk-1].short+'</span> ';
-    hh+='<span class="adash-nmtxt">'+escHtml(it.m.name)+'</span></td>';
+    hh+='<span class="adash-nmtxt">'+escHtml(it.m.name)+'</span>';
+    if(selD&&it.m.id&&!viewOnlyMode&&(function(v){return v&&(v[0]||v[1]||v[2]);})(it.days[selD-1]))hh+=' <button class="adash-delone" data-attdel-one="'+escHtml(it.m.id)+'" data-attdel-nm="'+escHtml(it.m.name)+'" data-attdel-date="'+y+'-'+(mo+1)+'-'+selD+'" title="Xoá điểm danh ngày '+selD+'/'+(mo+1)+' của người này (để chấm lại)">🗑</button>'; // v7.61
+    hh+='</td>';
     for(var d=1;d<=nDays;d++){if(!_attShowD[d-1])continue;
       var v=it.days[d-1];
       var cls=[];if(new Date(y,mo,d).getDay()===0)cls.push('adash-sun');if(d===todayD)cls.push('adash-today');if(d===selD)cls.push('adash-selday');
@@ -6822,7 +6854,7 @@ _attComputeShowD(y,mo,nDays,todayD);
   h+='<div class="adash-ctl"><button class="db-btn" data-attdash-nav="-1">&lsaquo;</button><div class="adash-ttl">📊 Hiện diện tháng '+(mo+1)+'/'+y+'</div><button class="db-btn" data-attdash-nav="1">&rsaquo;</button></div>';
   var _lsl=attSesList(),_lcf=attCfg();
   h+='<div class="att-legend">'+(_lsl.length===1?'Mỗi ô = buổi <b>'+_lsl[0].s+'</b> của 1 ngày':'Mỗi ô = 1 ngày, '+_lsl.length+' vạch từ trên xuống = <b>'+_lsl.map(function(x){return x.s;}).join(' / ')+'</b>')+': <b style="color:#2E7D32">xanh ✓ có mặt</b>'+(_lcf.late?' · <b style="color:#B8860B">vàng ⏰ trễ</b> · <b style="color:#C62828">đỏ ✗ vắng</b>':'')+' · xám — chưa điểm danh. <b>Ngày không ai được điểm danh (vd Chủ nhật nghỉ) tự ẩn.</b> Cột <b>∑</b> = số ngày hiện diện. <b>Bấm tên</b> → DS từ ID đó trở xuống theo cây Nhị phân (⭐ ≥80%). <b>Bấm số ngày</b> → ai có mặt hôm đó.</div>';
-  if(selD)h+='<div class="adash-hint">📅 Đang xem ngày <b>'+selD+'/'+(mo+1)+'</b> — ID có mặt (≥1 buổi ✓) xếp lên đầu theo cấp bậc <b>3★ → 2★ → 1★ → FS</b>, tên sáng màu. Bấm lại số ngày <b>'+selD+'</b> để bỏ chọn.</div>';
+  if(selD)h+='<div class="adash-hint">📅 Đang xem ngày <b>'+selD+'/'+(mo+1)+'</b> — ID có mặt (≥1 buổi ✓) xếp lên đầu theo cấp bậc <b>3★ → 2★ → 1★ → FS</b>, tên sáng màu. Bấm lại số ngày <b>'+selD+'</b> để bỏ chọn.'+(viewOnlyMode?'':'<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="adash-delday" data-attdel-day="'+y+'-'+(mo+1)+'-'+selD+'">🗑 Xoá điểm danh CẢ NGÀY '+selD+'/'+(mo+1)+'</button><span style="font-size:12px;color:#8D6E63">Chấm lộn? Xoá cả ngày rồi điểm danh lại · hoặc bấm 🗑 cạnh tên để xoá riêng 1 người.</span></div>')+'</div>';
   h+=attAbsStripHtml(abs,stars.concat(others).map(function(it){return it.m.id;}));
   h+='<div class="adash-wrap"><table class="adash'+(attCfg().ses.length===1?' adash-1s':'')+'"><tr><th class="adash-nm">Thành viên</th>';
   for(var d2=1;d2<=nDays;d2++){if(!_attShowD[d2-1])continue;
@@ -15187,6 +15219,22 @@ document.addEventListener('click',function(e){
     fsSetGlobal('banner',{bdayPopup:_bdOn}).then(function(){if(bannerCfg)bannerCfg.bdayPopup=_bdOn;showToast(_bdOn?'🎂 Đã BẬT popup chúc mừng sinh nhật':'Đã TẮT popup chúc mừng sinh nhật');renderBanner();})
       .catch(function(err){t.checked=!_bdOn;showToast('Lỗi: '+err.message);});
     return;
+  }
+  // v7.61 — xoá điểm danh 1 người / cả ngày (đặt TRƯỚC drill: nút nằm trong ô tên)
+  t=e.target.closest('[data-attdel-one]');
+  if(t){e.stopPropagation();
+    var _dm=t.getAttribute('data-attdel-one'),_dd=t.getAttribute('data-attdel-date'),_dn=t.getAttribute('data-attdel-nm')||'',_dp=_dd.split('-');
+    var _dk=attDelKeys(_dd,_dm);if(!_dk.length){showToast('Người này chưa có điểm danh ngày '+_dp[2]+'/'+_dp[1]);return;}
+    if(!confirm('Xoá điểm danh ngày '+_dp[2]+'/'+_dp[1]+'/'+_dp[0]+' của "'+_dn+'"?\n(mọi buổi + trạng thái camera — có thể điểm danh lại ngay sau đó)'))return;
+    attDelApply(_dk);renderDailyCombined();updateStats();showToast('🗑 Đã xoá điểm danh ngày '+_dp[2]+'/'+_dp[1]+' của '+_dn);return;
+  }
+  t=e.target.closest('[data-attdel-day]');
+  if(t){
+    var _ddy=t.getAttribute('data-attdel-day'),_dpy=_ddy.split('-'),_dky=attDelKeys(_ddy,'');
+    if(!_dky.length){showToast('Ngày '+_dpy[2]+'/'+_dpy[1]+' chưa có điểm danh nào');return;}
+    var _nPpl={};_dky.forEach(function(k){var mm=k.match(/^d_(.+)_\d{4}-\d{1,2}-\d{1,2}_/);if(mm)_nPpl[mm[1]]=1;});
+    if(!confirm('XOÁ TOÀN BỘ điểm danh ngày '+_dpy[2]+'/'+_dpy[1]+'/'+_dpy[0]+'?\n• '+Object.keys(_nPpl).length+' người (mọi buổi + trạng thái camera)\n• Không hoàn tác được — xoá xong có thể điểm danh lại.'))return;
+    attDelApply(_dky);renderDailyCombined();updateStats();showToast('🗑 Đã xoá điểm danh ngày '+_dpy[2]+'/'+_dpy[1]+' ('+Object.keys(_nPpl).length+' người) — có thể điểm danh lại');return;
   }
   // v6.97 — bấm tên trong bảng hiện diện → DS từ ID đó trở xuống (cây Nhị phân); "" = về bảng chung
   t=e.target.closest('[data-attdash-drill]');
