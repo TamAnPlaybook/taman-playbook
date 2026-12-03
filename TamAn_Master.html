@@ -1,4 +1,5 @@
-<!-- VERSION: v7.63-gian-ping -->
+<!-- VERSION: v7.64-mg-quet-man-hinh -->
+<!-- v7.64 — 🔬 MagnoSeek: nút 📷 Quét màn hình máy (kiểu dịch bằng camera): rà camera lên màn hình máy → chữ tiếng Anh hiện tiếng Việt đè lên hình, chạm để xem giải thích (vùng → bộ phận, biểu hiện hay gặp để hỏi khách, Trung y, VĐ liên quan, thứ tự cân bằng, khi nào đi khám; từ quét sâu; nhãn gen = nội bộ); 📋 Tổng hợp các vùng đã nhận theo màu chữ đỏ/cam/xanh + cấp 1–6 trên hình cơ quan (KTV chọn) → bộ phận cần chú ý, câu nói với khách, gợi ý thứ tự cân bằng; 👥 chế độ cho khách ẩn nhãn gen/vi sinh/dịch từng từ; 🖼 đọc ảnh có sẵn. Nhận dạng chữ Tesseract 5.1.1 (eng) chạy trên máy – ảnh không lưu, không gửi; không ghi Firestore, không localStorage; Thoát = xoá. Dữ liệu dịch lấy từ Cẩm nang đã nạp (không đổi file Cẩm nang). -->
 <!-- v7.22 — Cẩm nang v2.2: trình xem nhận số vùng theo dữ liệu (không cố định 248) – liên kết số vùng, trang 'N vùng theo số', ô trang đầu; trang danh mục vùng ghi đúng là số trong sách xếp theo nhóm; kiểm tra file nạp: 248–400 vùng, số vùng liền mạch 1..N. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.21 — Cẩm nang v2.1: gom 'Vấn đề' và 'VĐ quan trọng' thành một mục 'VĐ' (trang VĐ theo nhóm / mục lục / A–Z gồm cả VĐ hay gặp; bộ phận có một mục 'VĐ ở bộ phận này'; tìm kiếm một loại 'VĐ'); thẻ VĐ có mục 'Chi tiết đầy đủ' (ct, mở sẵn khi vào thẳng thẻ); ô trang đầu 'VĐ' và 'Bộ phận A–Z'; kiểm tra file nạp thêm card.ct, nVdAll. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.20 — Cẩm nang v2.0: trang 'Bộ phận cơ thể (nam – nữ)' (#bp-az, lọc #bp-nam / #bp-nu) theo 13 vùng cơ thể; thẻ bộ phận kind 'b' (là gì Tây y · hay gặp · Trung y · vùng gần nhất trên máy · cân bằng · đi khám) cho bộ phận máy không có vùng riêng (dương vật, âm hộ, lưỡi, móng…); trang thẻ #bp-*; mục 'Bộ phận nhỏ xem ở vùng này' ở từng bộ phận; A–Z và tìm kiếm có bộ phận bổ sung; kiểm tra file nạp thêm db.bp/organ.bp/card.al. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
@@ -1651,6 +1652,9 @@ a.gp-att-nm:hover{text-decoration:underline}
 /* ===== v7.17 — 🔬 MagnoSeek (tab #page-mg + khung nhập #mgk-ov). Trình xem Cẩm nang nằm trong Shadow DOM riêng. ===== */
 #page-mg .content{padding-bottom:110px}
 .mgk-top{margin:4px 2px 10px}
+/* v7.64 — nút 📷 Quét màn hình máy */
+.mgk-scanbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin:0 0 10px;padding:12px 16px;min-height:58px;border-radius:14px;border:1.5px solid #C9A227;background:linear-gradient(135deg,#1E1A15,#3A2E1C);color:#F3E3B5;font:800 16px Arial,Helvetica,sans-serif;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.mgk-scanbtn small{font:400 12.5px Arial,Helvetica,sans-serif;color:#D9CDB4}.mgk-scanbtn:active{transform:scale(.99)}
 .mgk-title{font-size:20px;font-weight:800;color:#1A1A1A;letter-spacing:.2px}
 .mgk-tsub{font-size:13px;color:#7A7468;margin-top:2px}
 #page-mg .mgk-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:10px;overflow:visible}
@@ -5259,6 +5263,8 @@ async function doGoogle(){
 //   • Xong tour → chain sang cổng cập nhật thông tin BẮT BUỘC (checkRequiredUpdates).
 // ================================================================
 var WHATS_NEW=[
+  { id:'v764-mg-quet-man-hinh', ver:'7.64', icon:'📷', title:'MagnoSeek: rà camera lên máy để dịch và giải thích',
+    desc:'Tab <b>🔬 MagnoSeek</b> có nút <b>📷 Quét màn hình máy</b>: đưa camera vào màn hình máy, chữ tiếng Anh hiện thành <b>tiếng Việt</b> ngay trên hình (như dịch bằng camera). Chạm vào chữ để xem: vùng thuộc bộ phận nào, <b>biểu hiện hay gặp để hỏi khách</b>, Trung y, VĐ liên quan, thứ tự cân bằng. Nút <b>📋 Tổng hợp</b> gom các vùng theo màu chữ đỏ / cam và cấp 1–6 trên hình cơ quan, gợi ý câu nói với khách và thứ tự cân bằng. Nút <b>👥 Cho khách</b> ẩn nhãn gen, nhãn vi sinh. Ảnh chỉ đọc trên máy, không lưu, không gửi đi.' },
   { id:'v761-xoa-diem-danh', ver:'7.61', icon:'🗑', title:'Xoá điểm danh để chấm lại',
     desc:'Trong bảng <b>Hiện diện tháng</b>, bấm <b>số ngày</b> trên đầu cột → hiện nút <b>🗑 Xoá điểm danh CẢ NGÀY</b> (khi điểm danh lộn cả buổi) và nút 🗑 nhỏ cạnh tên từng người có mặt (xoá riêng 1 người ngày đó). Xoá xong điểm danh lại bình thường; các máy khác của bạn cũng tự xoá theo.' },
   { id:'v760-zoom-bo-qua', ver:'7.60', icon:'🗑', title:'Điểm danh Zoom: bấm 🗑 là bỏ qua vĩnh viễn',
@@ -14645,7 +14651,7 @@ function renderGuide(){
     {icon:'\uD83D\uDCC5',title:'KPI Tháng',color:'#E8F5F0',body:'Tab Tháng: nhập 4 chỉ số mỗi TV.\u2022 Học viên đến lớp, người vào Zoom, ID mới, buổi CLB.\u2022 Tổng cả team hiện tự động ở trên cùng.'},
     {icon:'\uD83C\uDF33',title:'Sơ đồ nhị phân',color:'#E3F2FD',body:'Bấm nút + trên mỗi ô để thêm nhánh Trái/Phải.\u2022 Bấm vào ô để xem chi tiết, sửa, đổi bên.\u2022 Màu dây theo nhánh F1. Đường vàng = ranh giới T3\u2194T4. M\u1EB7t tr\u1EDDi: \u0111\u01B0\u1EDDng xanh=F6\u2194F7, v\u00E0ng=F9\u2194F10.\u2022 \u2B50 = đạt tiêu chí sao Prife (2 F1, mỗi F1 \u22654 ID trong 2 tháng liên tiếp).'},
     {icon:'\uD83C\uDFC6',title:'Cấp bậc & Cảnh báo',color:'#FFF8E1',body:'10 cấp: Future Star \u2192 1\u2605 \u2192 2\u2605 \u2192 3\u2605 \u2192 Sapphire \u2192 Ruby \u2192 Pearl \u2192 Emerald \u2192 Diamond \u2192 Crown Ambassador.\u2022 ID đạt cấp có huy hiệu màu trên sơ đồ.\u2022 ID đạt \u226550% tiêu chí cấp kế tiếp sẽ NHẤP NHÁY + hiện trong bảng cảnh báo vàng phía trên sơ đồ.\u2022 Bấm vào ID trong Hệ mặt trời để xem chi tiết tiêu chí.'},
-    {icon:'🔬',title:'MagnoSeek: Cẩm nang + Khách & chăm sóc',color:'#EEF3FB',body:'Tab 🔬 MagnoSeek có 3 mục.\u2022 <b>📖 Cẩm nang</b>: tra cứu bộ phận, vấn đề A–Z, chữ tiếng Anh trên máy, cấp cứu… Gõ có dấu hoặc không dấu, chọn gợi ý hoặc bấm Tìm. Nút ◀ Lui / Tới ▶ quay lại bước trước; A− A+ đổi cỡ chữ. Chỉ thành viên đăng nhập xem được (lưu hành nội bộ TTHC).\u2022 <b>🧾 Khách &amp; buổi quét</b>: ➕ Thêm khách (hỏi khách đồng ý trước) → 📝 Ghi buổi quét theo Phiếu ghi buổi: an toàn, mục tiêu, vùng lệch, thứ tự cân bằng, phản ứng, hẹn. Trên mỗi thẻ vấn đề ở Cẩm nang có nút “📝 Ghi buổi quét với mục này”.\u2022 <b>📅 Chăm sóc hôm nay</b>: app tự lên danh sách khách có hẹn, cần hỏi thăm sau 24 giờ, nên quét lại để so sánh (≥ 72 giờ), lâu chưa liên lạc (≥ 14 ngày). Bấm 💬 Ghi chăm sóc (có câu mẫu) hoặc ➕ Kế hoạch ngày.\u2022 <b>Bảo mật</b>: hồ sơ khách chỉ bạn và Quản trị viên xem; chỉ ghi chữ, không lưu ảnh; không ghi chẩn đoán; cần mạng để lưu. Nút ⬇️ Xuất CSV để giữ bản riêng (giữ kín file).\u2022 <b>QTV</b>: nạp file Cẩm nang (.json) ở cuối mục 📖 — không đưa file này lên GitHub hay nhóm chung.'},
+    {icon:'🔬',title:'MagnoSeek: Cẩm nang + Khách & chăm sóc',color:'#EEF3FB',body:'Tab 🔬 MagnoSeek có 3 mục.\u2022 <b>📖 Cẩm nang</b>: tra cứu bộ phận, vấn đề A–Z, chữ tiếng Anh trên máy, cấp cứu… Gõ có dấu hoặc không dấu, chọn gợi ý hoặc bấm Tìm. Nút ◀ Lui / Tới ▶ quay lại bước trước; A− A+ đổi cỡ chữ. Chỉ thành viên đăng nhập xem được (lưu hành nội bộ TTHC).\u2022 <b>🧾 Khách &amp; buổi quét</b>: ➕ Thêm khách (hỏi khách đồng ý trước) → 📝 Ghi buổi quét theo Phiếu ghi buổi: an toàn, mục tiêu, vùng lệch, thứ tự cân bằng, phản ứng, hẹn. Trên mỗi thẻ vấn đề ở Cẩm nang có nút “📝 Ghi buổi quét với mục này”.\u2022 <b>📅 Chăm sóc hôm nay</b>: app tự lên danh sách khách có hẹn, cần hỏi thăm sau 24 giờ, nên quét lại để so sánh (≥ 72 giờ), lâu chưa liên lạc (≥ 14 ngày). Bấm 💬 Ghi chăm sóc (có câu mẫu) hoặc ➕ Kế hoạch ngày.\u2022 <b>Bảo mật</b>: hồ sơ khách chỉ bạn và Quản trị viên xem; chỉ ghi chữ, không lưu ảnh; không ghi chẩn đoán; cần mạng để lưu. Nút ⬇️ Xuất CSV để giữ bản riêng (giữ kín file).\u2022 <b>📷 Quét màn hình máy</b>: rà camera lên màn hình máy → chữ tiếng Việt hiện đè lên hình; chạm để xem giải thích; 📋 Tổng hợp gom vùng đỏ / cam + cấp 1–6, gợi ý câu nói với khách và thứ tự cân bằng; 👥 Cho khách ẩn nhãn gen. Ảnh không lưu, không gửi đi.\u2022 <b>QTV</b>: nạp file Cẩm nang (.json) ở cuối mục 📖 — không đưa file này lên GitHub hay nhóm chung.'},
     
     {icon:'\uD83D\uDCBE',title:'Sao lưu & Khôi phục',color:'#FFF3E0',body:'Vào nút 🎨 (Giao diện & cá nhân hoá) trên thanh trên cùng → cuối bảng có mục "💾 Sao lưu & Khôi phục dữ liệu" với 2 nút:• ⬇️ Sao lưu ra file — tải về 1 file TamAn-SaoLuu-[tên]-[ngày].json chứa TOÀN BỘ: sơ đồ cây, thành viên, mục tiêu & chỉ tiêu, điểm danh & kế hoạch ngày, KPI, kỹ năng, bánh xe cuộc đời, Năng động, CLB, bảng tầm nhìn, giao diện/nền/nhắc nhở (gom cả dữ liệu trên máy lẫn trên cloud). Bạn cất file ở nơi an toàn (Drive, email cho chính mình…).• ⬆️ Khôi phục từ file — chọn file sao lưu → xác nhận → app ghi đè dữ liệu hiện tại (cả máy này lẫn cloud) rồi tự tải lại. Có hỏi xác nhận rõ ràng trước khi ghi đè.• Nên sao lưu ĐỊNH KỲ (vd mỗi tuần) để luôn có bản mới nhất phòng khi sự cố.'}
   ];
@@ -21167,6 +21173,7 @@ function renderMgPage(){
 }
 function mgBuildShell(root){
   root.innerHTML='<div class="mgk-top"><div class="mgk-title">🔬 MagnoSeek</div><div class="mgk-tsub">Cẩm nang tra cứu · hồ sơ khách quét · chăm sóc mỗi ngày</div></div>'+
+    '<button type="button" class="mgk-scanbtn" data-mga="scan"><span>📷 Quét màn hình máy</span><small>Rà camera lên máy → chữ tiếng Việt + giải thích + tổng hợp vùng</small></button>'+
     '<div id="mg-ro"></div>'+
     '<div class="stabs mgk-tabs" role="tablist">'+
       '<button type="button" class="stab" data-mga="sub" data-v="hb" role="tab">📖 Cẩm nang</button>'+
@@ -21624,6 +21631,7 @@ function mgOnClick(e){
   if(t.tagName==='A')e.preventDefault();
   switch(a){
     case 'sub':mgShowSub(v);if(v!=='hb')mgRenderBody();if(v==='hb'&&!MG.hb&&MG.hbState!=='loading')mgHbLoad(false);break;
+    case 'scan':mgScanOpen();break; // v7.64
     case 'hb-reload':mgHbLoad(true);break;
     case 'hb-pick':mgHbPick();break;
     case 'hb-go':if(!mgCloseOv(false))return;mgHbGo(v);break;
@@ -21686,10 +21694,650 @@ function mgOnModeChange(){var p=document.getElementById('page-mg');if(p&&p.class
 /* Thoát tài khoản: xoá sạch dữ liệu khách trong bộ nhớ + bản Cẩm nang lưu trên máy */
 function mgReset(full){
   try{mgCloseOv(true);}catch(e){}
+  try{mgScanReset();}catch(e){} // v7.64 — tắt camera, xoá tổng hợp quét
   MG.hb=null;MG.hbMeta=null;MG.hbState='idle';MG.hbErr='';MG.viewer=null;MG.viewerDb=null;
   MG.uid=null;MG.list=null;MG.base={};MG.khState='idle';MG.khErr='';MG.sel=null;MG.q='';MG.form=null;MG.sub='hb';MG.csDay=null;MG.loadedAt=0;MG.hbCheckedAt=0;
   var c=document.getElementById('mg-content');if(c)c.innerHTML='';
   if(full)mgCacheDel();
+}
+/* v7.64 — 📷 QUÉT MÀN HÌNH MÁY (MGSC): bộ khớp chữ OCR với Cẩm nang — chạy được cả trong app và Node (kiểm thử).
+   Không lưu gì: chỉ nhận dòng chữ OCR + dữ liệu Cẩm nang, trả về bản dịch tiếng Việt và loại mục. */
+var MGSC_ENGINE = (function () {
+  var LEVELS = [['HISTOLOGICAL SECTION', 'Mô (lát cắt)'], ['CYTOLOGICAL PREPARATION', 'Tế bào (tiêu bản)'],
+    ['MOLECULAR STRUCTURE', 'Phân tử'], ['ULTRASTRUCTURE', 'Siêu cấu trúc'], ['BACTERIAL ANALYSIS', 'Nhánh vi sinh (nhãn tham chiếu)']];
+  // chữ giao diện máy (không phải tên vùng): [chữ, tiếng Việt, giải thích, loại riêng]
+  var UI = [
+    ['SESSION', 'Phiên quét', 'Ngày, giờ bắt đầu – kết thúc của lần quét. Dòng bên dưới là các vùng máy đã đọc.'],
+    ['CARD-INDEX', 'Chỉ mục thẻ (hồ sơ khách)', 'Danh sách hồ sơ khách trên máy.'],
+    ['SCAN ID', 'Mã lần quét', '', 'lab'], ['NAME', 'Họ tên', '', 'lab'], ['TIMESTAMP', 'Thời điểm quét', '', 'lab'],
+    ['BIRTH DATE', 'Ngày sinh', '', 'lab'], ['SEX', 'Giới tính', '', 'lab'], ['BLOOD GROUP', 'Nhóm máu', '', 'lab'],
+    ['PHONE', 'Điện thoại', '', 'lab'], ['ADDRESS', 'Địa chỉ', '', 'lab'],
+    ['DOWNLOAD', 'Tải về', ''], ['UPLOAD', 'Tải lên', ''], ['AI REPORT', 'Báo cáo AI', 'Mở bằng mã QR, cần mạng; lỗi thì bớt mục.'],
+    ['MANUAL RESTORATION', 'Cân bằng thủ công', 'Tích vùng → chọn đường quét → nhập số chu kỳ → Start Adjustment.'],
+    ['MANUAL REPORT', 'Báo cáo thủ công', ''], ['ENERGY ANALYSIS', 'Phân tích năng lượng – tạo báo cáo', 'Chọn mục (đỏ đã chọn sẵn) → Thu thập dữ liệu.'],
+    ['AI RESTORATION', 'Cân bằng tự động (AI)', 'Máy tự cân bằng vùng lệch theo số lần sửa đã nhập. Dành cho người mới.'],
+    ['SPECTRUM TRAINING', 'Cân bằng thủ công theo phổ', ''], ['START ADJUSTMENT', 'Bắt đầu cân bằng', ''],
+    ['PROTECTOR', 'Tăng cường (☀)', ''], ['DESTRUCTOR', 'Làm dịu (☾)', 'Dùng cho nhãn vi sinh vật, luôn làm sau cùng.'],
+    ['ETALON', 'Mẫu chuẩn', 'So vùng quét với mẫu chuẩn của máy.'], ['NIDUS', 'Công cụ nâng cao', 'Chỉ dùng khi đã được đào tạo.'],
+    ['METAZODE', 'Công cụ nâng cao', 'Chỉ dùng khi đã được đào tạo.'], ['CONTOUR', 'Công cụ nâng cao', 'Chỉ dùng khi đã được đào tạo.'],
+    ['ORGANOPREPARATIONS', 'A · Mẫu mô cơ quan', ''], ['BIOCHEMICAL HOMEOSTASIS', 'B · Cân bằng sinh hóa', '+ cao, – thấp; ±3 nhiều, ±2 vừa, ±1 nhẹ, N bình thường.'],
+    ['PATHOMORPHOLOGY', 'C · Xu hướng VĐ (thang D)', 'Giống mẫu VĐ là lệch. Đây là thang của phần mềm, không phải chẩn đoán.'],
+    ['ALLERGENS', 'D · Dị nguyên', 'Kết luận dị ứng cần xét nghiệm.'], ['MICROORGANISMS AND HELMINTHS', 'E · Vi sinh vật, giun sán', 'Nhãn tham chiếu – không có nghĩa đang nhiễm; xử lý sau cùng.'],
+    ['ALLOPATHY', 'F · Thuốc tây (tham chiếu)', 'Không tự ý dùng hay đổi thuốc theo danh sách.'], ['HOMEOPATHY', 'G · Vi lượng đồng căn (tham chiếu)', ''],
+    ['PHYTOTHERAPY', 'H · Thảo dược (tham chiếu)', ''], ['NUTRICEUTICALS', 'I · Thực phẩm chức năng (tham chiếu)', ''],
+    ['FOOD', 'J · Thực phẩm', 'Xanh: nên dùng · Cam: vừa phải · Đen: hạn chế.'], ['LITOTHERAPY', 'K · Khoáng chất, đá', 'Chọn vùng có D < 0,3.'],
+    ['LITOTHER', 'K · Khoáng chất, đá', 'Chọn vùng có D < 0,3.']
+  ];
+  // từ đơn tiếng Anh hay gặp (dịch từng từ khi không khớp cả dòng — chỉ cho kỹ thuật viên)
+  var WORDS = ('RIGHT:phải|LEFT:trái|FRONT:trước|BACK:sau|BEHIND:phía sau|VIEW:nhìn|SIDE:bên|TOP:trên|ABOVE:trên|BELOW:dưới|LATERAL:bên|MEDIAL:mặt trong|ANTERIOR:trước|POSTERIOR:sau|'
+    + 'SUPERIOR:trên|INFERIOR:dưới|INTERNAL:trong|EXTERNAL:ngoài|SUPERFICIAL:nông|DEEP:sâu|SECTION:lát cắt|CROSS:ngang|LONGITUDINAL:dọc|TRANSVERSE:ngang|TRANSVERSAL:ngang|HORIZONTAL:ngang|SAGITTAL:dọc giữa|CORONAL:đứng ngang|'
+    + 'HEAD:đầu|NECK:cổ|FACE:mặt|BRAIN:não|CEREBRUM:đại não|CEREBELLUM:tiểu não|ENCEPHALON:não|SKULL:sọ|CRANIUM:sọ|EYE:mắt|EYEBALL:nhãn cầu|EAR:tai|NOSE:mũi|NASAL:mũi|MOUTH:miệng|TONGUE:lưỡi|TOOTH:răng|TEETH:răng|LIP:môi|'
+    + 'THROAT:họng|LARYNX:thanh quản|PHARYNX:họng|TRACHEA:khí quản|BRONCHUS:phế quản|BRONCHI:phế quản|LUNG:phổi|LUNGS:phổi|PLEURA:màng phổi|HEART:tim|AORTA:động mạch chủ|ARTERY:động mạch|ARTERIES:động mạch|VEIN:tĩnh mạch|VEINS:tĩnh mạch|'
+    + 'VESSEL:mạch|VESSELS:mạch|CAPILLARY:mao mạch|BLOOD:máu|LYMPH:bạch huyết|LYMPHATIC:bạch huyết|NODE:hạch|NODES:hạch|SPLEEN:lách|THYMUS:tuyến ức|THYROID:tuyến giáp|PARATHYROID:cận giáp|ADRENAL:thượng thận|ADRENALS:thượng thận|PITUITARY:tuyến yên|'
+    + 'HYPOTHALAMUS:vùng dưới đồi|GLAND:tuyến|GLANDS:tuyến|STOMACH:dạ dày|ESOPHAGUS:thực quản|DUODENUM:tá tràng|INTESTINE:ruột|COLON:đại tràng|RECTUM:trực tràng|LIVER:gan|HEPATIC:gan|GALL:mật|BLADDER:bàng quang|PANCREAS:tụy|'
+    + 'KIDNEY:thận|RENAL:thận|URETER:niệu quản|URINARY:tiết niệu|PROSTATE:tiền liệt|TESTICLE:tinh hoàn|OVARY:buồng trứng|UTERUS:tử cung|CERVIX:cổ tử cung|MAMMARY:tuyến vú|BREAST:vú|PELVIS:vùng chậu|PELVIC:chậu|ABDOMEN:bụng|THORAX:ngực|CHEST:ngực|'
+    + 'TRUNK:thân|SPINE:cột sống|SPINAL:tủy sống|VERTEBRA:đốt sống|VERTEBRAE:đốt sống|VERTEBRAL:cột sống|CERVICAL:cổ|THORACIC:ngực|LUMBAR:thắt lưng|SACRUM:xương cùng|BONE:xương|BONES:xương|JOINT:khớp|JOINTS:khớp|CARTILAGE:sụn|LIGAMENT:dây chằng|LIGAMENTS:dây chằng|'
+    + 'MUSCLE:cơ|MUSCLES:cơ|TENDON:gân|SKIN:da|HAIR:tóc|NAIL:móng|NERVE:dây thần kinh|NERVES:thần kinh|NERVOUS:thần kinh|PLEXUS:đám rối|ARM:cánh tay|FOREARM:cẳng tay|HAND:bàn tay|FINGER:ngón tay|FINGERS:ngón tay|LEG:chân|FEMUR:đùi|KNEE:gối|SHIN:cẳng chân|SHANK:cẳng chân|CRUS:cẳng chân|FOOT:bàn chân|'
+    + 'CELL:tế bào|CELLS:tế bào|TISSUE:mô|MEMBRANE:màng|MUCOUS:niêm mạc|MUCOSA:niêm mạc|WALL:thành|LAYER:lớp|FIBER:sợi|FIBERS:sợi|NUCLEUS:nhân|ACID:axit|PROTEIN:protein|ENZYME:men|HORMONE:hormone|VITAMIN:vitamin|'
+    + 'CHRONIC:mạn tính|ACUTE:cấp|INFLAMMATION:viêm|ITIS:viêm|GASTRITIS:viêm dạ dày|HEPATITIS:viêm gan|COLITIS:viêm đại tràng|BRONCHITIS:viêm phế quản|ARTHRITIS:viêm khớp|DERMATITIS:viêm da|NEPHRITIS:viêm thận|CYSTITIS:viêm bàng quang|SINUSITIS:viêm xoang|'
+    + 'ARTHROSIS:thoái hóa khớp|OSTEOCHONDROSIS:thoái hóa sụn xương|OSTEOPOROSIS:loãng xương|ATHEROSCLEROSIS:xơ vữa mạch|HYPERTENSION:huyết áp cao|HYPOTENSION:huyết áp thấp|DIABETES:tiểu đường|ANEMIA:thiếu máu|ALLERGY:dị ứng|ULCER:loét|STONE:sỏi|STONES:sỏi|'
+    + 'CYST:nang|POLYP:polyp|DYSKINESIA:rối loạn vận động|DYSTONIA:rối loạn trương lực|INSUFFICIENCY:suy|DEFICIENCY:thiếu|SYNDROME:hội chứng|DISEASE:bệnh|DISORDER:rối loạn|DYSFUNCTION:rối loạn chức năng|INFECTION:nhiễm|'
+    + 'VIRUS:virus|BACTERIA:vi khuẩn|FUNGI:nấm|FUNGUS:nấm|HELMINTHS:giun sán|PARASITE:ký sinh trùng|CHOLESTEROL:cholesterol|GLUCOSE:đường huyết|CALCIUM:canxi|IRON:sắt|MAGNESIUM:magie|POTASSIUM:kali|SODIUM:natri|ZINC:kẽm|'
+    + 'SUGAR:đường|SALT:muối|MILK:sữa|MEAT:thịt|FISH:cá|EGG:trứng|FRUIT:trái cây|VEGETABLE:rau|WATER:nước|TEA:trà|COFFEE:cà phê|WHEAT:lúa mì|RICE:gạo|POLLEN:phấn hoa|DUST:bụi|MITE:mạt|').split('|');
+  // tên gọn cho các từ quét sâu hay gặp (ưu tiên hơn cách tách từ điển)
+  var OVR = [['ADENINE', 'Adenin (chữ A)', 'Một trong 4 “chữ cái” của DNA và ARN.'], ['GUANINE', 'Guanin (chữ G)', 'Một trong 4 “chữ cái” của DNA và ARN.'],
+    ['CYTOSINE', 'Cytosin (chữ C)', 'Một trong 4 “chữ cái” của DNA và ARN.'], ['THYMINE', 'Thymin (chữ T – chỉ có trong DNA)', 'Chữ T chỉ có trong DNA.'],
+    ['URACIL', 'Uracil (chữ U – chỉ có trong ARN)', 'Chữ U chỉ có trong ARN, thay cho T.'], ['MITOCHONDRION', 'Ty thể', '“Nhà máy năng lượng” của tế bào.'],
+    ['MITOCHONDRIONS', 'Ty thể', '“Nhà máy năng lượng” của tế bào.'], ['NUCLEUS', 'Nhân tế bào', ''], ['MITOCHONDRIAL RNA', 'ARN ty thể', ''],
+    ['ATP SYNTHESIZING SYSTEM', 'Hệ tạo năng lượng ATP', 'Bộ phận trong ty thể làm ra ATP – “đồng tiền năng lượng” của tế bào.']];
+  var WD = {}; WORDS.forEach(function (p) { if (!p) return; var i = p.indexOf(':'); WD[p.slice(0, i)] = p.slice(i + 1); });
+
+  function nz(s) {
+    s = String(s || '').toUpperCase().replace(/[’`´‘]/g, "'").replace(/[^A-Z0-9']+/g, ' ').replace(/\s+/g, ' ').trim();
+    // lỗi OCR hay gặp trong chữ in hoa: số lẫn vào giữa chữ (0→O, 1→I, 5→S, 8→B) — giữ số thứ tự 1ST, 4TH…
+    return s.split(' ').map(function (w) {
+      if (/^\d+(ST|ND|RD|TH)$/.test(w) || /^\d+$/.test(w)) return w;
+      if (/[A-Z]/.test(w) && /\d/.test(w)) return w.replace(/0/g, 'O').replace(/1/g, 'I').replace(/5/g, 'S').replace(/8/g, 'B');
+      return w;
+    }).join(' ');
+  }
+  function unesc(s) { return String(s).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"); }
+  function tri(s) { var t = {}, p = '  ' + s + ' '; for (var i = 0; i < p.length - 2; i++) t[p.substr(i, 3)] = 1; return t; }
+  function lev(a, b, max) {
+    var m = a.length, n = b.length; if (Math.abs(m - n) > max) return max + 1;
+    var prev = new Array(n + 1), cur = new Array(n + 1), i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i; var lo = i;
+      for (j = 1; j <= n; j++) {
+        var c = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c); if (cur[j] < lo) lo = cur[j];
+      }
+      if (lo > max) return max + 1;
+      var t = prev; prev = cur; cur = t;
+    }
+    return prev[n];
+  }
+  function variants(part) {
+    part = part.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/[:,]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (part.indexOf(' / ') < 0) return [part];
+    var ab = part.split(' / '), a = ab[0], b = ab[1], aw = a.split(' '), bw = b.split(' '), out = [a, b];
+    if (bw.length === 1) out = [a, aw.slice(0, -1).concat(bw).join(' ')];
+    else if (/ OF /.test(b) && !/ OF /.test(a)) out = [a + ' OF ' + b.split(' OF ').slice(1).join(' OF '), b];
+    else if (aw.length > 1 && bw.length > 1) out = [a + ' ' + bw.slice(1).join(' '), aw.slice(0, -1).join(' ') + ' ' + b];
+    return out;
+  }
+  function build(DB) {
+    var V = [], seen = {};
+    function add(e) { e.n = nz(e.t); if (!e.n || seen[e.k + e.n]) return; seen[e.k + e.n] = 1; e.tr = tri(e.n); V.push(e); }
+    (DB.regions || []).forEach(function (r) { add({ k: 'r', t: r[1], vi: r[2], num: r[0], o: r[3], g: r[4] }); });
+    OVR.forEach(function (o) { add({ k: 'd', t: o[0], vi: o[1], full: o[2] || '' }); });
+    var genes = {}, gm = /<h3>Nhãn gen hay gặp<\/h3>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/.exec((DB.secs && DB.secs.d3 && DB.secs.d3.h) || '');
+    if (gm) gm[1].replace(/<tr><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><\/tr>/g, function (m, a, b) { genes[unesc(a)] = unesc(b); return m; });
+    Object.keys(genes).forEach(function (g) { add({ k: 'g', t: g, vi: genes[g] }); });
+    var LV = {}; LEVELS.forEach(function (l) { LV[l[0]] = 1; });
+    (DB.dict || []).forEach(function (d) {
+      var en = d[0], vi = d[1]; if (genes[en] || LV[nz(en)] || /^\(/.test(en)) return;
+      if (/^1ST\b/.test(en)) return; // cặp nhiễm sắc thể số n: khớp bằng mẫu riêng
+      var ep = en.split(' · '), vp = vi.split(' · ');
+      ep.forEach(function (p, i) {
+        var v = ep.length === vp.length ? vp[i] : vi;
+        variants(p).forEach(function (x) { add({ k: 'd', t: x, vi: v.charAt(0).toUpperCase() + v.slice(1), full: vi }); });
+      });
+    });
+    UI.forEach(function (u) { add({ k: 'u', t: u[0], vi: u[1], x: u[2] || '', lab: u[3] === 'lab' }); });
+    var idx = {}; V.forEach(function (e, i) { Object.keys(e.tr).forEach(function (g) { (idx[g] = idx[g] || []).push(i); }); });
+    return { V: V, idx: idx, genes: genes };
+  }
+  // từ nội dung (bỏ từ chỉ hướng / từ nối) – chặn khớp nhầm kiểu "HORAX from left" → "HEAD from left"
+  var STOP = {OF:1,THE:1,ON:1,FROM:1,RIGHT:1,LEFT:1,VIEW:1,FRONT:1,SIDE:1,BEHIND:1,ABOVE:1,TOP:1,AND:1,IN:1,AT:1,LEVEL:1,A:1,TO:1,WITH:1,BACK:1,REAR:1,BELOW:1};
+  function cw(s) { return s.split(' ').filter(function (w) { return w.length > 1 && !STOP[w]; }); }
+  function wordsOk(a, b) {
+    var A = cw(a), B = cw(b); if (!A.length || !B.length) return true;
+    function cov(X, Y) { var h = 0; X.forEach(function (x) { var mx = Math.max(1, Math.floor(x.length / 4));
+      if (Y.some(function (y) { return Math.abs(y.length - x.length) <= mx && lev(x, y, mx) <= mx; })) h++; }); return h / X.length; }
+    return cov(B, A) >= 0.6 && cov(A, B) >= 0.5;
+  }
+  var LVN = LEVELS.map(function (l) { return [nz(l[0]), l[1], l[0]]; });
+  function bestOf(T, s, kinds) {
+    var tr = tri(s), cnt = {}, keys = Object.keys(tr), i, j;
+    for (i = 0; i < keys.length; i++) { var L = T.idx[keys[i]]; if (!L) continue; for (j = 0; j < L.length; j++) cnt[L[j]] = (cnt[L[j]] || 0) + 1; }
+    var cand = Object.keys(cnt).map(function (k) { var e = T.V[k]; return [2 * cnt[k] / (keys.length + Object.keys(e.tr).length), e]; })
+      .filter(function (x) { return x[0] >= 0.45 && (!kinds || kinds.indexOf(x[1].k) >= 0); }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 10);
+    var best = null;
+    cand.forEach(function (c) {
+      var e = c[1], L = Math.max(e.n.length, s.length), max = Math.floor(L * 0.25), d = lev(s, e.n, max);
+      if (d > max) return; var sc = 1 - d / L;
+      var need = e.n.length >= 14 ? 0.8 : e.n.length >= 8 ? 0.86 : 1;
+      if (sc < 1 && e.k !== 'u' && !wordsOk(s, e.n)) return;
+      if (sc >= need && (!best || sc > best.sc || (sc === best.sc && e.n.length > best.e.n.length))) best = { e: e, sc: sc };
+    });
+    return best;
+  }
+  // Tách 1 dòng OCR: bỏ ngày, #số, đuôi META, cấp quét sâu → khớp phần còn lại
+  function parse(T, raw) {
+    var s = String(raw || '').replace(/[⊞⊟⊕⊖☐☑]/g, ' ');
+    var out = { raw: raw, meta: false, level: null, date: null, num: null };
+    var dm = /^\s*(?:[^\s\d]{1,2}\s+)?[^\w]*(\d{4})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-,]?\s*(\d{1,2})[.,]?\s*/.exec(s); // cho phép dấu cây ⊞ ⊟ bị đọc thành 1–2 ký tự
+    if (dm) { out.date = dm[1] + '/' + dm[2] + '/' + dm[3]; s = s.slice(dm[0].length); }
+    if (/\bMETA\b|METATHERAPY|META[-–]?THERAPY/i.test(s)) { out.meta = true; s = s.replace(/[-–—]?\s*\(?\s*META[\s\S]*$/i, ''); }
+    var hm = /#\s*(\d+)/.exec(s); if (hm) { out.num = +hm[1]; s = s.replace(/#\s*\d+/g, ' '); }
+    var dash = /\s[-–—]\s*([^-–—]*)$/.exec(s);
+    if (dash) {
+      var rt = nz(dash[1]);
+      if (!rt || rt.length <= 2) { s = s.slice(0, dash.index); out.level = out.level || null; }
+      else for (var q = 0; q < LVN.length; q++) {
+        var LL = LVN[q][0], pre = LL.slice(0, rt.length), mq = Math.max(1, Math.floor(rt.length * 0.2));
+        if (rt.length >= 3 && lev(rt, pre, mq) <= mq) { out.level = LVN[q][1]; out.levelEn = LVN[q][2]; s = s.slice(0, dash.index); break; }
+      }
+    }
+    var n = nz(s);
+    // cấp quét sâu ở cuối dòng
+    var ws = n.split(' ');
+    if (!out.level) lvl: for (var i = 0; i < LVN.length; i++) {
+      var L = LVN[i][0], lw = L.split(' ').length, mx = Math.floor(L.length * 0.25);
+      for (var junk = 0; junk <= 1; junk++) {          // cho phép 1 chữ rác ở cuối
+        if (ws.length < lw + junk) continue;
+        var tl = ws.slice(ws.length - lw - junk, ws.length - junk).join(' ');
+        if (tl.length >= 6 && lev(tl, L, mx) <= mx) { out.level = LVN[i][1]; out.levelEn = LVN[i][2]; n = ws.slice(0, ws.length - lw - junk).join(' '); break lvl; }
+      }
+    }
+    out.text = n;
+    if (!n) { if (out.level) out.m = { k: 'l', t: out.levelEn, vi: out.level }; return out; }
+    if (matchN(T, n, out)) return out;
+    // dấu cây ⊞ ⊟ ở đầu dòng hay bị đọc thành 1–2 ký tự rác (B, E, 5, EB…): bỏ rồi thử lại
+    var jm = /^\S{1,2} (.{3,})$/.exec(n);
+    if (jm && matchN(T, jm[1], out)) { out.text = jm[1]; return out; }
+    if (jm) n = jm[1];
+    if (out.level) { out.m = { k: 'l', t: out.levelEn, vi: out.level, sub: n }; return out; }
+    // dịch từng từ (≈) — chỉ khi đủ chữ có nghĩa
+    var NOISE = { OF: 1, THE: 1, AND: 1, FROM: 1, ON: 1, IN: 1, AT: 1, TO: 1, WITH: 1, A: 1 }, DIR = { RIGHT: 1, LEFT: 1, FRONT: 1, BACK: 1, VIEW: 1, SIDE: 1, TOP: 1, ABOVE: 1, BELOW: 1, BEHIND: 1 };
+    var ws3 = n.split(' ').filter(function (w) { return /[A-Z]{2,}/.test(w) && !NOISE[w]; }), hit = 0, core = 0;
+    var g = ws3.map(function (w) { if (WD[w]) { hit++; if (!DIR[w]) core++; return WD[w]; } return w.toLowerCase(); });
+    if (core && hit >= Math.max(1, Math.ceil(ws3.length * 0.6))) out.w = g.join(' · ');
+    return out;
+  }
+  function matchN(T, n, out) {
+    var cm = /^(\d{1,2})\s*(ST|ND|RD|TH)\s+PA\w{1,3}\b/.exec(n);
+    if (cm) { out.m = { k: 'd', t: n, vi: 'Cặp nhiễm sắc thể số ' + (+cm[1]) }; out.sc = 1; return true; }
+    if (/^(X|Y)[ -]?CHROMOSOME/.test(n)) { out.m = { k: 'd', t: n, vi: 'Nhiễm sắc thể ' + n.charAt(0) }; out.sc = 1; return true; }
+    if (/^(DNA|D N A|RNA|I RNA|MRNA)$/.test(n)) { out.m = { k: 'd', t: n, vi: n === 'DNA' || n === 'D N A' ? 'DNA (vật liệu di truyền)' : 'ARN thông tin' }; out.sc = 1; return true; }
+    var b = bestOf(T, n);
+    // nhãn trên khung thông tin khách: "NAME …" → chỉ dịch nhãn, không giữ phần giá trị
+    if (!b) { for (var u = 0; u < T.V.length; u++) { var e = T.V[u]; if (e.lab && (n === e.n || n.indexOf(e.n + ' ') === 0)) { b = { e: e, sc: 1 }; out.labOnly = true; break; } } }
+    if (!b && n.split(' ').length >= 3) { // thử bỏ dần từ cuối (OCR dính chữ rác)
+      var ws2 = n.split(' ');
+      for (var cut = 1; cut <= 2 && !b; cut++) { var b2 = bestOf(T, ws2.slice(0, -cut).join(' '), ['r', 'd', 'g']); if (b2 && b2.e.n.split(' ').length >= 3) b = b2; }
+    }
+    if (!b && n.length >= 10) {
+      var pf = [], mp = Math.max(1, Math.floor(n.length * 0.15));
+      for (var z = 0; z < T.V.length; z++) { var ez = T.V[z]; if ((ez.k === 'r' || ez.k === 'd' || ez.k === 'g') && ez.n.length > n.length + 2 && lev(n, ez.n.slice(0, n.length), mp) <= mp) pf.push(ez); }
+      var fam = {}; pf.forEach(function (e) { fam[e.k === 'r' ? e.o : e.n] = 1; });
+      if (pf.length && Object.keys(fam).length === 1) { pf.sort(function (a, c) { return a.n.length - c.n.length; }); b = { e: pf[0], sc: 0.75 }; out.part = true; }
+    }
+    if (b) { out.m = b.e; out.sc = b.sc; if (b.e.lab) out.labOnly = true; return true; }
+    return false;
+  }
+  // màu chữ từ các điểm mực (RGB): đỏ / cam / xanh / đen
+  function color(px) {
+    if (!px || !px.length) return null;
+    var r = 0, g = 0, b = 0; px.forEach(function (p) { r += p[0]; g += p[1]; b += p[2]; }); r /= px.length; g /= px.length; b /= px.length;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, s = mx ? d / mx : 0, h = 0;
+    if (d) { if (mx === r) h = 60 * (((g - b) / d) % 6); else if (mx === g) h = 60 * ((b - r) / d + 2); else h = 60 * ((r - g) / d + 4); }
+    if (h < 0) h += 360;
+    if (s < 0.22 || mx < 60) return 'k';
+    if (h >= 345 || h < 14) return 'r';
+    if (h >= 14 && h < 48) return 'o';
+    if (h >= 70 && h < 175) return 'g';
+    if (h >= 175 && h < 260) return 'b';
+    return 'k';
+  }
+  return { nz: nz, build: build, parse: parse, color: color, lev: lev, UI: UI, LEVELS: LEVELS };
+})();
+
+/* ================================================================
+   v7.64 — 📷 QUÉT MÀN HÌNH MÁY MAGNOSEEK (kiểu “dịch bằng camera”)
+   • Rà camera lên màn hình máy → chữ tiếng Anh hiện thành tiếng Việt ngay trên hình; chạm vào chữ để xem giải thích.
+   • Nhận dạng chữ (Tesseract, tiếng Anh) chạy NGAY TRÊN MÁY: ảnh không lưu, không gửi đi; đóng là xoá.
+   • 📋 Tổng hợp: gom các vùng đã nhận (màu chữ đỏ / cam / xanh + cấp 1–6 trên hình cơ quan do KTV chọn)
+     → bộ phận cần chú ý, biểu hiện hay gặp để hỏi khách, Trung y, VĐ liên quan, gợi ý thứ tự cân bằng, câu nói với khách.
+   • 👥 Chế độ cho khách: ẩn nhãn gen, nhãn vi sinh, dòng dịch từng từ, khung thông tin cá nhân.
+   • Cần Cẩm nang đã tải (thành viên đăng nhập). Không ghi Firestore, không localStorage.
+   ================================================================ */
+var MGSC={host:null,R:null,T:null,Tdb:null,worker:null,wkLoading:null,stream:null,video:null,cap:null,ocv:null,
+  live:true,frozen:false,busy:false,gen:0,cust:false,items:[],agg:{},timer:0,vw:0,vh:0,srcKind:'cam',panel:'',open:false,err:'',ocrMs:0,lastAt:0,frames:0};
+var MGSC_PSM='3';   // tự chia trang: đọc tốt nhất trên ảnh chụp màn hình máy (thử trên ảnh thật)
+var MGSC_MAXW=1600; // cạnh dài tối đa của khung đưa vào đọc chữ: đủ nét, nhanh hơn 1920
+var MGSC_LVL=[[1,'Năng lượng thấp, tế bào bền'],[2,'Tốt nhất'],[3,'Bình thường theo tuổi'],[4,'Bắt đầu yếu – cần chăm sóc'],[5,'Mất cân bằng rõ – theo dõi kỹ'],[6,'Suy giảm rõ – nên đi khám']];
+var MGSC_COL={r:['Đỏ','Lệch nhiều – xem trước',3],o:['Cam','Cần chú ý',2],g:['Xanh','Không lệch nổi bật',0],k:['Đen','Không lệch nổi bật',0],b:['Xanh lam','Không lệch nổi bật',0]};
+var MGSC_CSS=[
+":host{all:initial;font-family:Arial,Helvetica,sans-serif;--gold:#9A7B4F;--gold-ink:#7A5E35;--goldb:#C9A227;--ink:#1E1A15;--muted:#6A6052;--line:#E4D9C7;--soft:#F6F0E6;--red:#B3261E;--org:#C8650A;--grn:#2E7D32}",
+"*{box-sizing:border-box}",
+".wrap{position:fixed;inset:0;z-index:2147483000;background:#000;color:#fff;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif}",
+".top{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:rgba(20,16,10,.92);border-bottom:1px solid rgba(201,162,39,.45)}",
+".top .tt{flex:1;min-width:0}.top b{display:block;font-size:16px;color:#F3E3B5}.top small{display:block;font-size:11.5px;color:#D9CDB4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+"button{font:700 14px Arial,Helvetica,sans-serif;cursor:pointer;border-radius:12px;min-height:44px;padding:0 12px;border:1.5px solid rgba(201,162,39,.75);background:rgba(255,255,255,.08);color:#fff;-webkit-tap-highlight-color:transparent}",
+"button.on{background:#C9A227;color:#1E1A15;border-color:#C9A227}button:active{transform:scale(.97)}",
+".x{min-width:44px;font-size:18px}",
+".stage{position:relative;flex:1;overflow:hidden;background:#000;touch-action:manipulation}",
+".stage video,.stage canvas.frz{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}",
+".ov{position:absolute;inset:0;pointer-events:none}",
+".chip{position:absolute;pointer-events:auto;background:rgba(255,253,249,.96);color:#1E1A15;border-radius:6px;border-left:5px solid #9A9184;padding:1px 6px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer}",
+".chip.r{border-left-color:var(--red)}.chip.o{border-left-color:var(--org)}.chip.g{border-left-color:var(--grn)}.chip.meta{opacity:.82;font-weight:400}",
+".chip.gene{background:#3A0E0E;color:#FFD9D6}.chip.w{background:rgba(255,253,249,.86);font-weight:400;font-style:italic}.chip .n{color:var(--gold-ink);font-size:.8em;margin-left:4px}",
+".hint{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;max-width:92%;background:rgba(20,16,10,.85);color:#F3E3B5;border:1px solid rgba(201,162,39,.5);border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.45;text-align:center;pointer-events:none}",
+".dotm{position:absolute;width:18px;height:18px;border-radius:50%;background:#C9A227;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:auto;cursor:pointer}",
+".dotm.r{background:var(--red)}.dotm.o{background:var(--org)}.dotm.g{background:var(--grn)}",
+".tip{position:absolute;left:8px;right:8px;top:8px;background:rgba(20,16,10,.85);color:#F3E3B5;border:1px solid rgba(201,162,39,.5);border-radius:10px;padding:6px 10px;font-size:12.5px;line-height:1.4;text-align:center;pointer-events:none}",
+".guide{position:absolute;inset:6% 4%;border:2px dashed rgba(201,162,39,.55);border-radius:14px;pointer-events:none}",
+".bar{display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(20,16,10,.94);border-top:1px solid rgba(201,162,39,.45);overflow-x:auto}",
+".bar button{flex:1 0 auto;font-size:13.5px}",
+".cnt{display:inline-block;min-width:20px;padding:0 5px;margin-left:4px;border-radius:10px;background:#B3261E;color:#fff;font-size:12px;line-height:20px}",
+".pn{position:absolute;inset:0;z-index:5;background:#FFFDF9;color:#1E1A15;display:flex;flex-direction:column}",
+".pn .ph{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#F6F0E6;border-bottom:1px solid var(--line)}",
+".pn .ph b{flex:1;font-size:17px;color:#1E1A15}.pn .ph button{color:#7A5E35;background:#fff;border-color:#9A7B4F}",
+".pn .pb{flex:1;overflow:auto;padding:12px 14px 30px;font-size:15.5px;line-height:1.6;-webkit-overflow-scrolling:touch}",
+".pn .pb button{color:#7A5E35;background:#fff;border-color:#9A7B4F}.pn .pb button.on{background:#9A7B4F;color:#fff}",
+".pn h3{font-size:16px;margin:16px 0 6px;color:#7A5E35;letter-spacing:.2px}",
+".note{background:#FBF7F0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.55}",
+".warn{background:#FDECEA;border:1px solid #F2B8B5;color:#7A1212;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}",
+".org{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}",
+".org.r{border-left:6px solid var(--red)}.org.o{border-left:6px solid var(--org)}",
+".org h4{margin:0 0 6px;font-size:17px}.org h4 small{font-weight:400;color:#6A6052;font-size:13px;margin-left:6px}",
+".lb{display:block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#7A5E35;margin-top:8px}",
+".rg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-top:1px dashed #EFE6D6}",
+".rg:first-of-type{border-top:0}.rg .nm{flex:1 1 180px;min-width:0}.rg .nm small{display:block;color:#6A6052;font-size:12px}",
+".dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#9A9184;vertical-align:-2px;margin-right:6px}.dot.r{background:var(--red)}.dot.o{background:var(--org)}.dot.g{background:var(--grn)}",
+".lv{display:flex;gap:4px;flex-wrap:wrap}.lv button{min-width:38px;min-height:38px;padding:0 8px;font-size:14px}",
+".cb{min-height:38px;font-size:13px}",
+".vd{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.vd button{min-height:38px;font-size:13.5px;font-weight:400}",
+".chain{background:#FBF7F0;border-radius:10px;padding:8px 10px;margin-top:4px}",
+".li{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid #EFE6D6;cursor:pointer}",
+".li .t{flex:1;min-width:0}.li .t b{display:block;font-size:16px}.li .t small{display:block;color:#6A6052;font-size:12.5px;word-break:break-word}",
+".tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:8px;padding:1px 7px;margin-left:4px;background:#F6F0E6;color:#7A5E35}.tag.red{background:#FDECEA;color:#7A1212}",
+".row2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}",
+".sum{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.sum span{background:#F6F0E6;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px}",
+".say{background:#EEF6EE;border:1px solid #BFD9C0;border-radius:12px;padding:10px 12px;font-size:15.5px}",
+".load{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(20,16,10,.85);border-radius:20px;padding:6px 14px;font-size:13px;color:#F3E3B5;pointer-events:none}",
+".err{margin:18% 18px 0;background:#FFFDF9;color:#1E1A15;border-radius:14px;padding:16px;font-size:15px;line-height:1.6}",
+"@media (orientation:landscape) and (max-height:500px){.top small{display:none}.bar button{min-height:40px}}"
+].join('');
+
+function mgScanEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function mgScanVocab(){if(!MG.hb)return null;if(MGSC.Tdb!==MG.hb){MGSC.T=MGSC_ENGINE.build(MG.hb);MGSC.Tdb=MG.hb;}return MGSC.T;}
+function mgScanOrg(k){return MG.hb?MG.hb.organs.filter(function(o){return o.k===k;})[0]||null:null;}
+function mgScanReg(n){return MG.hb?MG.hb.regions[n-1]||null:null;}
+function mgScanOpen(){
+  if(MGSC.open)return;
+  if(!MG.hb){if(typeof showToast==='function')showToast(MG.hbState==='loading'?'⏳ Cẩm nang đang tải, thử lại sau giây lát':'📖 Cần Cẩm nang để dịch – vui lòng đăng nhập và mở 📖 Cẩm nang trước');return;}
+  try{trackEvent('mgscan');}catch(e){}
+  mgScanVocab();
+  var h=document.getElementById('mgsc-host');if(!h){h=document.createElement('div');h.id='mgsc-host';document.body.appendChild(h);}
+  if(!h.shadowRoot)h.attachShadow({mode:'open'});
+  MGSC.host=h;MGSC.R=h.shadowRoot;MGSC.open=true;MGSC.items=[];MGSC.frozen=false;MGSC.busy=false;MGSC.gen++;MGSC.prev='';MGSC.panel='';MGSC.err='';MGSC.srcKind='cam';MGSC.live=true;
+  MGSC.R.innerHTML='<style>'+MGSC_CSS+'</style><div class="wrap" role="dialog" aria-label="Quét màn hình máy MagnoSeek">'+
+    '<div class="top"><button type="button" class="x" data-a="close" aria-label="Đóng">✕</button><div class="tt"><b>📷 Quét màn hình máy</b><small>🔒 Chữ được đọc ngay trên máy này – ảnh không lưu, không gửi đi</small></div>'+
+    '<button type="button" data-a="cust" id="sc-cust" aria-pressed="false">👥 Cho khách</button></div>'+
+    '<div class="stage" id="sc-stage"><video id="sc-video" playsinline muted autoplay></video><canvas class="frz" id="sc-frz" hidden></canvas><div class="guide"></div><div class="ov" id="sc-ov"></div>'+
+    '<div class="load" id="sc-load" hidden></div><div class="tip" id="sc-tip" hidden></div><div class="hint" id="sc-hint">Đưa camera thẳng vào màn hình máy, giữ yên 1–2 giây. Chữ tiếng Việt sẽ hiện đè lên chữ tiếng Anh – chạm vào để xem giải thích.</div></div>'+
+    '<div class="bar"><button type="button" data-a="frz" id="sc-frzb">⏸ Dừng hình</button><button type="button" data-a="list">📄 Danh sách</button>'+
+    '<button type="button" data-a="sum">📋 Tổng hợp<span class="cnt" id="sc-cnt" hidden></span></button><button type="button" data-a="pick">🖼 Ảnh có sẵn</button>'+
+    '<input type="file" id="sc-file" accept="image/*" hidden></div><div id="sc-pn"></div></div>';
+  MGSC.video=MGSC.R.getElementById('sc-video');
+  MGSC.R.addEventListener('click',mgScanClick);
+  MGSC.R.getElementById('sc-file').addEventListener('change',mgScanFile);
+  document.documentElement.style.overflow='hidden';
+  mgScanCount();
+  mgScanCam();
+  mgScanWorker().catch(function(e){mgScanLoad('');mgScanFail(e&&e.message?e.message:'Không tải được bộ đọc chữ (cần mạng lần đầu).');});
+}
+document.addEventListener('keydown',function(e){if(MGSC.open&&e.key==='Escape'){if(MGSC.panel)mgScanPanel('');else mgScanClose();}});
+function mgScanClose(){
+  if(!MGSC.open)return;
+  MGSC.open=false;clearTimeout(MGSC.timer);MGSC.gen++;MGSC.busy=false;MGSC.frozen=false;MGSC.panel='';
+  if(MGSC.stream){try{MGSC.stream.getTracks().forEach(function(t){t.stop();});}catch(e){}MGSC.stream=null;}
+  if(MGSC.worker){try{MGSC.worker.terminate();}catch(e){}MGSC.worker=null;MGSC.wkLoading=null;}
+  MGSC.items=[];MGSC.cap=null;MGSC.ocv=null;
+  if(MGSC.R)MGSC.R.innerHTML='';
+  if(MGSC.host&&MGSC.host.parentNode)MGSC.host.parentNode.removeChild(MGSC.host);
+  MGSC.host=null;MGSC.R=null;document.documentElement.style.overflow='';
+}
+/* xoá sạch khi Thoát tài khoản */
+function mgScanReset(){mgScanClose();MGSC.agg={};MGSC.T=null;MGSC.Tdb=null;}
+function mgScanLoad(t){var e=MGSC.R&&MGSC.R.getElementById('sc-load');if(!e)return;e.hidden=!t;e.textContent=t||'';}
+function mgScanFail(msg){
+  MGSC.err=msg;var st=MGSC.R&&MGSC.R.getElementById('sc-hint');if(st)st.textContent='⚠️ '+msg;
+}
+async function mgScanCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){mgScanFail('Máy này không mở được camera trong trình duyệt. Bấm 🖼 Ảnh có sẵn để chọn ảnh đã chụp.');return;}
+  try{
+    var s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    if(!MGSC.open){s.getTracks().forEach(function(t){t.stop();});return;}
+    MGSC.stream=s;MGSC.video.srcObject=s;
+    try{await MGSC.video.play();}catch(e){}
+    if(MGSC.srcKind!=='img')MGSC.srcKind='cam'; // đang xem ảnh có sẵn thì giữ nguyên
+    mgScanLoop(600);
+  }catch(e){
+    var n=e&&e.name;
+    mgScanFail(n==='NotAllowedError'?'Chưa cho phép dùng camera. Bấm vào biểu tượng ổ khoá trên thanh địa chỉ → cho phép Camera, rồi mở lại. Hoặc bấm 🖼 Ảnh có sẵn.':
+      'Không mở được camera ('+(n||'lỗi')+'). Bấm 🖼 Ảnh có sẵn để chọn ảnh đã chụp màn hình máy.');
+  }
+}
+function mgScanLoadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  if(typeof _zLoadTess==='function')return _zLoadTess();
+  return new Promise(function(res,rej){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js';
+    s.onload=function(){res();};s.onerror=function(){rej(new Error('Không tải được bộ đọc chữ (cần mạng lần đầu).'));};document.head.appendChild(s);});
+}
+function mgScanWorker(){
+  if(MGSC.worker)return Promise.resolve(MGSC.worker);
+  if(MGSC.wkLoading)return MGSC.wkLoading;
+  mgScanLoad('⏳ Đang chuẩn bị bộ đọc chữ… (lần đầu cần mạng)');
+  MGSC.wkLoading=mgScanLoadTess().then(function(){return Tesseract.createWorker('eng',1);}).then(function(w){
+    return w.setParameters({tessedit_pageseg_mode:MGSC_PSM,preserve_interword_spaces:'1'}).then(function(){
+      if(!MGSC.open){try{w.terminate();}catch(e){}throw new Error('closed');}
+      MGSC.worker=w;mgScanLoad('');return w;});
+  });
+  MGSC.wkLoading.catch(function(){MGSC.wkLoading=null;});
+  return MGSC.wkLoading;
+}
+function mgScanLoop(ms){clearTimeout(MGSC.timer);if(!MGSC.open)return;MGSC.timer=setTimeout(mgScanTick,ms==null?250:ms);}
+async function mgScanTick(){
+  if(!MGSC.open)return;
+  if(MGSC.frozen||!MGSC.live||MGSC.busy||MGSC.panel||MGSC.srcKind!=='cam'){mgScanLoop(400);return;}
+  var v=MGSC.video;if(!v||v.readyState<2||!v.videoWidth){mgScanLoop(300);return;}
+  if(!MGSC.worker){try{await mgScanWorker();}catch(e){return;}}
+  var c=mgScanGrab(v,v.videoWidth,v.videoHeight);
+  await mgScanOcr(c,MGSC.gen);
+  mgScanLoop(150);
+}
+function mgScanGrab(src,w,h){
+  var k=Math.min(1,MGSC_MAXW/Math.max(w,h)),cw=Math.round(w*k),ch=Math.round(h*k);
+  var c=document.createElement('canvas');c.width=cw;c.height=ch;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,cw,ch);
+  MGSC.vw=cw;MGSC.vh=ch;return c;
+}
+function mgScanInkColor(c,b){
+  try{
+    var x=Math.max(0,b.x0),y=Math.max(0,b.y0),w=Math.min(c.width,b.x1)-x,h=Math.min(c.height,b.y1)-y;if(w<4||h<4)return null;
+    var d=c.getContext('2d',{willReadFrequently:true}).getImageData(x,y,w,h).data,mins=[],i;
+    for(i=0;i<d.length;i+=4)mins.push(Math.min(d[i],d[i+1],d[i+2]));
+    var srt=mins.slice().sort(function(a,b){return a-b;}),bg=srt[Math.floor(srt.length*0.7)],thr=bg-45,px=[];
+    for(i=0;i<d.length;i+=4){if(Math.min(d[i],d[i+1],d[i+2])<thr)px.push([d[i],d[i+1],d[i+2]]);}
+    if(px.length<6)return null;return MGSC_ENGINE.color(px);
+  }catch(e){return null;}
+}
+/* đợi lượt đọc đang chạy xong rồi đọc khung mới (dừng hình, ảnh có sẵn) */
+async function mgScanOcrNow(c,gen){while(MGSC.busy&&MGSC.open)await new Promise(function(r){setTimeout(r,80);});if(MGSC.open&&gen===MGSC.gen)await mgScanOcr(c,gen);}
+async function mgScanOcr(c,gen){
+  var w=MGSC.worker;if(!w||MGSC.busy)return;
+  MGSC.busy=true;var t0=Date.now();
+  try{
+    var r=await w.recognize(c,{},{blocks:true}),lines=[],T=mgScanVocab();
+    if(gen!==MGSC.gen||!MGSC.open){MGSC.busy=false;return;} // khung cũ (đã dừng hình / đổi ảnh): bỏ
+    ((r&&r.data&&r.data.blocks)||[]).forEach(function(b){(b.paragraphs||[]).forEach(function(pp){(pp.lines||[]).forEach(function(l){lines.push(l);});});});
+    var items=[];
+    lines.forEach(function(l){
+      var tx=String(l.text||'').trim();if(tx.length<3||(l.confidence!=null&&l.confidence<35))return;
+      var pr=MGSC_ENGINE.parse(T,tx);if(!pr.m&&!pr.w)return;
+      var it={pr:pr,b:l.bbox,col:null};
+      if(pr.m&&pr.m.k==='r'&&!pr.meta)it.col=mgScanInkColor(c,l.bbox);
+      items.push(it);
+    });
+    items.forEach(function(it){if(it.pr.m&&it.pr.m.k==='r'&&!it.pr.part)mgScanAdd(it.pr,it.col);}); // dòng bị cắt cụt: chỉ hiện, không cộng vào tổng hợp
+    MGSC.items=items;MGSC.ocrMs=Date.now()-t0;MGSC.lastAt=Date.now();MGSC.frames++;
+    mgScanDraw();mgScanCount();
+    var hi=MGSC.R&&MGSC.R.getElementById('sc-hint');
+    if(hi){hi.hidden=!!items.length;if(!items.length&&!MGSC.err)hi.textContent=MGSC.frozen?'Chưa đọc được chữ nào trên hình này. Chụp gần hơn, thẳng hơn, tránh bóng đèn loá.':'Đưa camera gần hơn, thẳng vào chữ, giữ yên 1–2 giây…';}
+  }catch(e){if(MGSC.open)mgScanFail('Lỗi đọc chữ: '+((e&&e.message)||e));}
+  MGSC.busy=false;
+}
+/* cộng dồn vùng cho 📋 Tổng hợp: giữ màu nặng nhất đã thấy; dòng META chỉ đếm số lượt */
+function mgScanAdd(pr,col){
+  var m=pr.m,a=MGSC.agg[m.num];
+  if(!a)a=MGSC.agg[m.num]={num:m.num,o:m.o,col:null,meta:0,lv:0,man:false,at:Date.now()};
+  if(pr.meta){a.meta=Math.max(a.meta,1);return;}
+  if(!a.man&&col){var sv=function(x){return x?MGSC_COL[x][2]:-1;};if(sv(col)>sv(a.col))a.col=col;}
+}
+function mgScanCount(){
+  var e=MGSC.R&&MGSC.R.getElementById('sc-cnt');if(!e)return;
+  var n=Object.keys(MGSC.agg).length;e.hidden=!n;e.textContent=n;
+}
+function mgScanHide(it){
+  var k=it.pr.m?it.pr.m.k:'w';
+  if(!MGSC.cust)return false;
+  return k==='g'||k==='w'||(k==='l'&&it.pr.m.sub)||/VI SINH/i.test((it.pr.m&&it.pr.m.vi)||'');
+}
+function mgScanLabel(it){
+  var pr=it.pr,m=pr.m;
+  if(!m)return '≈ '+pr.w;
+  if(m.k==='g')return '🔒 Nhãn gen tham chiếu';
+  if(m.k==='r')return (pr.part?'≈ ':'')+m.vi+(pr.meta?' · đã chạy META':'');
+  var lv=pr.level?pr.level.replace(/\s*\(.*$/,''):'';
+  if(m.k==='d')return m.vi.replace(/\s*\(.*$/,'')+(lv?' · '+lv:'');
+  if(m.k==='l')return (m.sub?m.sub+' · ':'')+m.vi.replace(/\s*\(.*$/,'');
+  return m.vi;
+}
+function mgScanDraw(){
+  var ov=MGSC.R&&MGSC.R.getElementById('sc-ov');if(!ov)return;
+  var st=MGSC.R.getElementById('sc-stage'),W=st.clientWidth,H=st.clientHeight,vw=MGSC.vw||1,vh=MGSC.vh||1;
+  var k=Math.min(W/vw,H/vh),ox=(W-vw*k)/2,oy=(H-vh*k)/2,html='',placed=[],dots=0;
+  var order=MGSC.items.map(function(it,i){return i;}).sort(function(a,b){return MGSC.items[a].b.y0-MGSC.items[b].b.y0;});
+  order.forEach(function(i){
+    var it=MGSC.items[i];if(mgScanHide(it))return;
+    var b=it.b,x=ox+b.x0*k,y=oy+b.y0*k,w=Math.max(60,(b.x1-b.x0)*k),h=Math.max(16,(b.y1-b.y0)*k),fs=Math.max(11,Math.min(19,h*0.78)),ch=fs*1.2+2;
+    var m=it.pr.m,cw=Math.max(w,Math.min(W-x-4,w*1.6));
+    // chữ quá dày (điện thoại dọc, đứng xa): nhãn chồng nhau → hiện chấm tròn, xem ở 📄 Danh sách
+    var hit=placed.some(function(p){return x<p.x+p.w&&p.x<x+cw&&y<p.y+p.h-2&&p.y<y+ch-2;});
+    if(hit){dots++;html+='<div class="dotm '+(it.col||'')+'" data-a="it" data-i="'+i+'" style="left:'+Math.max(2,x-20).toFixed(1)+'px;top:'+(y+h/2-9).toFixed(1)+'px" aria-label="'+mgScanEsc(mgScanLabel(it))+'"></div>';return;}
+    placed.push({x:x,y:y,w:cw,h:ch});
+    var cls='chip'+(m&&m.k==='g'?' gene':'')+(m?'':' w')+(it.pr.meta?' meta':'')+(it.col?' '+it.col:'');
+    html+='<div class="'+cls+'" data-a="it" data-i="'+i+'" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;max-width:'+cw.toFixed(1)+'px;min-width:'+Math.min(w,W-x-4).toFixed(1)+'px;font-size:'+fs.toFixed(1)+'px">'+
+      mgScanEsc(mgScanLabel(it))+(m&&m.k==='r'?'<span class="n">'+m.num+'</span>':'')+'</div>';
+  });
+  ov.innerHTML=html;
+  var tp=MGSC.R.getElementById('sc-tip');if(tp){tp.hidden=!dots;tp.textContent=dots?'Chữ nhỏ, '+dots+' dòng hiện thành chấm tròn: đưa camera gần hơn, xoay ngang, hoặc bấm 📄 Danh sách.':'';}
+}
+function mgScanFreeze(on){
+  MGSC.frozen=on;MGSC.gen++;var f=MGSC.R.getElementById('sc-frz'),b=MGSC.R.getElementById('sc-frzb'),g=MGSC.gen;
+  if(on&&MGSC.srcKind==='cam'&&MGSC.video&&MGSC.video.videoWidth){
+    var c=mgScanGrab(MGSC.video,MGSC.video.videoWidth,MGSC.video.videoHeight);
+    f.width=c.width;f.height=c.height;f.getContext('2d').drawImage(c,0,0);MGSC.cap=c;f.hidden=false;
+    // đọc kỹ lại khung đã dừng
+    mgScanWorker().then(function(){if(MGSC.frozen)return mgScanOcrNow(c,g);});
+  }
+  if(!on){f.hidden=true;MGSC.cap=null;if(MGSC.srcKind!=='cam'){MGSC.srcKind='cam';if(!MGSC.stream)mgScanCam();}mgScanLoop(100);}
+  if(b){b.textContent=on?'▶ Quét tiếp':'⏸ Dừng hình';b.classList.toggle('on',on);}
+}
+function mgScanFile(e){
+  var f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  var u=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){
+    URL.revokeObjectURL(u);if(!MGSC.open)return;
+    MGSC.srcKind='img';var c=mgScanGrab(im,im.naturalWidth,im.naturalHeight),fr=MGSC.R.getElementById('sc-frz');
+    fr.width=c.width;fr.height=c.height;fr.getContext('2d').drawImage(c,0,0);fr.hidden=false;MGSC.cap=c;
+    MGSC.frozen=true;var b=MGSC.R.getElementById('sc-frzb');if(b){b.textContent='▶ Quét tiếp';b.classList.add('on');}
+    MGSC.items=[];MGSC.gen++;var g=MGSC.gen;mgScanDraw();mgScanLoad('⏳ Đang đọc chữ trên ảnh…');
+    mgScanWorker().then(function(){return mgScanOcrNow(c,g);}).then(function(){mgScanLoad('');},function(er){mgScanLoad('');mgScanFail((er&&er.message)||'Không đọc được ảnh');});
+  };
+  im.onerror=function(){URL.revokeObjectURL(u);mgScanFail('Không mở được ảnh này.');};
+  im.src=u;
+}
+function mgScanClick(e){
+  var t=e.target.closest('[data-a]');if(!t)return;
+  var a=t.getAttribute('data-a');
+  switch(a){
+    case 'close':mgScanClose();break;
+    case 'cust':MGSC.cust=!MGSC.cust;t.classList.toggle('on',MGSC.cust);t.setAttribute('aria-pressed',MGSC.cust?'true':'false');mgScanDraw();if(MGSC.panel)mgScanPanel(MGSC.panel,MGSC.pnArg);break;
+    case 'frz':mgScanFreeze(!MGSC.frozen);break;
+    case 'pick':MGSC.R.getElementById('sc-file').click();break;
+    case 'list':mgScanPanel('list');break;
+    case 'sum':mgScanPanel('sum');break;
+    case 'pclose':if(MGSC.panel==='it'&&MGSC.prev){var pv=MGSC.prev;MGSC.prev='';mgScanPanel(pv);}else{MGSC.prev='';mgScanPanel('');}break;
+    case 'it':var it=MGSC.items[+t.getAttribute('data-i')];if(it){if(MGSC.srcKind==='cam'&&!MGSC.frozen)mgScanFreeze(true);MGSC.prev='';mgScanPanel('it',it);}break;
+    case 'lv':var g=MGSC.agg[+t.getAttribute('data-n')];if(g){var lv=+t.getAttribute('data-v');g.lv=g.lv===lv?0:lv;}mgScanPanel(MGSC.panel,MGSC.pnArg,true);break;
+    case 'col':var g2=MGSC.agg[+t.getAttribute('data-n')];if(g2){var seq=[null,'o','r','g'],ci=seq.indexOf(g2.col);g2.col=seq[(ci+1)%seq.length];g2.man=true;}mgScanPanel(MGSC.panel,MGSC.pnArg,true);break;
+    case 'addr':var rn=+t.getAttribute('data-n'),rr=mgScanReg(rn);if(rr&&!MGSC.agg[rn]){MGSC.agg[rn]={num:rn,o:rr[3],col:null,meta:0,lv:0,man:false,at:Date.now()};mgScanCount();}mgScanPanel(MGSC.panel,MGSC.pnArg,true);break;
+    case 'del':delete MGSC.agg[+t.getAttribute('data-n')];mgScanCount();mgScanPanel(MGSC.panel,MGSC.pnArg,true);break;
+    case 'clr':if(confirm('Xoá toàn bộ tổng hợp của lần quét này?')){MGSC.agg={};mgScanCount();mgScanPanel('sum');}break;
+    case 'copy':mgScanCopy();break;
+    case 'go':var r=t.getAttribute('data-r');mgScanClose();try{mgShowSub('hb');if(MG.viewer&&MG.viewer.go)MG.viewer.go(r);var hh=document.getElementById('mg-hb-host');if(hh)window.scrollTo(0,Math.max(0,hh.getBoundingClientRect().top+window.pageYOffset-mgTopOffset()-8));}catch(er){}break;
+    case 'li':var it2=MGSC.items[+t.getAttribute('data-i')];if(it2){MGSC.prev='list';mgScanPanel('it',it2);}break;
+  }
+}
+function mgScanKem(s){return mgScanEsc(String(s||'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+function mgScanFirst(s,n){var t=String(s||''),out=[],re=/[^.;!?]+[.;!?]?/g,m;while((m=re.exec(t))&&out.length<(n||1)){if(m[0].trim())out.push(m[0].trim());}return out.join(' ');}
+function mgScanVdBtns(o,max){
+  var C=MG.hb.cards,ids=(o.vd||[]).filter(function(id){return C[id];}).slice(0,max||5);
+  if(!ids.length)return '';
+  return '<span class="lb">VĐ liên quan</span><div class="vd">'+ids.map(function(id){return '<button type="button" data-a="go" data-r="'+mgScanEsc(id)+'">'+mgScanEsc(C[id].t)+'</button>';}).join('')+'</div>';
+}
+function mgScanOrgBlock(o,full){
+  var h='';
+  if(o.dh)h+='<span class="lb">Biểu hiện hay gặp – hỏi khách</span><div>'+mgScanEsc(o.dh)+'</div>';
+  if(full&&o.cn)h+='<span class="lb">Là gì</span><div>'+mgScanEsc(mgScanFirst(o.cn,2))+'</div>';
+  if(!MGSC.cust&&o.ty)h+='<span class="lb">Trung y'+(o.tc?' · '+mgScanEsc(o.tc):'')+'</span><div>'+mgScanEsc(mgScanFirst(o.ty,2))+'</div>';
+  if(!MGSC.cust)h+=mgScanVdBtns(o,full?6:4);
+  if(!MGSC.cust&&o.kem)h+='<span class="lb">Thứ tự cân bằng</span><div class="chain">'+mgScanKem(o.kem)+'</div>';
+  if(o.kh)h+='<span class="lb">Khi nào đi khám</span><div>'+mgScanEsc(o.kh)+'</div>';
+  return h;
+}
+function mgScanItemHtml(it){
+  var pr=it.pr,m=pr.m,h='';
+  if(!m){return '<div class="note"><b>Dịch từng từ (tham khảo):</b><br>'+mgScanEsc(pr.w)+'</div><div class="lb">Chữ trên máy</div><div>'+mgScanEsc(pr.raw)+'</div>'+
+    '<div class="warn">Dòng này không có trong Cẩm nang – máy chỉ dịch từng từ, có thể chưa sát nghĩa. Không đọc cho khách như kết luận.</div>';}
+  h+='<div class="lb">Chữ trên máy</div><div style="color:#6A6052">'+mgScanEsc(pr.raw)+'</div>';
+  if(m.k==='r'){
+    var o=mgScanOrg(m.o),a=MGSC.agg[m.num],col=pr.meta?null:(a&&a.col)||it.col;
+    h+='<h3>Vùng '+m.num+' · '+mgScanEsc(m.vi)+'</h3>'+(o?'<div>Thuộc bộ phận: <b>'+mgScanEsc(o.h)+'</b>'+(m.g?' · nhóm '+mgScanEsc(m.g):'')+'</div>':'');
+    if(pr.meta)h+='<div class="note">Dòng có chữ <b>META-therapy</b>: máy đã chạy một lượt cân bằng META ở vùng này (nhiều dòng liền nhau = nhiều lượt). Đây không phải kết quả đọc.</div>';
+    else if(col)h+='<div class="note"><span class="dot '+col+'"></span>Màu chữ nhận được: <b>'+MGSC_COL[col][0]+'</b> – '+MGSC_COL[col][1]+'. Màu có thể lệch do ánh sáng: kiểm tra lại trên màn hình.</div>';
+    if(pr.level)h+='<div class="note">Cấp quét sâu: '+mgScanEsc(pr.level)+'</div>';
+    if(o)h+=mgScanOrgBlock(o,true);
+    h+='<div class="row2"><button type="button" data-a="go" data-r="r-'+m.num+'">📖 Mở vùng '+m.num+'</button>'+(o?'<button type="button" data-a="go" data-r="o-'+mgScanEsc(o.k)+'">📖 Mở bộ phận</button>':'')+
+      (MGSC.agg[m.num]?'':'<button type="button" data-a="addr" data-n="'+m.num+'">➕ Thêm vào Tổng hợp</button>')+'</div>';
+    if(MGSC.agg[m.num])h+=mgScanLvHtml(MGSC.agg[m.num]);
+    return h;
+  }
+  if(m.k==='g'){
+    if(MGSC.cust)return '<div class="warn">Dòng này là nhãn tham chiếu nội bộ – kỹ thuật viên xem riêng.</div>';
+    return h+'<div class="warn"><b>NHÃN GEN – không đọc cho khách.</b> Nhãn tham chiếu của phần mềm, không phải xét nghiệm gen, không phải chẩn đoán. Máy không phát hiện, không chẩn đoán ung thư.</div>'+
+      '<div class="lb">Nghĩa (cho kỹ thuật viên)</div><div><b>'+mgScanEsc(m.t)+'</b>: '+mgScanEsc(m.vi)+'</div><div class="row2"><button type="button" data-a="go" data-r="p-d3">📖 Mở D3 Quét sâu</button></div>';
+  }
+  if(m.k==='d'||m.k==='l'){
+    h+='<h3>'+mgScanEsc(m.vi)+'</h3>';
+    if(m.full&&m.full!==m.vi)h+='<div class="note">'+mgScanEsc(m.full)+'</div>';
+    if(pr.level)h+='<div class="lb">Cấp quét sâu</div><div>'+mgScanEsc(pr.level)+'</div>';
+    if(m.sub)h+='<div class="lb">Phần chữ chưa có trong từ điển</div><div>'+mgScanEsc(m.sub)+'</div>';
+    h+='<div class="note">Máy đọc tần số đi từ cơ quan xuống mô, tế bào rồi tới phân tử, so với mẫu chuẩn của máy. Đây là tên mẫu để so sánh, không phải xét nghiệm.</div>';
+    return h+'<div class="row2"><button type="button" data-a="go" data-r="p-d3">📖 Mở D3 Quét sâu</button></div>';
+  }
+  h+='<h3>'+mgScanEsc(m.vi)+'</h3>'+(m.x?'<div class="note">'+mgScanEsc(m.x)+'</div>':'');
+  if(pr.labOnly)h+='<div class="note">Đây là nhãn trên khung thông tin khách. App không ghi lại phần thông tin cá nhân.</div>';
+  return h+'<div class="row2"><button type="button" data-a="go" data-r="p-a3">📖 Mở A3 Đọc kết quả</button><button type="button" data-a="go" data-r="p-a2">📖 Mở A2 Quét</button></div>';
+}
+function mgScanLvHtml(a){
+  var h='<span class="lb">Cấp trên hình cơ quan (1–6) – chọn theo ký hiệu đang thấy</span><div class="lv">';
+  MGSC_LVL.forEach(function(l){h+='<button type="button" class="'+(a.lv===l[0]?'on':'')+'" data-a="lv" data-n="'+a.num+'" data-v="'+l[0]+'" title="'+mgScanEsc(l[1])+'">'+l[0]+'</button>';});
+  h+='</div>'+(a.lv?'<div style="font-size:13.5px;color:#6A6052">Cấp '+a.lv+': '+mgScanEsc(MGSC_LVL[a.lv-1][1])+'</div>':'');
+  return h;
+}
+function mgScanScore(a){var s=a.col?MGSC_COL[a.col][2]:0;if(a.lv>=6)s=Math.max(s,3.5);else if(a.lv===5)s=Math.max(s,2.5);else if(a.lv===4)s=Math.max(s,1.5);return s;}
+function mgScanSummary(){
+  var A=Object.keys(MGSC.agg).map(function(k){return MGSC.agg[k];}),byO={},orgs=[];
+  A.forEach(function(a){var o=mgScanOrg(a.o);if(!o)return;if(!byO[o.k]){byO[o.k]={o:o,regs:[],sc:0};orgs.push(byO[o.k]);}byO[o.k].regs.push(a);byO[o.k].sc=Math.max(byO[o.k].sc,mgScanScore(a));});
+  orgs.forEach(function(x){x.regs.sort(function(a,b){return a.num-b.num;});});
+  orgs.sort(function(a,b){return b.sc-a.sc||a.regs[0].num-b.regs[0].num;});
+  return {A:A,orgs:orgs,att:orgs.filter(function(x){return x.sc>=1.5;}),other:orgs.filter(function(x){return x.sc<1.5;})};
+}
+function mgScanAsk(o){
+  var p=String(o.dh||'').split(/[;.]/)[0].split(',').map(function(s){return s.trim();}).filter(Boolean).slice(0,3);
+  if(!p.length)return '';var s=p.join(', ');return s.charAt(0).toLowerCase()+s.slice(1);
+}
+function mgScanSumHtml(){
+  var S=mgScanSummary(),A=S.A,nr=A.filter(function(a){return a.col==='r';}).length,no=A.filter(function(a){return a.col==='o';}).length,nm=A.filter(function(a){return a.meta;}).length,h='';
+  if(!A.length)return '<div class="note">Chưa có vùng nào. Rà camera lên <b>danh sách phiên quét</b> (các dòng ngày + tên vùng) hoặc màn hình từng vùng; app tự gom vào đây.</div>'+
+    '<div class="note">Mỗi vùng: app tự nhận <b>màu chữ</b> (đỏ = lệch nhiều, cam = cần chú ý, xanh/đen = không lệch nổi bật). Khi mở hình cơ quan trên máy, chọn thêm <b>cấp 1–6</b> theo ký hiệu đang thấy.</div>';
+  h+='<div class="sum"><span>'+A.length+' vùng</span>'+(nr?'<span style="color:#B3261E">'+nr+' đỏ</span>':'')+(no?'<span style="color:#C8650A">'+no+' cam</span>':'')+(nm?'<span>'+nm+' vùng đã chạy META</span>':'')+'</div>';
+  h+='<div class="warn">Kết quả máy là <b>tham khảo theo tần số</b>, không phải chẩn đoán. Màu, cấp là thang của phần mềm, không phải mức độ bệnh. Không đổi thuốc bác sĩ kê theo kết quả máy.</div>';
+  if(S.att.length){
+    var top=S.att.slice(0,3),names=top.map(function(x){return x.o.h;}),ask=mgScanAsk(top[0].o);
+    h+='<h3>💬 Câu nói với khách</h3><div class="say">“Hôm nay máy gợi ý mình chú ý ở: <b>'+mgScanEsc(names.join(', '))+'</b>. Đây là kết quả tham khảo theo tần số, không phải chẩn đoán.'+
+      (ask?' Dạo này anh/chị có hay '+mgScanEsc(ask)+' không?':'')+'”</div>';
+    if(!MGSC.cust){
+      var roots=[];top.forEach(function(x){if(x.o.tc&&roots.indexOf(x.o.tc)<0)roots.push(x.o.tc);});
+      h+='<h3>🧭 Gợi ý thứ tự cân bằng buổi này</h3><div class="chain">① <b>Tự chủ (130–133)</b> → ② Gốc theo Trung y'+(roots.length?': '+mgScanEsc(roots.join(', ')):'')+' → ③ '+
+        top.map(function(x){return '<b>'+mgScanEsc(x.o.h)+' ('+x.regs.map(function(a){return a.num;}).join(', ')+')</b>';}).join(' → ')+' → ④ Thần kinh, mạch máu nuôi vùng</div>'+
+        '<div style="font-size:13.5px;color:#6A6052;margin-top:4px">Tự chủ + 1–3 vùng mỗi buổi; vùng đầu, thần kinh luôn nhẹ; nhãn vi sinh để sau cùng (A4).</div>';
+    }
+    h+='<h3>⚠️ Bộ phận cần chú ý ('+S.att.length+')</h3>';
+    S.att.forEach(function(x){h+=mgScanOrgCard(x,true);});
+  }else h+='<div class="note">Chưa có vùng màu <b>đỏ / cam</b> hoặc cấp 4–6. Nếu màu nhận sai do ánh sáng, chạm vào chấm màu để sửa.</div>';
+  if(S.other.length){h+='<h3>Vùng khác đã nhận ('+S.other.reduce(function(n,x){return n+x.regs.length;},0)+')</h3>';S.other.forEach(function(x){h+=mgScanOrgCard(x,false);});}
+  // theo nhóm cơ thể
+  var G={};A.forEach(function(a){var r=mgScanReg(a.num);if(!r)return;var g=r[4]||'Khác';if(!G[g])G[g]={n:0,att:0};G[g].n++;if(mgScanScore(a)>=1.5)G[g].att++;});
+  var gk=Object.keys(G).sort(function(a,b){return G[b].att-G[a].att||G[b].n-G[a].n;});
+  if(gk.length){h+='<h3>Theo nhóm cơ thể</h3><div>'+gk.map(function(g){return '<span class="tag'+(G[g].att?' red':'')+'">'+mgScanEsc(g)+': '+G[g].n+(G[g].att?' · '+G[g].att+' cần chú ý':'')+'</span>';}).join(' ')+'</div>';}
+  h+='<div class="row2"><button type="button" data-a="copy">📋 Chép tóm tắt</button><button type="button" data-a="clr">🗑 Xoá tổng hợp</button></div>'+
+    '<div style="font-size:12.5px;color:#6A6052">Tổng hợp chỉ nằm trong bộ nhớ máy, mất khi đóng app hoặc Thoát. Muốn lưu: chép tóm tắt rồi dán vào Phiếu ghi buổi (đã hỏi khách đồng ý).</div>';
+  return h;
+}
+function mgScanOrgCard(x,full){
+  var o=x.o,top=x.regs.reduce(function(m,a){return mgScanScore(a)>mgScanScore(m)?a:m;},x.regs[0]),c=top.col==='r'||top.lv>=6?'r':(top.col==='o'||top.lv>=4?'o':'');
+  var h='<div class="org '+c+'"><h4>'+mgScanEsc(o.h)+(o.tc&&!MGSC.cust?'<small>Trung y: '+mgScanEsc(o.tc)+'</small>':'')+'</h4>';
+  x.regs.forEach(function(a){var r=mgScanReg(a.num);
+    h+='<div class="rg"><button type="button" class="cb" data-a="col" data-n="'+a.num+'" title="Chạm để sửa màu"><span class="dot '+(a.col||'')+'"></span>'+(a.col?MGSC_COL[a.col][0]:'Chưa rõ màu')+'</button>'+
+      '<div class="nm"><b>'+a.num+'</b> · '+mgScanEsc(r?r[2]:'')+(a.meta?' <span class="tag">META</span>':'')+(a.lv?' <span class="tag'+(a.lv>=5?' red':'')+'">Cấp '+a.lv+'</span>':'')+'<small>'+mgScanEsc(r?r[1]:'')+'</small></div>'+
+      '<button type="button" class="cb" data-a="del" data-n="'+a.num+'" aria-label="Bỏ vùng này">✕</button></div>';
+    if(full)h+=mgScanLvHtml(a);
+  });
+  if(full){h+=mgScanOrgBlock(o,false);if(top.lv>=6)h+='<div class="warn">Cấp 6 – suy giảm rõ: nên khuyên khách đi khám.</div>';}
+  h+='<div class="row2"><button type="button" data-a="go" data-r="o-'+mgScanEsc(o.k)+'">📖 Mở '+mgScanEsc(o.h)+'</button></div></div>';
+  return h;
+}
+function mgScanCopy(){
+  var S=mgScanSummary(),L=['Tổng hợp quét MagnoSeek – tham khảo theo tần số, không phải chẩn đoán'];
+  if(S.att.length){L.push('Cần chú ý:');S.att.forEach(function(x){L.push('• '+x.o.h+': '+x.regs.map(function(a){var r=mgScanReg(a.num);return a.num+' '+(r?r[2]:'')+(a.col?' ['+MGSC_COL[a.col][0]+']':'')+(a.lv?' [cấp '+a.lv+']':'');}).join('; '));});}
+  if(S.other.length){L.push('Vùng khác: '+S.other.map(function(x){return x.o.h+' ('+x.regs.map(function(a){return a.num;}).join(', ')+')';}).join('; '));}
+  var txt=L.join('\n');
+  var done=function(){if(typeof showToast==='function')showToast('📋 Đã chép tóm tắt');};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){prompt('Chép đoạn này:',txt);});else prompt('Chép đoạn này:',txt);
+}
+function mgScanListHtml(){
+  var its=MGSC.items.filter(function(it){return !mgScanHide(it);}).map(function(it){return {it:it,i:MGSC.items.indexOf(it)};}).sort(function(a,b){return a.it.b.y0-b.it.b.y0;});
+  if(!its.length)return '<div class="note">Chưa đọc được dòng nào trên hình hiện tại.</div>';
+  return its.map(function(x){var it=x.it,m=it.pr.m;
+    return '<div class="li" data-a="li" data-i="'+x.i+'"><span class="dot '+(it.col||'')+'"></span><div class="t"><b>'+mgScanEsc(mgScanLabel(it))+(m&&m.k==='r'?' <span class="tag">'+m.num+'</span>':'')+'</b><small>'+mgScanEsc(it.pr.raw)+'</small></div></div>';}).join('');
+}
+function mgScanPanel(kind,arg,keep){
+  var P=MGSC.R&&MGSC.R.getElementById('sc-pn');if(!P)return;
+  var sc=keep&&P.querySelector('.pb')?P.querySelector('.pb').scrollTop:0;
+  MGSC.panel=kind;MGSC.pnArg=arg;
+  if(!kind){P.innerHTML='';if(!MGSC.frozen)mgScanLoop(150);return;}
+  var title=kind==='sum'?'📋 Tổng hợp vùng đã quét':kind==='list'?'📄 Các dòng đọc được':'Giải thích';
+  var body=kind==='sum'?mgScanSumHtml():kind==='list'?mgScanListHtml():mgScanItemHtml(arg);
+  P.innerHTML='<div class="pn" role="dialog" aria-label="'+mgScanEsc(title)+'"><div class="ph"><button type="button" class="x" data-a="pclose" aria-label="Quay lại">◀</button><b>'+mgScanEsc(title)+'</b>'+
+    (MGSC.cust?'<span class="tag">Chế độ cho khách</span>':'')+'</div><div class="pb">'+body+'</div></div>';
+  if(sc)P.querySelector('.pb').scrollTop=sc;
 }
 
 </script>
