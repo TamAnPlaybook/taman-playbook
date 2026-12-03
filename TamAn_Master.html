@@ -1,4 +1,4 @@
-<!-- VERSION: v7.62-giam-luot-doc -->
+<!-- VERSION: v7.63-gian-ping -->
 <!-- v7.22 — Cẩm nang v2.2: trình xem nhận số vùng theo dữ liệu (không cố định 248) – liên kết số vùng, trang 'N vùng theo số', ô trang đầu; trang danh mục vùng ghi đúng là số trong sách xếp theo nhóm; kiểm tra file nạp: 248–400 vùng, số vùng liền mạch 1..N. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.21 — Cẩm nang v2.1: gom 'Vấn đề' và 'VĐ quan trọng' thành một mục 'VĐ' (trang VĐ theo nhóm / mục lục / A–Z gồm cả VĐ hay gặp; bộ phận có một mục 'VĐ ở bộ phận này'; tìm kiếm một loại 'VĐ'); thẻ VĐ có mục 'Chi tiết đầy đủ' (ct, mở sẵn khi vào thẳng thẻ); ô trang đầu 'VĐ' và 'Bộ phận A–Z'; kiểm tra file nạp thêm card.ct, nVdAll. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.20 — Cẩm nang v2.0: trang 'Bộ phận cơ thể (nam – nữ)' (#bp-az, lọc #bp-nam / #bp-nu) theo 13 vùng cơ thể; thẻ bộ phận kind 'b' (là gì Tây y · hay gặp · Trung y · vùng gần nhất trên máy · cân bằng · đi khám) cho bộ phận máy không có vùng riêng (dương vật, âm hộ, lưỡi, móng…); trang thẻ #bp-*; mục 'Bộ phận nhỏ xem ở vùng này' ở từng bộ phận; A–Z và tìm kiếm có bộ phận bổ sung; kiểm tra file nạp thêm db.bp/organ.bp/card.al. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
@@ -3215,7 +3215,7 @@ async function _fetchAccountsRaw(){
 // ================================================================
 var _presTimer=null,_presVisHooked=false;          // heartbeat phía user
 var _presUnsub=null,_presTick=null,_presAccts=null; // watcher phía QTV
-var PRESENCE_PING_MS=60000, PRESENCE_ONLINE_MS=150000, PRESENCE_AWAY_MS=600000;
+var PRESENCE_PING_MS=120000, PRESENCE_ONLINE_MS=300000, PRESENCE_AWAY_MS=900000; // v7.63 — ping 2 phút (trước 1 phút) → giảm ½ lượt ghi + lượt đọc QTV; ngưỡng online/vắng giãn theo
 function presencePing(){
   if(!fbDb||!fbUser)return;
   if(document.visibilityState==='hidden')return; // tab ẩn → không tính là đang dùng
@@ -13405,12 +13405,17 @@ function trackSub(grp,sub){
   else if(grp==='res')trackEvent('results');
   else if(grp==='map')trackEvent('map');
 }
+var _actCloudAt=0,_actCloudDirty=false,ACT_CLOUD_MS=300000; // v7.63 — nhật ký hoạt động: lưu máy mỗi 30s, ghi MÂY tối đa 5 phút/lần (trước 30s) + khi ẩn/đóng app
 function trackFlush(force){
-  if(!_act||!_actDirty)return;
-  _pruneActDays();
-  try{nmSet('activity_v1',JSON.stringify(_act));}catch(e){}
-  if(fbDb&&fbUser)fsSet('activity',_act).catch(function(){});
-  _actDirty=false;
+  if(_act&&_actDirty){
+    _pruneActDays();
+    try{nmSet('activity_v1',JSON.stringify(_act));}catch(e){}
+    _actDirty=false;_actCloudDirty=true;
+  }
+  if(!_act||!_actCloudDirty||!fbDb||!fbUser)return;
+  if(!force&&Date.now()-_actCloudAt<ACT_CLOUD_MS)return;
+  _actCloudAt=Date.now();_actCloudDirty=false;
+  fsSet('activity',_act).catch(function(){_actCloudDirty=true;});
 }
 // ───── Engine phân tích ─────
 function analyzeUser(u){
