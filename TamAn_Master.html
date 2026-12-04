@@ -1,6 +1,7 @@
-<!-- VERSION: v7.65-mg-ban-do-nang-luong -->
+<!-- VERSION: v7.66-tu-tam-khoa -->
 <!-- v7.65 — Cẩm nang v2.3: mỗi bộ phận có 🧍 hình minh họa vị trí (tự vẽ, không lấy hình của máy), 🧭 Đọc bản đồ năng lượng cấp 1–6 (Trung y + Tây y), 🩻 giải phẫu hình ảnh + số đo tham khảo + xét nghiệm nên làm; thẻ bộ phận cơ thể có hình nhỏ; mục A7 đọc báo cáo PDF của máy; trang đầu có ô A7; tìm kiếm gồm cả giải phẫu hình ảnh. 📷 Quét màn hình máy: hình vị trí trong giải thích vùng, bản đồ cơ thể tô màu trong Tổng hợp, nghĩa cấp 1–6 theo từng bộ phận; chú giải cấp 1–6 đúng báo cáo của máy. Kiểm tra file nạp: trường mới không bắt buộc, có thì đúng kiểu. Không đổi dữ liệu khách, Rules. -->
 <!-- v7.64 — 🔬 MagnoSeek: nút 📷 Quét màn hình máy (kiểu dịch bằng camera): rà camera lên màn hình máy → chữ tiếng Anh hiện tiếng Việt đè lên hình, chạm để xem giải thích (vùng → bộ phận, biểu hiện hay gặp để hỏi khách, Trung y, VĐ liên quan, thứ tự cân bằng, khi nào đi khám; từ quét sâu; nhãn gen = nội bộ); 📋 Tổng hợp các vùng đã nhận theo màu chữ đỏ/cam/xanh + cấp 1–6 trên hình cơ quan (KTV chọn) → bộ phận cần chú ý, câu nói với khách, gợi ý thứ tự cân bằng; 👥 chế độ cho khách ẩn nhãn gen/vi sinh/dịch từng từ; 🖼 đọc ảnh có sẵn. Nhận dạng chữ Tesseract 5.1.1 (eng) chạy trên máy – ảnh không lưu, không gửi; không ghi Firestore, không localStorage; Thoát = xoá. Dữ liệu dịch lấy từ Cẩm nang đã nạp (không đổi file Cẩm nang). -->
+<!-- v7.66 — TỰ TẠM KHOÁ: tài khoản không vào app ≥ 15 ngày (registration.autoLockDays, 0 = tắt) bị chặn ở gateLogin (đọc accounts/{uid} trước khi ping); QTV không bao giờ bị khoá; QTV chính đổi ngưỡng + bấm 🔓 Mở trong bảng "Không hoạt động" (registration.autoUnlock[uid], hiệu lực N ngày). -->
 <!-- v7.22 — Cẩm nang v2.2: trình xem nhận số vùng theo dữ liệu (không cố định 248) – liên kết số vùng, trang 'N vùng theo số', ô trang đầu; trang danh mục vùng ghi đúng là số trong sách xếp theo nhóm; kiểm tra file nạp: 248–400 vùng, số vùng liền mạch 1..N. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.21 — Cẩm nang v2.1: gom 'Vấn đề' và 'VĐ quan trọng' thành một mục 'VĐ' (trang VĐ theo nhóm / mục lục / A–Z gồm cả VĐ hay gặp; bộ phận có một mục 'VĐ ở bộ phận này'; tìm kiếm một loại 'VĐ'); thẻ VĐ có mục 'Chi tiết đầy đủ' (ct, mở sẵn khi vào thẳng thẻ); ô trang đầu 'VĐ' và 'Bộ phận A–Z'; kiểm tra file nạp thêm card.ct, nVdAll. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.20 — Cẩm nang v2.0: trang 'Bộ phận cơ thể (nam – nữ)' (#bp-az, lọc #bp-nam / #bp-nu) theo 13 vùng cơ thể; thẻ bộ phận kind 'b' (là gì Tây y · hay gặp · Trung y · vùng gần nhất trên máy · cân bằng · đi khám) cho bộ phận máy không có vùng riêng (dương vật, âm hộ, lưỡi, móng…); trang thẻ #bp-*; mục 'Bộ phận nhỏ xem ở vùng này' ở từng bộ phận; A–Z và tìm kiếm có bộ phận bổ sung; kiểm tra file nạp thêm db.bp/organ.bp/card.al. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
@@ -3244,6 +3245,32 @@ function _presTime(v){
   if(typeof v.toDate==='function'){try{return v.toDate().getTime();}catch(e){return 0;}}
   var t=new Date(v).getTime();return isNaN(t)?0:t;
 }
+// v7.66 — TỰ TẠM KHOÁ tài khoản không vào app ≥ N ngày (registration.autoLockDays: mặc định 15, 0 = tắt).
+//   Mở khoá: QTV chính ghi registration.autoUnlock[uid]=ISO → hiệu lực N ngày kể từ lúc mở (đủ để họ vào lại; vào rồi thì lastActive mới hơn).
+var AUTO_LOCK_DEFAULT=15;
+function autoLockDays(reg){
+  var d=reg?reg.autoLockDays:undefined;
+  if(d===0||d==='0')return 0;
+  d=parseInt(d,10);return d>0?d:AUTO_LOCK_DEFAULT;
+}
+function _acctLastSeen(v){ // v = dữ liệu thô accounts/{uid}
+  if(!v)return 0;
+  return Math.max(_presTime(v.lastActive),_presTime(v.lastActiveIso),_presTime(v.updatedAt));
+}
+// trả về số ngày vắng nếu đang bị TỰ KHOÁ, ngược lại null (chưa từng vào / không rõ → không khoá oan)
+function autoLockState(reg,uid,last,now){
+  var d=autoLockDays(reg);if(!d||!last)return null;
+  var days=Math.floor((now-last)/864e5);if(days<d)return null;
+  var un=_presTime(reg&&reg.autoUnlock&&reg.autoUnlock[uid]);
+  if(un&&un>last&&(now-un)<d*864e5)return null;
+  return days;
+}
+async function _readOwnAcct(uid){
+  if(!fbReady)await loadFirebase();
+  var m=await import(FB_STORE);
+  var s=await m.getDoc(m.doc(fbDb,'accounts',uid));
+  return s.exists()?s.data():null;
+}
 function stopPresenceWatch(){
   if(_presUnsub){try{_presUnsub();}catch(e){}_presUnsub=null;}
   if(_presTick){clearInterval(_presTick);_presTick=null;}
@@ -5602,19 +5629,26 @@ function gateLogin(user){
   // QTV chính có thể khoá đăng nhập 1 email; và (tuỳ chọn) bắt buộc xác minh email
   Promise.all([
     fsGetGlobal('registration').catch(function(){return null;}),
-    fsGetGlobal('admins').catch(function(){return null;})
+    fsGetGlobal('admins').catch(function(){return null;}),
+    _readOwnAcct(user.uid).catch(function(){return null;})
   ]).then(function(r){
-    var reg=r[0],admins=r[1];
+    var reg=r[0],admins=r[1],acc=r[2];
     var blocked=(reg&&reg.blockedEmails)||[];
     var email=(user.email||'').toLowerCase();
     var isBlocked=!!email&&blocked.some(function(x){return String(x).toLowerCase()===email;});
-    if(isBlocked){
+    var _kick=function(msg){
       fbSignOut().catch(function(){});
       document.getElementById('setup-screen').style.display='flex';
       document.getElementById('app').style.display='none';
       showFbForm('login');
-      showLoginErr('login','Tài khoản này đã bị khoá đăng nhập. Vui lòng liên hệ quản trị viên.');
-      return;
+      showLoginErr('login',msg);
+    };
+    if(isBlocked){ _kick('Tài khoản này đã bị khoá đăng nhập. Vui lòng liên hệ quản trị viên.'); return; }
+    // v7.66 — TỰ TẠM KHOÁ: không vào app ≥ N ngày (mặc định 15) → chặn tới khi QTV chính bấm 🔓 Mở. QTV không bao giờ bị khoá.
+    var isAdm=!!email&&!!(admins&&admins.emails&&admins.emails.some(function(x){return String(x).toLowerCase()===email;}));
+    if(!isAdm&&acc){
+      var lkDays=autoLockState(reg,user.uid,_acctLastSeen(acc),Date.now());
+      if(lkDays!==null){ _kick('🔒 Tài khoản đang TẠM KHOÁ vì đã '+lkDays+' ngày không vào app (quy định: '+autoLockDays(reg)+' ngày). Dữ liệu vẫn giữ nguyên — vui lòng nhắn tuyến trên / quản trị viên để được mở lại.'); return; }
     }
     if(needEmailVerify(reg,user,admins)){ showVerifyGate(user); return; }
     enterAppFirebase(user);
@@ -11039,7 +11073,8 @@ async function scanInactive(){
     var leader='';
     if(my){if(!my.parentId)leader='(Gốc)';else{var hd=teamHeadOf(my);leader=hd?hd.name:'';}}
     return {uid:a.uid,name:a.name||rName||a.email||'(không tên)',idName:rName,email:a.email||'',code:code,
-      leader:leader,matched:!!my,last:last,days:last?Math.floor((now-last)/864e5):null};
+      leader:leader,matched:!!my,last:last,days:last?Math.floor((now-last)/864e5):null,
+      lockLast:Math.max(last,_presTime(a.updatedAt))}; // v7.66 — mốc dùng cho TỰ TẠM KHOÁ (khớp gateLogin)
   });
 }
 function renderInactiveRemind(){
@@ -11067,6 +11102,16 @@ function renderInactiveRemind(){
   if(!shown.length){el.innerHTML=h+'<div style="font-size:13px;color:#1A7A5E;padding:6px 0">🎉 Không có ai — cả đội đều đang hoạt động.</div>';return;}
   // v7.05 — QTV chính: tạm đóng / mở lại / xoá tài khoản ngay trong bảng (dùng chung handler data-block-email / data-unblock-email / data-del-acct-uid)
   var ctx=_presCtx||{adminEmailsLc:[],blockedNow:[],isMainAdmin:false};
+  // v7.66 — TỰ TẠM KHOÁ sau N ngày không vào app
+  var lkD=ctx.autoLockDays===undefined?AUTO_LOCK_DEFAULT:ctx.autoLockDays,nowT=Date.now();
+  h+='<div style="font-size:12.5px;line-height:1.6;margin-bottom:8px;padding:8px 10px;border-radius:8px;background:#FFF6E5;border:1px solid #F3D9A4">⏳ <b>Tự tạm khoá:</b> ';
+  if(ctx.isMainAdmin){
+    h+='<select class="nmod-inp" data-autolock-days style="width:auto;padding:4px 6px">';
+    [[0,'Tắt'],[15,'sau 15 ngày'],[30,'sau 30 ngày'],[60,'sau 60 ngày'],[90,'sau 90 ngày']].forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===lkD?' selected':'')+'>'+o[1]+'</option>';});
+    if([0,15,30,60,90].indexOf(lkD)<0)h+='<option value="'+lkD+'" selected>sau '+lkD+' ngày</option>';
+    h+='</select>';
+  }else h+='<b>'+(lkD?'sau '+lkD+' ngày':'đang tắt')+'</b>';
+  h+=' <span style="color:#666">— ai không vào app '+(lkD||'N')+' ngày trở lên sẽ <b>bị chặn đăng nhập</b> (dữ liệu giữ nguyên) tới khi QTV chính bấm <b>🔓 Mở</b>; mở xong họ có '+(lkD||'N')+' ngày để vào lại. QTV không bao giờ bị khoá.</span></div>';
   if(ctx.isMainAdmin)h+='<div style="font-size:12px;color:#666;margin-bottom:8px;line-height:1.6">🔒 <b>Tạm đóng</b> = chặn đăng nhập, giữ nguyên dữ liệu · 🔓 <b>Mở</b> = cho vào lại · 🗑️ <b>Xoá</b> = xoá <b>vĩnh viễn</b> tài khoản + dữ liệu cloud (có xác nhận).</div>';
   h+='<div class="ina-wrap"><table class="ina-t"><tr><th>#</th><th>Tên</th><th>Email</th><th>Nhánh Leader</th><th>Mã ID</th><th>Vắng</th><th></th></tr>';
   var lastLd=null;
@@ -11076,7 +11121,8 @@ function renderInactiveRemind(){
     var dc=x.days===null?'#7B1FA2':x.days>=30?'#C62828':'#E65100';
     var em=String(x.email||'').toLowerCase(),isAdm=!!em&&ctx.adminEmailsLc.indexOf(em)>=0;
     var isBlk=!!em&&ctx.blockedNow.some(function(b){return String(b).toLowerCase()===em;});
-    h+='<tr'+(isBlk?' class="ina-blk"':'')+'><td>'+(i+1)+'</td><td><b>'+escHtml(x.name)+'</b>'+(isBlk?' <span class="ina-tag">🔒 đã tạm đóng</span>':'')+(x.idName&&noAccent(x.idName)!==noAccent(x.name)?'<div class="ina-sub">ID: '+escHtml(x.idName)+'</div>':'')+'</td>';
+    var isAuto=!isBlk&&!isAdm&&autoLockState({autoLockDays:lkD,autoUnlock:ctx.autoUnlock},x.uid,x.lockLast||x.last,nowT)!==null; // v7.66
+    h+='<tr'+(isBlk||isAuto?' class="ina-blk"':'')+'><td>'+(i+1)+'</td><td><b>'+escHtml(x.name)+'</b>'+(isBlk?' <span class="ina-tag">🔒 đã tạm đóng</span>':'')+(isAuto?' <span class="ina-tag">⏳🔒 tự tạm khoá</span>':'')+(x.idName&&noAccent(x.idName)!==noAccent(x.name)?'<div class="ina-sub">ID: '+escHtml(x.idName)+'</div>':'')+'</td>';
     h+='<td class="ina-mail">'+escHtml(x.email||'—')+'</td>';
     h+='<td>'+(x.matched?escHtml(x.leader||'—'):'<span style="color:#B07A00">chưa khớp cây</span>')+'</td>';
     h+='<td>'+(x.code?'<b>'+escHtml(x.code)+'</b>':'<span style="color:#999">—</span>')+'</td>';
@@ -11086,6 +11132,7 @@ function renderInactiveRemind(){
       if(isAdm)h+='<span style="font-size:11.5px;color:#1A7A5E;font-weight:700;align-self:center">QTV</span>';
       else{
         if(isBlk)h+='<button class="btn btn-g btn-sm" data-unblock-email="'+escHtml(em)+'" title="Mở lại quyền đăng nhập">🔓 Mở</button>';
+        else if(isAuto)h+='<button class="btn btn-g btn-sm" data-autounlock-uid="'+escHtml(x.uid)+'" data-autounlock-name="'+escHtml(x.name)+'" title="Mở tự tạm khoá — họ có '+lkD+' ngày để vào lại">🔓 Mở</button>';
         else h+='<button class="btn btn-r btn-sm" data-block-email="'+escHtml(em)+'" title="Tạm đóng (chặn đăng nhập, giữ dữ liệu)">🔒 Tạm đóng</button>';
         h+='<button class="btn btn-sm" style="background:#7A1212;color:#fff" data-del-acct-uid="'+escHtml(x.uid)+'" data-del-acct-email="'+escHtml(em)+'" data-del-acct-name="'+escHtml(x.name)+'" title="Xoá vĩnh viễn">🗑️ Xoá</button>';
       }
@@ -14106,6 +14153,7 @@ function renderAdminPage(){
       // v6.40 — GỘP "Đang online (real-time)" + "Tài khoản đã đăng ký" thành 1 danh sách (giữ đủ tính năng 2 box cũ)
       _presCtx={adminEmailsLc:admins.emails.map(function(x){return String(x).toLowerCase();}),
         blockedNow:(reg&&reg.blockedEmails)||[],
+        autoLockDays:autoLockDays(reg),autoUnlock:Object.assign({},(reg&&reg.autoUnlock)||{}), // v7.66
         isMainAdmin:(admins.emails[0]===myEmail)};
       h+='<div class="adm-box"><div class="adm-title">🟢 Đang online & Tài khoản đã đăng ký</div>';
       h+='<div style="font-size:13px;color:#666;line-height:1.6;margin-bottom:10px">Mỗi người đăng nhập sẽ tự xuất hiện ở đây, <b>cập nhật tự động theo thời gian thực</b>. 🟢 = đang online (hoạt động trong ~2 phút) · 🟡 = vừa rời (≤10 phút) · ⚪ = offline. Đang online lên đầu, tài khoản <b>bị khoá</b> tự dồn xuống cuối. Bấm <b>👁️ Xem</b> để xem nội dung bên trong (sơ đồ + thành viên)'+(_presCtx.isMainAdmin?', <b>🔒 Khoá</b> để chặn đăng nhập, <b>🔓 Mở khoá</b> để cho phép lại, <b>🗑️ Xoá</b> để xoá <b>vĩnh viễn</b> tài khoản + toàn bộ dữ liệu cloud của họ (có xác nhận)':'')+'.</div>';
@@ -15510,6 +15558,19 @@ document.addEventListener('click',function(e){
     }).catch(function(err){showToast('Lỗi: '+err.message);});
     return;
   }
+  // v7.66 — QTV chính: MỞ tài khoản bị TỰ TẠM KHOÁ (ghi registration.autoUnlock[uid])
+  t=e.target.closest('[data-autounlock-uid]');
+  if(t){
+    var auid=t.getAttribute('data-autounlock-uid'),anm=t.getAttribute('data-autounlock-name')||'';
+    if(!auid)return;
+    var aiso=new Date().toISOString(),apatch={};apatch[auid]=aiso;
+    fsSetGlobal('registration',{autoUnlock:apatch}).then(function(){
+      if(_presCtx){_presCtx.autoUnlock=_presCtx.autoUnlock||{};_presCtx.autoUnlock[auid]=aiso;}
+      var lk=(_presCtx&&_presCtx.autoLockDays)||AUTO_LOCK_DEFAULT;
+      showToast('✓ Đã mở '+anm+' — nhắc họ vào app trong '+lk+' ngày');renderInactiveRemind();
+    }).catch(function(err){showToast('Lỗi: '+err.message);});
+    return;
+  }
   // QTV chính: MỞ KHOÁ đăng nhập 1 email
   t=e.target.closest('[data-unblock-email]');
   if(t){
@@ -15862,6 +15923,15 @@ document.addEventListener('change',function(e){
   var t=e.target;
   // v6.98 — DS không hoạt động: đổi ngưỡng ngày / lọc nhánh Leader
   if(t.hasAttribute&&t.hasAttribute('data-ina-days')){_inaDays=parseInt(t.value,10)||15;renderInactiveRemind();return;}
+  // v7.66 — QTV chính: đổi ngưỡng TỰ TẠM KHOÁ (0 = tắt)
+  if(t.hasAttribute&&t.hasAttribute('data-autolock-days')){
+    var nd=parseInt(t.value,10);if(isNaN(nd)||nd<0)nd=AUTO_LOCK_DEFAULT;
+    fsSetGlobal('registration',{autoLockDays:nd}).then(function(){
+      if(_presCtx)_presCtx.autoLockDays=nd;
+      showToast(nd?'✓ Tự tạm khoá sau '+nd+' ngày không vào app':'✓ Đã TẮT tự tạm khoá');renderInactiveRemind();
+    }).catch(function(err){showToast('Lỗi: '+err.message);renderInactiveRemind();});
+    return;
+  }
   if(t.hasAttribute&&t.hasAttribute('data-ina-leader')){_inaLeader=t.value||'';renderInactiveRemind();return;}
   // v6.66 — 6 Cái Lọ: chỉnh tỷ lệ / mục tiêu / giờ nhắc
   if(t.hasAttribute&&t.hasAttribute('data-jar-pct')){var _pk=t.getAttribute('data-jar-pct'),_po=loadJars();var _pv=parseFloat(t.value);_po.cfg.pct[_pk]=(isNaN(_pv)||_pv<0)?0:_pv;saveJars(_po);renderJars();return;}
