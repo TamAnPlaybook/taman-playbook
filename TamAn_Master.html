@@ -1,4 +1,5 @@
-<!-- VERSION: v7.66-tu-tam-khoa -->
+<!-- VERSION: v7.67-mg-hinh-giai-phau -->
+<!-- v7.67 — 🖼 Hình giải phẫu thật thay hình nộm: mỗi vùng (271) có hình cùng kiểu màn hình máy (lát cắt, cơ quan, mạch, thần kinh, khớp) để khớp chữ với hình; mỗi bộ phận (79) có mô hình giải phẫu (da trong suốt, xương, bộ phận tô đỏ + ảnh phóng to); 18 hình lát cắt mô minh họa cho cấp HISTOLOGICAL SECTION. Dùng trong 📖 Cẩm nang (trang bộ phận, trang vùng, thẻ bộ phận cơ thể) và 📷 Quét màn hình máy (giải thích vùng, Tổng hợp có mô hình tô màu theo mức). Ảnh ở mgimg/ (dựng từ BodyParts3D – DBCLS và Human Reference Atlas – HuBMAP, CC BY 4.0), tải khi cần; không lấy hình của máy, không có dữ liệu khách. Không đổi Firestore, Rules, dữ liệu cẩm nang. -->
 <!-- v7.65 — Cẩm nang v2.3: mỗi bộ phận có 🧍 hình minh họa vị trí (tự vẽ, không lấy hình của máy), 🧭 Đọc bản đồ năng lượng cấp 1–6 (Trung y + Tây y), 🩻 giải phẫu hình ảnh + số đo tham khảo + xét nghiệm nên làm; thẻ bộ phận cơ thể có hình nhỏ; mục A7 đọc báo cáo PDF của máy; trang đầu có ô A7; tìm kiếm gồm cả giải phẫu hình ảnh. 📷 Quét màn hình máy: hình vị trí trong giải thích vùng, bản đồ cơ thể tô màu trong Tổng hợp, nghĩa cấp 1–6 theo từng bộ phận; chú giải cấp 1–6 đúng báo cáo của máy. Kiểm tra file nạp: trường mới không bắt buộc, có thì đúng kiểu. Không đổi dữ liệu khách, Rules. -->
 <!-- v7.64 — 🔬 MagnoSeek: nút 📷 Quét màn hình máy (kiểu dịch bằng camera): rà camera lên màn hình máy → chữ tiếng Anh hiện tiếng Việt đè lên hình, chạm để xem giải thích (vùng → bộ phận, biểu hiện hay gặp để hỏi khách, Trung y, VĐ liên quan, thứ tự cân bằng, khi nào đi khám; từ quét sâu; nhãn gen = nội bộ); 📋 Tổng hợp các vùng đã nhận theo màu chữ đỏ/cam/xanh + cấp 1–6 trên hình cơ quan (KTV chọn) → bộ phận cần chú ý, câu nói với khách, gợi ý thứ tự cân bằng; 👥 chế độ cho khách ẩn nhãn gen/vi sinh/dịch từng từ; 🖼 đọc ảnh có sẵn. Nhận dạng chữ Tesseract 5.1.1 (eng) chạy trên máy – ảnh không lưu, không gửi; không ghi Firestore, không localStorage; Thoát = xoá. Dữ liệu dịch lấy từ Cẩm nang đã nạp (không đổi file Cẩm nang). -->
 <!-- v7.66 — TỰ TẠM KHOÁ: tài khoản không vào app ≥ 15 ngày (registration.autoLockDays, 0 = tắt) bị chặn ở gateLogin (đọc accounts/{uid} trước khi ping); QTV không bao giờ bị khoá; QTV chính đổi ngưỡng + bấm 🔓 Mở trong bảng "Không hoạt động" (registration.autoUnlock[uid], hiệu lực N ngày). -->
@@ -5291,6 +5292,8 @@ async function doGoogle(){
 //   • Xong tour → chain sang cổng cập nhật thông tin BẮT BUỘC (checkRequiredUpdates).
 // ================================================================
 var WHATS_NEW=[
+  { id:'v767-mg-hinh-giai-phau', ver:'7.67', icon:'🖼', title:'MagnoSeek: hình giải phẫu thật cho từng vùng và bộ phận',
+    desc:'Bỏ hình nộm. Trong <b>📖 Cẩm nang</b> và <b>📷 Quét màn hình máy</b>: mỗi <b>vùng</b> có hình cùng kiểu màn hình máy (lát cắt, cơ quan, mạch máu, thần kinh, khớp) để nhận ra ngay chữ nào đi với hình nào; mỗi <b>bộ phận</b> có <b>mô hình giải phẫu</b> (xương, da trong suốt, bộ phận tô đỏ + ảnh phóng to); thêm <b>🔬 lát cắt mô</b> minh họa cho cấp HISTOLOGICAL SECTION. 📋 Tổng hợp tô đỏ / cam / vàng ngay trên mô hình cơ thể.' },
   { id:'v765-mg-ban-do-nang-luong', ver:'7.65', icon:'🧍', title:'Cẩm nang MagnoSeek v2.3: hình minh họa + đọc bản đồ năng lượng 1–6',
     desc:'Mỗi bộ phận trong <b>📖 Cẩm nang</b> có <b>hình minh họa vị trí</b> trên cơ thể, mục <b>🧭 Đọc bản đồ năng lượng</b> (cấp 1–6 ở bộ phận đó theo Trung y và Tây y), <b>🩻 giải phẫu hình ảnh</b> với số đo tham khảo và xét nghiệm nên làm khi cấp 5–6 lặp lại. Mục mới <b>A7</b> hướng dẫn đọc báo cáo PDF của máy. Trong <b>📷 Quét màn hình máy</b>: chọn cấp 1–6 là hiện ngay nghĩa ở bộ phận đó; 📋 Tổng hợp có bản đồ cơ thể tô đỏ / cam các bộ phận cần chú ý.' },
   { id:'v764-mg-quet-man-hinh', ver:'7.64', icon:'📷', title:'MagnoSeek: rà camera lên máy để dịch và giải thích',
@@ -20275,138 +20278,66 @@ function dShade(hex,pct){var n=parseInt(hex.slice(1),16);var r=(n>>16)&255,g=(n>
 //   • Điều hướng bằng ngăn xếp riêng (◀ Lui / Tới ▶), KHÔNG đổi location.hash của app.
 //   • Tìm kiếm có / không dấu, gợi ý khi gõ, trang kết quả theo nhóm.
 //   • opts.onUseCard(cid) → nút "📝 Ghi buổi quét với mục này" trên mỗi thẻ vấn đề.
-/* v7.65 — 🧍 BẢN ĐỒ CƠ THỂ (hình minh họa tự vẽ, không lấy từ máy): đánh dấu vị trí bộ phận trong Cẩm nang và trong 📷 Quét màn hình máy.
-   MG_BODYMAP.svg(hl, o): hl = {mãBộPhận: 'sel'|'r'|'o'|'g'}; o = {sex:'m'|'f'|'', title:''}. Trả về chuỗi SVG (màu cố định, nền sáng). */
-var MG_BODYMAP = (function () {
-  var COL = { sel: ['#E7C25A', '#8A6A1F'], r: ['#E0453A', '#8E1B14'], o: ['#F08A24', '#9A4E0A'], g: ['#6DB36F', '#2E6B30'] };
-  var BASE = ['#EFE7DA', '#C9BCA5'], LINE0 = '#D8CDBB';
-  var FEMALE = { vu: 1, tucung: 1, buongtrung: 1, cotucung: 1, chaunu: 1 }, MALE = { chaunam: 1, tinhhoan: 1 };
-  // [mã bộ phận, kiểu, thuộc tính, giới (m/f/'')] — tọa độ trong khung 240 × 520, nhìn từ phía trước (bên phải cơ thể ở bên trái hình)
-  var S = [
-    // --- khung vùng (lát cắt) ---
-    ['dau cothe', 'ellipse', 'cx=120 cy=52 rx=29 ry=35', '', 'z'],
-    ['longnguc', 'rect', 'x=80 y=110 width=80 height=80 rx=14', '', 'zone'],
-    ['obung', 'rect', 'x=82 y=190 width=76 height=110 rx=14', '', 'zone'],
-    // --- cột sống, xương ---
-    ['cotsong cotsongco xuong', 'line', 'x1=120 y1=84 x2=120 y2=108', '', 'bone'],
-    ['cotsong cotsongnguc xuong', 'line', 'x1=120 y1=108 x2=120 y2=214', '', 'bone'],
-    ['cotsong thatlung xuong', 'line', 'x1=120 y1=214 x2=120 y2=292', '', 'bone'],
-    ['longnguc_xuong xuong', 'path', 'd="M90 122 Q120 132 150 122 M86 138 Q120 150 154 138 M84 154 Q120 168 156 154 M84 170 Q120 184 156 170"', '', 'rib'],
-    ['xuongchau xuong', 'path', 'd="M92 276 Q96 262 112 270 L120 286 L128 270 Q144 262 148 276 Q146 296 132 300 L108 300 Q94 296 92 276 Z"', '', 'pel'],
-    // --- não, đầu mặt ---
-    ['daino', 'ellipse', 'cx=120 cy=40 rx=23 ry=17', ''],
-    ['naothat', 'ellipse', 'cx=120 cy=41 rx=7 ry=4', ''],
-    ['duoidoi', 'circle', 'cx=120 cy=51 r=3.6', ''],
-    ['thannao', 'rect', 'x=117 y=54 width=6 height=14 rx=3', ''],
-    ['tkso', 'path', 'd="M112 54 L104 64 M128 54 L136 64 M114 56 L110 70 M126 56 L130 70"', '', 'nerve'],
-    ['dmnao', 'path', 'd="M106 48 Q120 28 134 48 M120 30 L120 50"', '', 'art'],
-    ['tmnao', 'path', 'd="M100 34 Q120 16 140 34"', '', 'vein'],
-    ['nhancau', 'circle', 'cx=109 cy=62 r=4.6', ''], ['nhancau', 'circle', 'cx=131 cy=62 r=4.6', ''],
-    ['machmat', 'circle', 'cx=109 cy=62 r=1.8', ''], ['machmat', 'circle', 'cx=131 cy=62 r=1.8', ''],
-    ['xoang', 'path', 'd="M120 62 L116 74 L124 74 Z"', ''], ['xoang', 'ellipse', 'cx=111 cy=71 rx=4 ry=3', ''], ['xoang', 'ellipse', 'cx=129 cy=71 rx=4 ry=3', ''],
-    ['tai', 'ellipse', 'cx=91 cy=62 rx=4 ry=7', ''], ['tai', 'ellipse', 'cx=149 cy=62 rx=4 ry=7', ''],
-    ['rang', 'path', 'd="M110 79 Q120 86 130 79"', '', 'thick'],
-    ['tkham', 'path', 'd="M100 66 Q106 74 110 80 M140 66 Q134 74 130 80"', '', 'nerve'],
-    // --- cổ ---
-    ['co', 'rect', 'x=109 y=86 width=22 height=20 rx=5', ''],
-    ['dmdauco', 'path', 'd="M113 88 L113 112 M127 88 L127 112"', '', 'art'],
-    ['giap', 'path', 'd="M112 96 Q114 90 119 96 L121 96 Q126 90 128 96 Q128 104 121 102 L119 102 Q112 104 112 96 Z"', ''],
-    // --- ngực ---
-    ['khiquan', 'path', 'd="M120 86 L120 126 M120 126 L110 136 M120 126 L130 136"', '', 'tube'],
-    ['thucquan', 'path', 'd="M116 100 L116 186"', '', 'tube2'],
-    ['phoi', 'path', 'd="M104 122 Q86 128 86 160 Q86 184 104 182 Q114 178 113 150 Q113 126 104 122 Z"', ''],
-    ['phoi', 'path', 'd="M136 122 Q154 128 154 160 Q154 184 136 182 Q127 178 128 150 Q128 126 136 122 Z"', ''],
-    ['uc', 'ellipse', 'cx=120 cy=120 rx=5 ry=6', ''],
-    ['bmtrungthat', 'circle', 'cx=114 cy=138 r=2.6', '', 'node'], ['bmtrungthat', 'circle', 'cx=126 cy=136 r=2.6', '', 'node'], ['bmtrungthat', 'circle', 'cx=121 cy=146 r=2.6', '', 'node'],
-    ['tim dantruyen machvanh', 'path', 'd="M124 150 Q116 140 112 150 Q110 160 126 174 Q140 162 138 152 Q134 142 124 150 Z"', ''],
-    ['machvanh', 'path', 'd="M118 154 Q124 162 132 156"', '', 'art'],
-    ['dantruyen', 'path', 'd="M122 152 L124 160 L120 164 L128 168"', '', 'nerve'],
-    ['machchinh', 'path', 'd="M124 150 Q126 134 134 138 Q138 142 130 150 L124 190 L123 270 M123 270 L110 300 M123 270 L134 300"', '', 'art'],
-    ['vu', 'circle', 'cx=101 cy=142 r=10', 'f'], ['vu', 'circle', 'cx=139 cy=142 r=10', 'f'],
-    ['cohoanh', 'path', 'd="M84 192 Q120 172 156 192"', '', 'thick'],
-    // --- bụng ---
-    ['gan', 'path', 'd="M84 194 Q102 184 128 190 L124 206 Q106 222 88 214 Q82 204 84 194 Z"', ''],
-    ['tuimat', 'ellipse', 'cx=104 cy=214 rx=3.6 ry=5.5', ''],
-    ['daday tkdaday', 'path', 'd="M128 192 Q146 188 150 202 Q150 218 134 220 Q124 220 122 212 Q130 210 130 202 Z"', ''],
-    ['tkdaday', 'path', 'd="M126 188 Q132 200 140 212"', '', 'nerve'],
-    ['lach', 'ellipse', 'cx=154 cy=204 rx=5 ry=10', ''],
-    ['tuy', 'ellipse', 'cx=126 cy=224 rx=17 ry=4.5', ''],
-    ['thuongthan', 'path', 'd="M100 222 L106 222 L103 216 Z M134 222 L140 222 L137 216 Z"', ''],
-    ['than machthan', 'ellipse', 'cx=103 cy=234 rx=6.5 ry=11', ''], ['than machthan', 'ellipse', 'cx=137 cy=234 rx=6.5 ry=11', ''],
-    ['machthan', 'path', 'd="M109 234 L123 234 L131 234"', '', 'art'],
-    ['ruot mactreo', 'path', 'd="M96 248 Q96 238 106 238 L134 238 Q144 238 144 248 L144 274 Q144 280 136 280 M96 248 L96 274"', '', 'tube'],
-    ['ruot', 'circle', 'cx=120 cy=258 r=13', ''],
-    ['mactreo', 'path', 'd="M123 228 L123 250 M123 236 L114 252 M123 236 L132 252"', '', 'art'],
-    ['bmbung', 'circle', 'cx=110 cy=246 r=2.4', '', 'node'], ['bmbung', 'circle', 'cx=132 cy=250 r=2.4', '', 'node'], ['bmbung', 'circle', 'cx=114 cy=270 r=2.4', '', 'node'], ['bmbung', 'circle', 'cx=128 cy=272 r=2.4', '', 'node'],
-    ['tructrang tmtructrang', 'rect', 'x=116 y=274 width=8 height=14 rx=3', ''],
-    ['bangquang', 'ellipse', 'cx=120 cy=294 rx=9 ry=6', ''],
-    ['chaunam', 'circle', 'cx=120 cy=303 r=3.6', 'm'],
-    ['tinhhoan', 'ellipse', 'cx=114 cy=316 rx=4 ry=5', 'm'], ['tinhhoan', 'ellipse', 'cx=126 cy=316 rx=4 ry=5', 'm'],
-    ['tucung chaunu', 'path', 'd="M114 280 Q120 274 126 280 Q126 290 122 294 L118 294 Q114 290 114 280 Z"', 'f'],
-    ['cotucung chaunu', 'rect', 'x=118 y=294 width=4 height=5 rx=1.5', 'f'],
-    ['buongtrung chaunu', 'ellipse', 'cx=106 cy=282 rx=4 ry=3', 'f'], ['buongtrung chaunu', 'ellipse', 'cx=134 cy=282 rx=4 ry=3', 'f'],
-    // --- thần kinh ---
-    ['tktuy', 'path', 'd="M120 120 L104 126 M120 120 L136 126 M120 150 L102 156 M120 150 L138 156 M120 180 L102 186 M120 180 L138 186 M120 214 L104 218 M120 214 L136 218"', '', 'nerve'],
-    ['tktuchu', 'path', 'd="M113 112 L113 262 M127 112 L127 262"', '', 'chain'],
-    ['damroi', 'path', 'd="M120 262 L106 300 L100 380 M120 262 L134 300 L140 380"', '', 'nerve'],
-    // --- bạch huyết ngoại biên ---
-    ['bmngoai', 'circle', 'cx=108 cy=96 r=2.6', '', 'node'], ['bmngoai', 'circle', 'cx=132 cy=96 r=2.6', '', 'node'],
-    ['bmngoai', 'circle', 'cx=86 cy=128 r=2.8', '', 'node'], ['bmngoai', 'circle', 'cx=154 cy=128 r=2.8', '', 'node'],
-    ['bmngoai', 'circle', 'cx=102 cy=304 r=2.8', '', 'node'], ['bmngoai', 'circle', 'cx=138 cy=304 r=2.8', '', 'node'],
-    // --- tay ---
-    ['canhtay co_bap', 'path', 'd="M80 118 L68 196"', '', 'limb'], ['canhtay co_bap', 'path', 'd="M160 118 L172 196"', '', 'limb'],
-    ['cangtay co_bap', 'path', 'd="M68 196 L56 262"', '', 'limb'], ['cangtay co_bap', 'path', 'd="M172 196 L184 262"', '', 'limb'],
-    ['machtay', 'path', 'd="M84 122 L70 196 L58 262 M156 122 L170 196 L182 262"', '', 'art'],
-    ['vai', 'circle', 'cx=82 cy=116 r=6', ''], ['vai', 'circle', 'cx=158 cy=116 r=6', ''],
-    ['khuyu', 'circle', 'cx=68 cy=196 r=5', ''], ['khuyu', 'circle', 'cx=172 cy=196 r=5', ''],
-    ['cangtay', 'circle', 'cx=56 cy=264 r=4', ''], ['cangtay', 'circle', 'cx=184 cy=264 r=4', ''],
-    ['bantay datay', 'ellipse', 'cx=52 cy=284 rx=8 ry=13', ''], ['bantay datay', 'ellipse', 'cx=188 cy=284 rx=8 ry=13', ''],
-    // --- chân ---
-    ['dui co_bap', 'path', 'd="M104 306 L98 394"', '', 'limb'], ['dui co_bap', 'path', 'd="M136 306 L142 394"', '', 'limb'],
-    ['cangchan co_bap', 'path', 'd="M98 400 L96 472"', '', 'limb'], ['cangchan co_bap', 'path', 'd="M142 400 L144 472"', '', 'limb'],
-    ['machchan', 'path', 'd="M110 300 L102 394 L98 472 M130 300 L138 394 L142 472"', '', 'art'],
-    ['tmchan', 'path', 'd="M94 404 L92 470 M146 404 L148 470"', '', 'vein'],
-    ['hang', 'circle', 'cx=104 cy=304 r=6', ''], ['hang', 'circle', 'cx=136 cy=304 r=6', ''],
-    ['goi', 'circle', 'cx=98 cy=398 r=6.5', ''], ['goi', 'circle', 'cx=142 cy=398 r=6.5', ''],
-    ['banchan dabanchan', 'path', 'd="M90 476 L102 476 L106 500 Q104 508 92 506 Q84 504 88 494 Z"', ''],
-    ['banchan dabanchan', 'path', 'd="M150 476 L138 476 L134 500 Q136 508 148 506 Q156 504 152 494 Z"', '']
-  ];
-  var SIL = 'M120 86 L128 86 L131 106 Q150 108 160 114 Q168 120 170 132 L178 196 L188 262 Q198 274 196 292 Q190 300 182 296 L178 270 L164 204 L160 176 L158 230 Q156 262 152 300 Q148 310 146 330 L144 396 L148 472 L154 490 Q160 508 148 510 L134 510 Q130 500 136 476 L132 396 L124 318 L120 316 L116 318 L108 396 L104 476 Q110 500 106 510 L92 510 Q80 508 86 490 L92 472 L96 396 L94 330 Q92 310 88 300 Q84 262 82 230 L80 176 L76 204 L62 270 L58 296 Q50 300 44 292 Q42 274 52 262 L62 196 L70 132 Q72 120 80 114 Q90 108 109 106 L112 86 Z';
-  function el(t, a, fill, stroke, sw, extra) {
-    return '<' + t + ' ' + a.replace(/(\w[\w-]*)=([^"\s][^\s]*)/g, '$1="$2"') + ' fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + (extra || '') + '/>';
-  }
-  function svg(hl, o) {
-    hl = hl || {}; o = o || {};
-    var keys = Object.keys(hl), sex = o.sex || '';
-    if (!sex) { if (keys.some(function (k) { return FEMALE[k]; })) sex = 'f'; else if (keys.some(function (k) { return MALE[k]; })) sex = 'm'; }
-    var under = '', over = '', hit = 0;
-    S.forEach(function (s) {
-      if (s[3] && s[3] !== sex) return;
-      var ks = s[0].split(' '), c = null;
-      ks.forEach(function (k) { if (hl[k] && (!c || ['g', 'sel', 'o', 'r'].indexOf(hl[k]) > ['g', 'sel', 'o', 'r'].indexOf(c))) c = hl[k]; });
-      var kind = s[4] || 'fill', on = !!c, C = on ? COL[c] || COL.sel : null, piece;
-      if (kind === 'z') { piece = el(s[1], s[2], 'none', on ? C[1] : 'none', on ? 2.2 : 0, on ? ' stroke-dasharray="4 3"' : ''); }
-      else if (kind === 'zone') { piece = el(s[1], s[2], on ? C[0] : 'none', on ? C[1] : 'none', on ? 1.6 : 0, on ? ' fill-opacity=".22" stroke-dasharray="5 3"' : ''); }
-      else if (kind === 'fill') { piece = el(s[1], s[2], on ? C[0] : BASE[0], on ? C[1] : BASE[1], on ? 1.6 : 0.8); }
-      else if (kind === 'node') { piece = el(s[1], s[2], on ? C[0] : '#DCEBD9', on ? C[1] : '#A9C7A4', on ? 1.4 : 0.6); }
-      else {
-        var w = { bone: 3.2, rib: 1.6, pel: 1.4, art: 1.6, vein: 1.6, nerve: 1.2, thick: 2.4, tube: 2.6, tube2: 2, chain: 1.4, limb: 9 }[kind] || 1.4;
-        var col0 = { art: '#E6B8B2', vein: '#B9C7E2', nerve: '#E8DDA8', chain: '#E8DDA8', limb: 'none', bone: '#D9CDB8', rib: '#D9CDB8', pel: '#D9CDB8' }[kind] || LINE0;
-        var fill = kind === 'pel' ? (on ? C[0] : '#EFE7DA') : 'none';
-        piece = el(s[1], s[2], fill, on ? (kind === 'limb' ? C[0] : C[1]) : col0, on ? (kind === 'limb' ? 10 : w + 1.4) : (kind === 'limb' ? 0 : w),
-          ' stroke-linecap="round" stroke-linejoin="round"' + (kind === 'chain' ? ' stroke-dasharray="2 3"' : '') + (kind === 'limb' && on ? ' stroke-opacity=".55"' : ''));
+/* v7.67 — 🖼 HÌNH GIẢI PHẪU (mô hình 3D dựng từ dữ liệu mở BodyParts3D – DBCLS và Human Reference Atlas – HuBMAP, CC BY 4.0; lát cắt mô: hình vẽ minh họa).
+   Không dùng hình của máy, không dùng hình người trơn. Ảnh để ở thư mục mgimg/ cạnh app (tải khi cần, không lưu dữ liệu khách).
+   MG_IMG.regFig(n,en,vi) · MG_IMG.loc(k,tên,nhỏ) · MG_IMG.hist(mô,tiêuđề) · MG_IMG.tis(k) · MG_IMG.tisOf(chữ) · MG_IMG.map({k:'r'|'o'|'sel'}) */
+var MG_IMG = (function () {
+  var V = '?v=1';
+  var B = (function () { try { return /github\.io$/.test(location.hostname) ? 'mgimg/' : 'https://tamanplaybook.github.io/taman-playbook/mgimg/'; } catch (e) { return 'mgimg/'; } })();
+  var LOC = {"dau":["m",41.0,2.8,58.8,15.5],"xoang":["m",45.7,7.3,54.3,12.1],"rang":["m",46.1,11.2,53.8,14.6],"tkham":["m",44.9,8.4,55.1,14.2],"nhancau":["m",44.9,8.7,55.0,10.3],"machmat":["m",44.9,8.0,55.0,10.4],"tai":["m",40.1,8.7,59.7,12.0],"co":["m",42.6,10.3,57.2,21.8],"daino":["m",41.6,3.2,58.2,13.5],"tkso":["m",44.8,7.0,55.0,12.9],"naothat":["m",45.4,6.3,54.5,11.6],"thannao":["m",47.4,8.2,52.4,12.9],"duoidoi":["m",48.7,7.8,51.3,9.5],"dmdauco":["m",45.6,8.6,54.4,21.6],"dmnao":["m",41.5,3.2,58.5,16.7],"tmnao":["m",41.5,2.8,58.4,20.0],"longnguc":["m",33.8,17.4,66.0,37.8],"cohoanh":["m",35.6,27.3,64.3,38.9],"tim":["m",45.7,22.5,59.3,28.6],"machvanh":["m",47.4,23.6,59.3,28.6],"dantruyen":["m",45.7,22.5,59.3,28.6],"machchinh":["m",45.6,18.7,54.9,43.6],"bmtrungthat":["m",45.2,16.9,55.2,40.7],"khiquan":["m",44.1,14.0,58.5,27.0],"phoi":["m",36.3,18.3,64.8,37.4],"thucquan":["m",49.0,16.6,52.7,31.8],"daday":["m",46.6,29.3,62.4,35.9],"bmbung":["m",41.5,30.6,58.4,42.3],"tkdaday":["m",49.3,16.4,58.6,35.4],"tuy":["m",42.3,33.2,58.5,38.9],"ruot":["m",35.0,33.7,63.8,51.4],"mactreo":["m",42.7,31.9,61.7,43.6],"tructrang":["m",47.0,45.0,54.1,51.3],"gan":["m",36.4,27.8,61.1,36.6],"tuimat":["m",42.6,32.9,47.6,35.2],"obung":["m",35.0,27.8,63.8,51.4],"than":["m",39.8,33.1,60.6,39.9],"machthan":["m",37.0,32.4,61.0,39.8],"bangquang":["m",46.0,47.4,53.8,49.6],"chaunam":["m",45.9,48.0,54.0,50.5],"tinhhoan":["m",46.4,53.1,53.2,55.1],"chaunu":["f",41.8,47.3,55.4,55.1],"cotucung":["f",47.6,50.1,51.2,52.0],"tucung":["f",41.8,49.1,55.3,53.1],"buongtrung":["f",43.3,47.3,55.4,49.9],"vu":["f",36.9,25.1,63.1,31.7],"giap":["m",47.2,16.2,52.8,18.4],"thuongthan":["m",42.7,32.2,58.8,35.6],"uc":["m",47.1,19.8,52.6,23.9],"lach":["m",56.4,31.3,63.3,35.3],"bmngoai":["m",30.2,16.6,69.1,52.7],"tktuy":["m",42.8,12.2,57.2,46.2],"damroi":["m",35.5,35.7,64.5,69.8],"tktuchu":["m",46.3,16.9,53.7,44.8],"machtay":["m",11.7,19.2,88.3,57.0],"machchan":["m",32.8,42.8,67.2,95.3],"tmchan":["m",32.8,48.0,67.2,95.5],"tmtructrang":["m",46.9,43.4,54.1,51.3],"cothe":["m",10.4,2.2,89.5,97.8],"datay":["m",11.8,35.0,88.2,57.1],"dabanchan":["m",30.0,72.1,70.0,97.3],"co_bap":["m",12.2,8.1,87.8,97.4],"xuong":["m",11.6,2.5,88.4,97.3],"cotsong":["m",43.0,11.7,56.8,49.9],"cotsongco":["m",45.2,11.8,54.7,18.7],"longnguc_xuong":["m",33.8,17.4,66.0,37.8],"cotsongnguc":["m",45.6,17.5,54.2,35.5],"thatlung":["m",43.0,34.1,56.8,49.9],"vai":["m",27.8,18.5,72.4,28.3],"canhtay":["m",21.9,19.7,78.1,36.5],"khuyu":["m",22.1,34.2,77.9,37.6],"cangtay":["m",17.3,35.2,82.7,48.7],"bantay":["m",11.8,35.0,88.2,57.1],"xuongchau":["m",33.0,40.3,67.0,51.6],"hang":["m",34.3,46.5,65.6,50.3],"dui":["m",32.5,47.2,67.5,72.7],"goi":["m",36.2,69.9,63.8,74.0],"cangchan":["m",36.0,72.2,64.0,94.2],"banchan":["m",30.0,72.1,70.0,97.3]}, TIS = {"dau":"bone","xoang":"mucosa","rang":"bone","tkham":"nerve","nhancau":"nerve","machmat":"vessel","tai":"nerve","co":"muscle_sk","daino":"nerve","tkso":"nerve","naothat":"nerve","thannao":"nerve","duoidoi":"nerve","dmdauco":"vessel","dmnao":"vessel","tmnao":"vessel","longnguc":"muscle_sk","cohoanh":"muscle_sk","tim":"muscle_card","machvanh":"vessel","dantruyen":"muscle_card","machchinh":"vessel","bmtrungthat":"lymphoid","khiquan":"cartilage","phoi":"lung","thucquan":"mucosa","daday":"mucosa","bmbung":"lymphoid","tkdaday":"nerve","tuy":"gland","ruot":"mucosa","mactreo":"vessel","tructrang":"mucosa","gan":"liver","tuimat":"mucosa","obung":"adipose","than":"kidney","machthan":"vessel","bangquang":"smooth","chaunam":"gland","tinhhoan":"testis","chaunu":"smooth","cotucung":"gland","tucung":"smooth","buongtrung":"ovary","vu":"gland","giap":"thyroid","thuongthan":"gland","uc":"lymphoid","lach":"lymphoid","bmngoai":"lymphoid","tktuy":"nerve","damroi":"nerve","tktuchu":"nerve","machtay":"vessel","machchan":"vessel","tmchan":"vessel","tmtructrang":"vessel","cothe":"skin","datay":"skin","dabanchan":"skin","co_bap":"muscle_sk","xuong":"bone","cotsong":"bone","cotsongco":"bone","longnguc_xuong":"bone","cotsongnguc":"bone","thatlung":"bone","vai":"cartilage","canhtay":"bone","khuyu":"cartilage","cangtay":"bone","bantay":"bone","xuongchau":"bone","hang":"cartilage","dui":"bone","goi":"cartilage","cangchan":"bone","banchan":"bone"}, TISN = {"gland":["Mô tuyến","Các nang tuyến (lòng trắng) lót tế bào tiết, xen mô đệm cơ – sợi."],"thyroid":["Mô tuyến giáp","Các nang tròn chứa chất keo (màu hồng) – nơi dự trữ hormon giáp."],"liver":["Mô gan","Dây tế bào gan xếp nan hoa quanh tĩnh mạch trung tâm; góc tiểu thùy có nhánh tĩnh mạch cửa, động mạch gan, ống mật."],"kidney":["Mô thận (vỏ thận)","Cầu thận (khối tròn lớn) lọc máu; xung quanh là các ống thận cắt ngang."],"lung":["Mô phổi","Phế nang mỏng chứa khí, vách có mao mạch – nơi trao đổi khí."],"mucosa":["Niêm mạc ống tiêu hóa","Nhung mao, khe tuyến và lớp cơ bên dưới – nơi tiết dịch và hấp thu."],"muscle_sk":["Cơ vân","Sợi cơ dài có vân ngang, nhân nằm sát mép – loại cơ bám xương, vận động theo ý muốn."],"muscle_card":["Cơ tim","Sợi cơ phân nhánh, nhân ở giữa, nối nhau bằng vạch bậc thang để co bóp đồng bộ."],"smooth":["Cơ trơn","Tế bào hình thoi xếp lớp – thành tử cung, bàng quang, ruột, mạch máu."],"bone":["Mô xương","Các vòng xương đồng tâm (hệ Havers) quanh ống nhỏ chứa mạch máu."],"cartilage":["Sụn","Tế bào sụn nằm trong ổ, giữa chất nền – mặt khớp, đĩa đệm, thanh quản."],"nerve":["Mô thần kinh","Tế bào thần kinh có nhiều nhánh, xen tế bào đệm (thần kinh đệm)."],"skin":["Da","Biểu bì nhiều lớp phía trên, lớp bì có mạch máu và tuyến mồ hôi phía dưới."],"lymphoid":["Mô bạch huyết","Tế bào lympho dày đặc, tụ thành nang – hạch, lách, tuyến ức."],"adipose":["Mô mỡ","Tế bào mỡ tròn lớn, nhân bị đẩy ra sát mép."],"vessel":["Thành mạch máu","Ba lớp: nội mạc, lớp cơ giữa, lớp ngoài; trong lòng mạch là hồng cầu."],"testis":["Mô tinh hoàn","Ống sinh tinh cắt ngang, nhiều lớp tế bào dòng tinh."],"ovary":["Mô buồng trứng","Nang trứng ở nhiều giai đoạn nằm trong mô đệm."]}, TISRX = [["THYROID","thyroid"],["HEPAT|LIVER","liver"],["NEPHR|RENAL|KIDNEY|GLOMERUL","kidney"],["ALVEOL|PULMON|LUNG|BRONCH","lung"],["TESTI|SEMINIF|SPERMAT","testis"],["OVAR|FOLLIC|OOCYT","ovary"],["MYOCARD|CARDI|HEART","muscle_card"],["SMOOTH MUSC|MYOMETR|UTER|BLADDER|DETRUSOR","smooth"],["SKELETAL MUSC|STRIATED|MUSCLE","muscle_sk"],["OSSE|OSTE|BONE","bone"],["CARTILAG|CHONDR|MENISC|ARTICUL|JOINT","cartilage"],["NEUR|NERV|BRAIN|CEREB|GANGLI|RETIN|GLIA|SPINAL CORD","nerve"],["EPIDERM|DERM|SKIN|KERATIN","skin"],["LYMPH|SPLEEN|SPLEN|THYM|TONSIL","lymphoid"],["ADIPOS|FAT","adipose"],["ARTER|VEIN|VENOUS|VESSEL|AORT|CAPILL|ENDOTHEL","vessel"],["GASTR|STOMACH|INTESTIN|COLON|DUODEN|ILE|JEJUN|RECT|ESOPHAG|MUCOS|INTESTINAL","mucosa"],["PROSTAT|GLAND|MAMMAR|BREAST|PANCREA|SALIVAR|ADRENAL|SECRETOR","gland"]], FEM = ["chaunu", "cotucung", "tucung", "buongtrung", "vu"], TALL = {};
+  [126, 127, 146, 147, 148, 149, 156, 157, 158, 159, 160, 161, 162, 259, 260, 261, 262, 263].forEach(function (n) { TALL[n] = 1; });
+  var CREDIT = 'Mô hình giải phẫu dựng từ BodyParts3D (DBCLS) và Human Reference Atlas (HuBMAP), giấy phép CC BY 4.0 · lát cắt mô: hình vẽ minh họa.';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function img(p, alt, cls) { return '<img src="' + B + p + V + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"' + (cls ? ' class="' + cls + '"' : '') + ' onerror="this.style.visibility=\'hidden\'">'; }
+  function rp(n) { return 'r/' + ('00' + n).slice(-3) + '.webp'; }
+  return {
+    credit: CREDIT,
+    has: function (k) { return !!LOC[k]; },
+    regSrc: function (n) { return B + rp(n) + V; },
+    regFig: function (n, en, vi) {
+      if (!(n >= 1 && n <= 271)) return '';
+      return '<figure class="mgi reg' + (TALL[n] ? ' tall' : '') + '">' + img(rp(n), en) + '<figcaption><b>' + n + '</b> · <span lang="en">' + esc(en) + '</span>' + (vi ? '<br>' + esc(vi) : '') + '</figcaption></figure>';
+    },
+    regThumb: function (n, en, vi, href) {
+      return '<a class="mgt" href="' + esc(href) + '">' + img(rp(n), en) + '<span><b>' + n + '</b> ' + esc(vi || en) + '</span></a>';
+    },
+    loc: function (k, name, small) {
+      if (!LOC[k]) return '';
+      var f = LOC[k][0] === 'f';
+      return '<figure class="mgi loc' + (small ? ' sm' : '') + (f ? ' fe' : '') + '"><div class="lz">' + img('o/' + k + '.webp', 'Vị trí trên cơ thể: ' + name, 'lb') +
+        (small ? '' : img('z/' + k + '.webp', 'Phóng to vùng ' + name, 'zm')) + '</div><figcaption>Vị trí trên cơ thể: <b>' + esc(name) + '</b></figcaption></figure>';
+    },
+    tis: function (k) { return TIS[k] || ''; },
+    tisOf: function (t) { t = String(t || '').toUpperCase(); for (var i = 0; i < TISRX.length; i++) if (new RegExp(TISRX[i][0]).test(t)) return TISRX[i][1]; return ''; },
+    hist: function (t, title) {
+      if (!TISN[t]) return '';
+      return '<figure class="mgi hist">' + img('h/' + t + '.webp', 'Lát cắt mô: ' + TISN[t][0]) + '<figcaption><b>🔬 ' + esc(title || TISN[t][0]) + '</b><br>' + esc(TISN[t][1]) +
+        '<br><span class="mgcr">Hình vẽ minh họa kiểu nhuộm H&amp;E, không phải ảnh xét nghiệm của khách.</span></figcaption></figure>';
+    },
+    map: function (hl) {
+      var m = [], f = [];
+      Object.keys(hl || {}).forEach(function (k) { if (!LOC[k]) return; (LOC[k][0] === 'f' ? f : m).push(k); });
+      if (!m.length && !f.length) return '';
+      function fig(sx, ks) {
+        return '<div class="fg">' + img('base_' + sx + '.webp', sx === 'f' ? 'Mô hình cơ thể nữ' : 'Mô hình cơ thể', 'bs') +
+          ks.map(function (k) { var c = hl[k] === 'r' ? 'r' : hl[k] === 'o' ? 'o' : 'sel'; return img('l/' + k + '.webp', '', 'ly ' + c); }).join('') + '</div>';
       }
-      if (on) { over += piece; hit++; } else under += piece;
-    });
-    var t = o.title ? '<title>' + String(o.title).replace(/[<&]/g, '') + '</title>' : '';
-    return '<svg class="bmap" viewBox="30 8 180 508" role="img" aria-label="' + String(o.title || 'Bản đồ cơ thể').replace(/["<&]/g, '') + '" xmlns="http://www.w3.org/2000/svg">' + t +
-      '<rect x="30" y="8" width="180" height="508" rx="14" fill="#FBF7F0"/>' +
-      '<path d="' + SIL + '" fill="#F4ECE0" stroke="#CDBFA6" stroke-width="1.2"/>' +
-      '<ellipse cx="120" cy="52" rx="29" ry="35" fill="#F4ECE0" stroke="#CDBFA6" stroke-width="1.2"/>' +
-      under + over + (hit ? '' : '') + '</svg>';
-  }
-  function keys() { var o = {}; S.forEach(function (s) { s[0].split(' ').forEach(function (k) { o[k] = 1; }); }); return Object.keys(o); }
-  return { svg: svg, keys: keys, COL: COL };
+      return '<div class="mgmap">' + (m.length ? fig('m', m) : '') + (f.length ? fig('f', f) : '') + '</div>';
+    },
+    css: '.mgi{margin:10px auto;text-align:center;max-width:440px}.mgi img{display:block;max-width:100%;height:auto;margin:0 auto}' +
+      '.mgi.reg img{width:100%;border:1px solid #E4D9C7;border-radius:12px;background:#fff}.mgi.reg.tall img{width:auto;max-height:460px}' +
+      '.mgi figcaption{font-size:13px;color:#6A6052;margin-top:5px;line-height:1.4}' +
+      '.mgi.loc .lz{display:flex;justify-content:center;background:#18202c;border-radius:12px;overflow:hidden}.mgi.loc .lz img{height:300px;width:auto;max-width:none;margin:0}' +
+      '.mgi.loc.sm{max-width:150px;float:right;margin:0 0 6px 10px}.mgi.loc.sm .lz img{height:210px}.mgi.loc.sm figcaption{font-size:11.5px}' +
+      '.mgi.hist img{width:100%;max-width:340px;border-radius:12px;border:1px solid #E4D9C7}.mgcr{font-size:11.5px;color:#8A7F6E}' +
+      '.mggal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:8px 0}' +
+      '.mgt{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #E4D9C7;border-radius:10px;overflow:hidden}.mgt img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#fff}' +
+      '.mgt span{display:block;font-size:12px;line-height:1.3;padding:4px 6px;color:#3A3226}' +
+      '.mgmap{display:flex;gap:8px;justify-content:center;margin:6px 0}.mgmap .fg{position:relative;width:150px;background:#18202c;border-radius:12px;overflow:hidden}' +
+      '.mgmap .fg img{display:block;width:100%;height:auto}.mgmap .fg .ly{position:absolute;left:0;top:0}' +
+      '.mgmap .ly.o{filter:hue-rotate(24deg) saturate(1.2) brightness(1.08)}.mgmap .ly.sel{filter:hue-rotate(44deg) saturate(1.1) brightness(1.3)}' +
+      '@media (max-width:380px){.mgi.loc .lz img{height:260px}}'
+  };
 })();
 
 var MG_HB_CSS = [
@@ -20480,6 +20411,7 @@ var MG_HB_CSS = [
 ".emt{width:100%;border-collapse:collapse}.emt td{vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line);line-height:1.45}.emt td:first-child{width:36px}.emt .ico{width:26px;height:26px}.emt tr.l5 td,.emt tr.l6 td{background:var(--soft2)}.emt td div{margin-top:2px}",
 ".so td:first-child{color:var(--muted)}.tw table.emt,.tw table.so{min-width:0;width:100%}",
 "@media (max-width:520px){.orow{flex-wrap:nowrap;gap:8px}.orow>.blk{flex:1 1 0;min-width:0}.fig{flex:0 0 92px;margin-top:10px}.fig figcaption{font-size:.68em}}",
+MG_IMG.css,
 ".banner{background:var(--teal-soft);color:var(--fg);border-radius:12px;padding:10px 14px;margin:6px 0 12px;border:1px solid var(--line)}.banner b{color:var(--teal)}",
 ".tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}",
 "@media (min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}",
@@ -20698,8 +20630,16 @@ function letterOf(s){ var c = s.trim()[0]; if (c === "Đ" || c === "đ") return 
 var LV_G = ["Năng lượng thấp, chức năng tế bào giảm", "Tế bào hoạt động tối ưu – tốt nhất", "Chức năng phù hợp với tuổi", "Hoạt động giảm – “bán sức khỏe”, cần chăm sóc", "Hoạt động kém – bất thường chức năng nhẹ, cần chú ý", "Hoạt động rất kém – bất thường chức năng, nên đi khám"];
 var LV_ICO = ["<path d='M10 1.5L18 6v8L10 18.5 2 14V6z' fill='#FFF3B0' stroke='#9a8a40' stroke-width='1.6'/><text x='10' y='13.8' text-anchor='middle' font-size='9' font-weight='700' fill='#222' font-family='Arial'>1</text>", "<path d='M10 1.5L18 6v8L10 18.5 2 14V6z' fill='#F2CF1D' stroke='#8a6d00' stroke-width='1.6'/><text x='10' y='13.8' text-anchor='middle' font-size='9' font-weight='700' fill='#222' font-family='Arial'>2</text>", "<path d='M10 2L18.5 17.5H1.5z' fill='#F08A24' stroke='#6a3d9a' stroke-width='1.6'/><text x='10' y='15' text-anchor='middle' font-size='9' font-weight='700' fill='#222' font-family='Arial'>3</text>", "<path d='M1.5 2.5h17L10 18z' fill='#E0352B' stroke='#6a3d9a' stroke-width='1.6'/><text x='10' y='11.5' text-anchor='middle' font-size='9' font-weight='700' fill='#fff' font-family='Arial'>4</text>", "<path d='M10 1l9 9-9 9-9-9z' fill='#7B4A2A' stroke='#2FB8C8' stroke-width='1.6'/><text x='10' y='13.8' text-anchor='middle' font-size='9' font-weight='700' fill='#fff' font-family='Arial'>5</text>", "<path d='M2.5 2.5h15v15h-15z' fill='#111' stroke='#111' stroke-width='1.6'/><text x='10' y='13.8' text-anchor='middle' font-size='9' font-weight='700' fill='#fff' font-family='Arial'>6</text>"];
 function lvIco(n){ return "<svg class='ico' viewBox='0 0 20 20' aria-hidden='true'>" + LV_ICO[n - 1] + "</svg>"; }
-function figHTML(k, cls){ var o = ORG[k]; if (!o || typeof MG_BODYMAP === "undefined") return ""; var hl = {}; hl[k] = "sel";
-  return "<figure class='fig" + (cls ? " " + cls : "") + "'>" + MG_BODYMAP.svg(hl, {title: "Vị trí: " + o.h}) + "<figcaption>Vị trí: " + esc(o.h) + "</figcaption></figure>"; }
+function figHTML(k, cls){ var o = ORG[k]; if (!o || typeof MG_IMG === "undefined") return ""; return MG_IMG.loc(k, o.h, cls === "sm"); }
+function imgsHTML(k, o, o2){
+  if (typeof MG_IMG === "undefined") return "";
+  var h = "", nums = o.nums.filter(function(n){ return REG[n] && n !== o2.reg; });
+  if (nums.length) h += "<h2 class='st'>🖼 Hình các vùng trên máy (" + (o.nums.length) + ")</h2><p class='small muted'>Hình cùng kiểu màn hình máy – chạm để xem lớn và đọc giải thích vùng.</p><div class='mggal'>" +
+    nums.map(function(n){ return MG_IMG.regThumb(n, REG[n][1], REG[n][2], "#r-" + n); }).join("") + "</div>";
+  var t = MG_IMG.tis(k);
+  if (t) h += "<h2 class='st'>🔬 Lát cắt mô (cấp HISTOLOGICAL SECTION)</h2><div class='blk'>" + MG_IMG.hist(t) + "<p class='small'>Khi quét sâu, máy đi từ cơ quan xuống <b>mô</b> (HISTOLOGICAL SECTION), rồi tế bào, phân tử. Hình giúp nhận ra cấp “mô” trên màn hình máy.</p></div>";
+  return h + "<p class='mgcr'>" + esc(MG_IMG.credit) + "</p>";
+}
 function emapHTML(o){
   if (!o.lv) return "";
   var sp = {"2": "Bộ phận đang hoạt động tốt – giữ thói quen hiện tại.", "3": "Phù hợp tuổi – chăm sóc theo mục Thói quen."};
@@ -20718,10 +20658,11 @@ function organPage(k, o2){
   var o = ORG[k]; o2 = o2 || {};
   var h = "<div class='crumb'><a href='#c-az'>Bộ phận A–Z</a> › " + esc(letterOf(o.h)) + "</div>";
   h += "<h1 class='pt'>" + esc(o.h) + "</h1><div class='chips'><span class='tag'>vùng " + esc(rtxt(o.nums)) + "</span>" + (o.tc ? "<span class='tag tcm'>Trung y: " + esc(o.tc) + "</span>" : "") + "</div>";
-  if (o2.reg){ var r = REG[o2.reg]; h += "<div class='banner'><b>Vùng " + r[0] + "</b> · " + esc(r[2]) + "<br><span class='muted'>" + esc(r[1]) + "</span><br><span class='muted'>Nhóm: " + esc(r[4]) + "</span></div>"; }
-  h += "<div class='orow'><div class='blk'><span class='lbl'>Là gì</span>" + esc(o.cn) + "<span class='lbl' style='margin-top:10px'>Dấu hiệu</span>" + esc(o.dh) + "</div>" + figHTML(k) + "</div>";
+  if (o2.reg){ var r = REG[o2.reg]; h += "<div class='banner'><b>Vùng " + r[0] + "</b> · " + esc(r[2]) + "<br><span class='muted'>" + esc(r[1]) + "</span><br><span class='muted'>Nhóm: " + esc(r[4]) + "</span></div>";
+    if (typeof MG_IMG !== "undefined") h += MG_IMG.regFig(o2.reg, r[1], r[2]); }
+  h += "<div class='blk'><span class='lbl'>Là gì</span>" + esc(o.cn) + "<span class='lbl' style='margin-top:10px'>Dấu hiệu</span>" + esc(o.dh) + "</div>" + figHTML(k);
   h += "<div class='blk'><span class='lbl'>Trung y</span>" + esc(o.ty) + "</div>";
-  h += emapHTML(o) + anatHTML(o);
+  h += emapHTML(o) + anatHTML(o) + imgsHTML(k, o, o2);
   if (o.vert.length){
     h += "<h2 class='st'>Từng đốt sống · huyệt du</h2><div class='blk'><p class='small'>Đau tại một đốt: Tự chủ (130–133) → đốt đó → cơ quan ở dòng “Kèm”. Chăm một cơ quan: làm thêm đốt chi phối sau cơ quan đó.</p>" +
       o.vert.map(function(v){ return "<div class='vt' id='v-" + v[0] + "'><b class='code'>" + v[0] + "</b> <b>" + esc(v[1]) + "</b> <span class='muted'>· vùng <a class='rn' href='#r-" + v[6] + "'>" + v[6] + "</a></span>" + (ENN[v[6]] ? "<span class='enm' lang='en'>" + esc(ENN[v[6]]) + "</span>" : "") + "<br>" +
@@ -22206,6 +22147,8 @@ var MGSC_CSS=[
 ".rg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-top:1px dashed #EFE6D6}",
 ".rg:first-of-type{border-top:0}.rg .nm{flex:1 1 180px;min-width:0}.rg .nm small{display:block;color:#6A6052;font-size:12px}",
 ".dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#9A9184;vertical-align:-2px;margin-right:6px}.dot.r{background:var(--red)}.dot.o{background:var(--org)}.dot.g{background:var(--grn)}",
+MG_IMG.css,
+".orgimg{display:flex;gap:6px;margin:4px 0 6px}.orgimg img{height:96px;width:auto;border-radius:8px;border:1px solid #E4D9C7;background:#fff}.orgimg .lb{background:#18202c}",
 ".bmw{max-width:190px;margin:6px auto 2px}.bmw svg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #E4D9C7}.bml{font-size:12.5px;color:#6A6052;text-align:center;margin-bottom:6px}",
 ".lvt{background:#FBF7F0;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}",
 ".lv{display:flex;gap:4px;flex-wrap:wrap}.lv button{min-width:38px;min-height:38px;padding:0 8px;font-size:14px}",
@@ -22472,7 +22415,7 @@ function mgScanItemHtml(it){
     if(pr.meta)h+='<div class="note">Dòng có chữ <b>META-therapy</b>: máy đã chạy một lượt cân bằng META ở vùng này (nhiều dòng liền nhau = nhiều lượt). Đây không phải kết quả đọc.</div>';
     else if(col)h+='<div class="note"><span class="dot '+col+'"></span>Màu chữ nhận được: <b>'+MGSC_COL[col][0]+'</b> – '+MGSC_COL[col][1]+'. Màu có thể lệch do ánh sáng: kiểm tra lại trên màn hình.</div>';
     if(pr.level)h+='<div class="note">Cấp quét sâu: '+mgScanEsc(pr.level)+'</div>';
-    if(o&&typeof MG_BODYMAP!=='undefined'){var hh={};hh[o.k]=col==='r'?'r':col==='o'?'o':'sel';h+='<div class="bmw">'+MG_BODYMAP.svg(hh,{title:'Vị trí: '+o.h})+'</div><div class="bml">Vị trí: '+mgScanEsc(o.h)+'</div>';}
+    if(typeof MG_IMG!=='undefined'){var rr=mgScanReg(m.num);h+=MG_IMG.regFig(m.num,rr?rr[1]:'',rr?rr[2]:m.vi);if(o)h+=MG_IMG.loc(o.k,o.h);}
     if(o)h+=mgScanOrgBlock(o,true);
     h+='<div class="row2"><button type="button" data-a="go" data-r="r-'+m.num+'">📖 Mở vùng '+m.num+'</button>'+(o?'<button type="button" data-a="go" data-r="o-'+mgScanEsc(o.k)+'">📖 Mở bộ phận</button>':'')+
       (MGSC.agg[m.num]?'':'<button type="button" data-a="addr" data-n="'+m.num+'">➕ Thêm vào Tổng hợp</button>')+'</div>';
@@ -22489,6 +22432,7 @@ function mgScanItemHtml(it){
     if(m.full&&m.full!==m.vi)h+='<div class="note">'+mgScanEsc(m.full)+'</div>';
     if(pr.level)h+='<div class="lb">Cấp quét sâu</div><div>'+mgScanEsc(pr.level)+'</div>';
     if(m.sub)h+='<div class="lb">Phần chữ chưa có trong từ điển</div><div>'+mgScanEsc(m.sub)+'</div>';
+    if(typeof MG_IMG!=='undefined'&&/HISTOLOG|TISSUE|EPITHEL/i.test(String(pr.raw||'')+' '+(m.t||''))){var tt=MG_IMG.tisOf(String(pr.raw||'')+' '+(m.t||''));if(tt)h+=MG_IMG.hist(tt);}
     h+='<div class="note">Máy đọc tần số đi từ cơ quan xuống mô, tế bào rồi tới phân tử, so với mẫu chuẩn của máy. Đây là tên mẫu để so sánh, không phải xét nghiệm.</div>';
     return h+'<div class="row2"><button type="button" data-a="go" data-r="p-d3">📖 Mở D3 Quét sâu</button></div>';
   }
@@ -22519,8 +22463,8 @@ function mgScanSumHtml(){
   var S=mgScanSummary(),A=S.A,nr=A.filter(function(a){return a.col==='r';}).length,no=A.filter(function(a){return a.col==='o';}).length,nm=A.filter(function(a){return a.meta;}).length,h='';
   if(!A.length)return '<div class="note">Chưa có vùng nào. Rà camera lên <b>danh sách phiên quét</b> (các dòng ngày + tên vùng) hoặc màn hình từng vùng; app tự gom vào đây.</div>'+
     '<div class="note">Mỗi vùng: app tự nhận <b>màu chữ</b> (đỏ = lệch nhiều, cam = cần chú ý, xanh/đen = không lệch nổi bật). Khi mở hình cơ quan trên máy, chọn thêm <b>cấp 1–6</b> theo ký hiệu đang thấy.</div>';
-  if(typeof MG_BODYMAP!=='undefined'){var HL={};S.orgs.forEach(function(x){HL[x.o.k]=x.sc>=3?'r':x.sc>=1.5?'o':'sel';});
-    h+='<div class="bmw">'+MG_BODYMAP.svg(HL,{title:'Bản đồ các bộ phận đã nhận'})+'</div><div class="bml">Đỏ: lệch nhiều / cấp 6 · Cam: cần chú ý / cấp 4–5 · Vàng: đã nhận, không lệch nổi bật</div>';}
+  if(typeof MG_IMG!=='undefined'){var HL={};S.orgs.forEach(function(x){HL[x.o.k]=x.sc>=3?'r':x.sc>=1.5?'o':'sel';});var mp=MG_IMG.map(HL);
+    if(mp)h+=mp+'<div class="bml">Đỏ: lệch nhiều / cấp 6 · Cam: cần chú ý / cấp 4–5 · Vàng: đã nhận, không lệch nổi bật</div>';}
   h+='<div class="sum"><span>'+A.length+' vùng</span>'+(nr?'<span style="color:#B3261E">'+nr+' đỏ</span>':'')+(no?'<span style="color:#C8650A">'+no+' cam</span>':'')+(nm?'<span>'+nm+' vùng đã chạy META</span>':'')+'</div>';
   h+='<div class="warn">Kết quả máy là <b>tham khảo theo tần số</b>, không phải chẩn đoán. Màu, cấp là thang của phần mềm, không phải mức độ bệnh. Không đổi thuốc bác sĩ kê theo kết quả máy.</div>';
   if(S.att.length){
@@ -22548,6 +22492,7 @@ function mgScanSumHtml(){
 function mgScanOrgCard(x,full){
   var o=x.o,top=x.regs.reduce(function(m,a){return mgScanScore(a)>mgScanScore(m)?a:m;},x.regs[0]),c=top.col==='r'||top.lv>=6?'r':(top.col==='o'||top.lv>=4?'o':'');
   var h='<div class="org '+c+'"><h4>'+mgScanEsc(o.h)+(o.tc&&!MGSC.cust?'<small>Trung y: '+mgScanEsc(o.tc)+'</small>':'')+'</h4>';
+  if(full&&typeof MG_IMG!=='undefined')h+='<div class="orgimg"><img src="'+MG_IMG.regSrc(top.num)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">'+(MG_IMG.has(o.k)?'<img src="'+(MG_IMG.loc(o.k,o.h).match(/src="([^"]+)"/)||[])[1]+'" alt="" class="lb" loading="lazy" onerror="this.style.display=\'none\'">':'')+'</div>';
   x.regs.forEach(function(a){var r=mgScanReg(a.num);
     h+='<div class="rg"><button type="button" class="cb" data-a="col" data-n="'+a.num+'" title="Chạm để sửa màu"><span class="dot '+(a.col||'')+'"></span>'+(a.col?MGSC_COL[a.col][0]:'Chưa rõ màu')+'</button>'+
       '<div class="nm"><b>'+a.num+'</b> · '+mgScanEsc(r?r[2]:'')+(a.meta?' <span class="tag">META</span>':'')+(a.lv?' <span class="tag'+(a.lv>=5?' red':'')+'">Cấp '+a.lv+'</span>':'')+'<small>'+mgScanEsc(r?r[1]:'')+'</small></div>'+

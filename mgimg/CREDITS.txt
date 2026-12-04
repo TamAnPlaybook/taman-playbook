@@ -1,0 +1,14 @@
+Hình giải phẫu dùng trong app Tâm An (MagnoSeek) — v7.67
+© Huy TTHC 2026 · Lưu hành nội bộ TTHC
+
+Mô hình 3D dựng hình (mgimg/r, mgimg/o, mgimg/z, mgimg/l, mgimg/base_*):
+- BodyParts3D, © The Database Center for Life Science (DBCLS), giấy phép CC BY 4.0
+  https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+- Human Reference Atlas – 3D Reference Organ Set for Female (HuBMAP), Kristen Browne & Heidi Schlehlein, giấy phép CC BY 4.0
+  https://humanatlas.io/3d-reference-library
+  (bản gói lưới tham khảo: github.com/slorksmo/Human-Atlas, mã MIT)
+Đã chỉnh sửa: chọn bộ phận, tô màu, cắt lát, thêm đường sơ đồ (dây thần kinh, bạch mạch, hạch, tuyến giáp, xoang, tai trong, hệ dẫn truyền tim) do TTHC vẽ thêm.
+Giấy phép: https://creativecommons.org/licenses/by/4.0/
+
+Lát cắt mô (mgimg/h): hình vẽ minh họa do TTHC tạo bằng chương trình, không phải ảnh xét nghiệm.
+Không dùng hình của phần mềm máy MagnoSeek, không có dữ liệu khách hàng.
