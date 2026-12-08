@@ -1,8 +1,9 @@
-<!-- VERSION: v7.67-mg-hinh-giai-phau -->
+<!-- VERSION: v7.68-soat-hien-dien -->
 <!-- v7.67 — 🖼 Hình giải phẫu thật thay hình nộm: mỗi vùng (271) có hình cùng kiểu màn hình máy (lát cắt, cơ quan, mạch, thần kinh, khớp) để khớp chữ với hình; mỗi bộ phận (79) có mô hình giải phẫu (da trong suốt, xương, bộ phận tô đỏ + ảnh phóng to); 18 hình lát cắt mô minh họa cho cấp HISTOLOGICAL SECTION. Dùng trong 📖 Cẩm nang (trang bộ phận, trang vùng, thẻ bộ phận cơ thể) và 📷 Quét màn hình máy (giải thích vùng, Tổng hợp có mô hình tô màu theo mức). Ảnh ở mgimg/ (dựng từ BodyParts3D – DBCLS và Human Reference Atlas – HuBMAP, CC BY 4.0), tải khi cần; không lấy hình của máy, không có dữ liệu khách. Không đổi Firestore, Rules, dữ liệu cẩm nang. -->
 <!-- v7.65 — Cẩm nang v2.3: mỗi bộ phận có 🧍 hình minh họa vị trí (tự vẽ, không lấy hình của máy), 🧭 Đọc bản đồ năng lượng cấp 1–6 (Trung y + Tây y), 🩻 giải phẫu hình ảnh + số đo tham khảo + xét nghiệm nên làm; thẻ bộ phận cơ thể có hình nhỏ; mục A7 đọc báo cáo PDF của máy; trang đầu có ô A7; tìm kiếm gồm cả giải phẫu hình ảnh. 📷 Quét màn hình máy: hình vị trí trong giải thích vùng, bản đồ cơ thể tô màu trong Tổng hợp, nghĩa cấp 1–6 theo từng bộ phận; chú giải cấp 1–6 đúng báo cáo của máy. Kiểm tra file nạp: trường mới không bắt buộc, có thì đúng kiểu. Không đổi dữ liệu khách, Rules. -->
 <!-- v7.64 — 🔬 MagnoSeek: nút 📷 Quét màn hình máy (kiểu dịch bằng camera): rà camera lên màn hình máy → chữ tiếng Anh hiện tiếng Việt đè lên hình, chạm để xem giải thích (vùng → bộ phận, biểu hiện hay gặp để hỏi khách, Trung y, VĐ liên quan, thứ tự cân bằng, khi nào đi khám; từ quét sâu; nhãn gen = nội bộ); 📋 Tổng hợp các vùng đã nhận theo màu chữ đỏ/cam/xanh + cấp 1–6 trên hình cơ quan (KTV chọn) → bộ phận cần chú ý, câu nói với khách, gợi ý thứ tự cân bằng; 👥 chế độ cho khách ẩn nhãn gen/vi sinh/dịch từng từ; 🖼 đọc ảnh có sẵn. Nhận dạng chữ Tesseract 5.1.1 (eng) chạy trên máy – ảnh không lưu, không gửi; không ghi Firestore, không localStorage; Thoát = xoá. Dữ liệu dịch lấy từ Cẩm nang đã nạp (không đổi file Cẩm nang). -->
 <!-- v7.66 — TỰ TẠM KHOÁ: tài khoản không vào app ≥ 15 ngày (registration.autoLockDays, 0 = tắt) bị chặn ở gateLogin (đọc accounts/{uid} trước khi ping); QTV không bao giờ bị khoá; QTV chính đổi ngưỡng + bấm 🔓 Mở trong bảng "Không hoạt động" (registration.autoUnlock[uid], hiệu lực N ngày). -->
+<!-- v7.68 — SOÁT BẢNG HIỆN DIỆN: ∑ + chọn ngày tính cả ⏰ (khớp %); bảng "từ ID trở xuống": mỗi người 1 dòng (ô ngày/∑/% gộp mọi ID), ID phụ ↳ mờ ngay dưới, không tô xanh/không đánh số; % chỉ tính buổi QTV bật; ID mới 🆕 tính từ ngày vào (attStartKeyOf); bảng % nhánh bỏ người vào sau kỳ; dải vắng 1–6 không tính ID gốc + chú thích màu. -->
 <!-- v7.22 — Cẩm nang v2.2: trình xem nhận số vùng theo dữ liệu (không cố định 248) – liên kết số vùng, trang 'N vùng theo số', ô trang đầu; trang danh mục vùng ghi đúng là số trong sách xếp theo nhóm; kiểm tra file nạp: 248–400 vùng, số vùng liền mạch 1..N. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.21 — Cẩm nang v2.1: gom 'Vấn đề' và 'VĐ quan trọng' thành một mục 'VĐ' (trang VĐ theo nhóm / mục lục / A–Z gồm cả VĐ hay gặp; bộ phận có một mục 'VĐ ở bộ phận này'; tìm kiếm một loại 'VĐ'); thẻ VĐ có mục 'Chi tiết đầy đủ' (ct, mở sẵn khi vào thẳng thẻ); ô trang đầu 'VĐ' và 'Bộ phận A–Z'; kiểm tra file nạp thêm card.ct, nVdAll. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
 <!-- v7.20 — Cẩm nang v2.0: trang 'Bộ phận cơ thể (nam – nữ)' (#bp-az, lọc #bp-nam / #bp-nu) theo 13 vùng cơ thể; thẻ bộ phận kind 'b' (là gì Tây y · hay gặp · Trung y · vùng gần nhất trên máy · cân bằng · đi khám) cho bộ phận máy không có vùng riêng (dương vật, âm hộ, lưỡi, móng…); trang thẻ #bp-*; mục 'Bộ phận nhỏ xem ở vùng này' ở từng bộ phận; A–Z và tìm kiếm có bộ phận bổ sung; kiểm tra file nạp thêm db.bp/organ.bp/card.al. Không đổi dữ liệu khách, phiếu buổi quét, Rules. -->
@@ -1493,6 +1494,13 @@ table.adash tr.adash-hirow td{background:#EAF7EE}
 table.adash td.adash-nm.adash-hi{background:#D7F2E0;color:#14663F;box-shadow:inset 3px 0 0 #1A7A5E}
 table.adash td.adash-pct{font-weight:800;color:#888;white-space:nowrap}
 table.adash td.adash-pct.adash-pct-hi{color:#fff;background:#1A7A5E}
+/* v7.68 — ID phụ (ID 2+ của cùng 1 người): mờ, không tô xanh, nằm ngay dưới ID đại diện */
+table.adash tr.adash-subrow td{background:#FAFAF7}
+table.adash tr.adash-subrow td.adash-nm{color:#8A8577;font-weight:500}
+table.adash tr.adash-subrow .ad-c i{opacity:.45}
+table.adash td.adash-pct.adash-pct-sub{color:#9A9483;font-weight:600;font-size:11px;white-space:normal;line-height:1.2}
+table.adash .adash-subord{color:#B0A994;font-weight:800}
+table.adash tr.adash-subsec td{background:#F4F1E8;color:#8A8577;font-size:12px;font-weight:700;text-align:left;padding:4px 8px}
 /* v7.00 — % TV hiện diện / tổng TV theo nhánh × ngày/tuần/tháng */
 .adst-box{background:#fff;border:1px solid #BFE3CB;border-radius:10px;padding:8px 10px;margin-bottom:8px}
 .adst-ttl{font-weight:800;font-size:13px;color:#14532D;margin-bottom:6px}
@@ -5292,6 +5300,8 @@ async function doGoogle(){
 //   • Xong tour → chain sang cổng cập nhật thông tin BẮT BUỘC (checkRequiredUpdates).
 // ================================================================
 var WHATS_NEW=[
+  { id:'v768-soat-hien-dien', ver:'7.68', icon:'📊', title:'Bảng hiện diện: mỗi người 1 dòng, số liệu khớp nhau',
+    desc:'Bấm tên trong <b>Hiện diện tháng</b> → DS từ người đó trở xuống: <b>mỗi người 1 dòng có số thứ tự</b> (ô ngày, ∑ và % đã gộp mọi ID của người đó); các ID phụ hiện mờ <b>↳ 🔗 theo …</b> ngay dưới, không tô xanh nữa → số dòng xanh đúng bằng số ⭐ ≥80%. <b>⏰ Trễ</b> nay tính là có mặt ở cả cột ∑. <b>🆕 ID mới</b> chỉ tính % từ ngày vào hệ thống.' },
   { id:'v767-mg-hinh-giai-phau', ver:'7.67', icon:'🖼', title:'MagnoSeek: hình giải phẫu thật cho từng vùng và bộ phận',
     desc:'Bỏ hình nộm. Trong <b>📖 Cẩm nang</b> và <b>📷 Quét màn hình máy</b>: mỗi <b>vùng</b> có hình cùng kiểu màn hình máy (lát cắt, cơ quan, mạch máu, thần kinh, khớp) để nhận ra ngay chữ nào đi với hình nào; mỗi <b>bộ phận</b> có <b>mô hình giải phẫu</b> (xương, da trong suốt, bộ phận tô đỏ + ảnh phóng to); thêm <b>🔬 lát cắt mô</b> minh họa cho cấp HISTOLOGICAL SECTION. 📋 Tổng hợp tô đỏ / cam / vàng ngay trên mô hình cơ thể.' },
   { id:'v765-mg-ban-do-nang-luong', ver:'7.65', icon:'🧍', title:'Cẩm nang MagnoSeek v2.3: hình minh họa + đọc bản đồ năng lượng 1–6',
@@ -6797,7 +6807,7 @@ function attAbsStripHtml(abs,ids){
     h+='<button class="abs-f'+(_absFilter===l?' on':'')+'" data-abs-filter="'+l+'" title="'+(l===6?'Vắng từ 6 ngày':'Vắng '+l+' ngày')+' liên tiếp — bấm để lọc">'+_absBadgeSvg(l,22)+'<b>'+c[l]+'</b></button>';
   });
   if(_absFilter)h+='<button class="abs-f abs-clr" data-abs-filter="0">✕ Bỏ lọc</button>';
-  h+='<div class="abs-note">Số trong hình = số ngày điểm danh vắng liên tiếp (6 = từ 6 ngày trở lên). Bấm 1 hình để chỉ xem nhóm đó.</div></div>';
+  h+='<div class="abs-note">Số trong hình = số ngày điểm danh vắng liên tiếp tính tới ngày đang xem (1 = mới vắng hôm nay … 6 = từ 6 ngày trở lên); màu từ vàng → cam → đỏ → đen = vắng càng lâu càng cần gọi hỏi thăm. Chỉ gắn cho người đã từng có mặt trong 60 ngày qua; có mặt ở ID nào của người đó cũng tính. Bấm 1 hình để chỉ xem nhóm đó.</div></div>';
   return h;
 }
 // v7.27 — thẻ 1 dòng: STT · cấp bậc · tên · (KH%) · tàu · nút điểm danh. Bỏ dòng vai trò/ngày vào và nhãn "Có hoạt động" (trùng màu nút).
@@ -6875,7 +6885,7 @@ _attComputeShowD(y,mo,nDays,todayD);
     for(var d=1;d<=nDays;d++){
       var v=mm.id?[dGetAt(mm.id,y,mo+1,d,'sang'),dGetAt(mm.id,y,mo+1,d,'trua'),dGetAt(mm.id,y,mo+1,d,'toi')]:['','',''];
       days.push(v);
-      if(v[0]==='yes'||v[1]==='yes'||v[2]==='yes')tot++;
+      if(_attIsPres(v))tot++; // v7.68 — ✓ hoặc ⏰ đều là có mặt (khớp cột %)
     }
     return {m:mm,tn:tn,rk:rk,days:days,tot:tot};
   }
@@ -6893,7 +6903,7 @@ _attComputeShowD(y,mo,nDays,todayD);
     if(it.rk>=1)stars.push(it);else others.push(it);
   });
   var selD=(_attDashSelDay&&_attDashSelDay>=1&&_attDashSelDay<=nDays)?_attDashSelDay:null;
-  function presentOn(it,d){var v=it.days[d-1];return !!v&&(v[0]==='yes'||v[1]==='yes'||v[2]==='yes');}
+  function presentOn(it,d){return _attIsPres(it.days[d-1]);}
   function srtIt(a,b){if(a.tot!==b.tot)return b.tot-a.tot;return noAccent(a.m.name).localeCompare(noAccent(b.m.name),undefined,{numeric:true});}
   // Có mặt lên đầu, theo cấp bậc giảm dần (3★→2★→1★→FS→…), rồi tổng ngày, rồi tên
   function srtRank(a,b){if(a.rk!==b.rk)return b.rk-a.rk;if(a.tot!==b.tot)return b.tot-a.tot;return noAccent(a.m.name).localeCompare(noAccent(b.m.name),undefined,{numeric:true});}
@@ -6925,7 +6935,7 @@ _attComputeShowD(y,mo,nDays,todayD);
   h+='<div class="adash-ctl"><button class="db-btn" data-attdash-nav="-1">&lsaquo;</button><div class="adash-ttl">📊 Hiện diện tháng '+(mo+1)+'/'+y+'</div><button class="db-btn" data-attdash-nav="1">&rsaquo;</button></div>';
   var _lsl=attSesList(),_lcf=attCfg();
   h+='<div class="att-legend">'+(_lsl.length===1?'Mỗi ô = buổi <b>'+_lsl[0].s+'</b> của 1 ngày':'Mỗi ô = 1 ngày, '+_lsl.length+' vạch từ trên xuống = <b>'+_lsl.map(function(x){return x.s;}).join(' / ')+'</b>')+': <b style="color:#2E7D32">xanh ✓ có mặt</b>'+(_lcf.late?' · <b style="color:#B8860B">vàng ⏰ trễ</b> · <b style="color:#C62828">đỏ ✗ vắng</b>':'')+' · xám — chưa điểm danh. <b>Ngày không ai được điểm danh (vd Chủ nhật nghỉ) tự ẩn.</b> Cột <b>∑</b> = số ngày hiện diện. <b>Bấm tên</b> → DS từ ID đó trở xuống theo cây Nhị phân (⭐ ≥80%). <b>Bấm số ngày</b> → ai có mặt hôm đó.</div>';
-  if(selD)h+='<div class="adash-hint">📅 Đang xem ngày <b>'+selD+'/'+(mo+1)+'</b> — ID có mặt (≥1 buổi ✓) xếp lên đầu theo cấp bậc <b>3★ → 2★ → 1★ → FS</b>, tên sáng màu. Bấm lại số ngày <b>'+selD+'</b> để bỏ chọn.'+(viewOnlyMode?'':'<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="adash-delday" data-attdel-day="'+y+'-'+(mo+1)+'-'+selD+'">🗑 Xoá điểm danh CẢ NGÀY '+selD+'/'+(mo+1)+'</button><span style="font-size:12px;color:#8D6E63">Chấm lộn? Xoá cả ngày rồi điểm danh lại · hoặc bấm 🗑 cạnh tên để xoá riêng 1 người.</span></div>')+'</div>';
+  if(selD)h+='<div class="adash-hint">📅 Đang xem ngày <b>'+selD+'/'+(mo+1)+'</b> — ID có mặt (≥1 buổi ✓ hoặc ⏰) xếp lên đầu theo cấp bậc <b>3★ → 2★ → 1★ → FS</b>, tên sáng màu. Bấm lại số ngày <b>'+selD+'</b> để bỏ chọn.'+(viewOnlyMode?'':'<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="adash-delday" data-attdel-day="'+y+'-'+(mo+1)+'-'+selD+'">🗑 Xoá điểm danh CẢ NGÀY '+selD+'/'+(mo+1)+'</button><span style="font-size:12px;color:#8D6E63">Chấm lộn? Xoá cả ngày rồi điểm danh lại · hoặc bấm 🗑 cạnh tên để xoá riêng 1 người.</span></div>')+'</div>';
   h+=attAbsStripHtml(abs,stars.concat(others).map(function(it){return it.m.id;}));
   h+='<div class="adash-wrap"><table class="adash'+(attCfg().ses.length===1?' adash-1s':'')+'"><tr><th class="adash-nm">Thành viên</th>';
   for(var d2=1;d2<=nDays;d2++){if(!_attShowD[d2-1])continue;
@@ -6966,96 +6976,171 @@ _attComputeShowD(y,mo,nDays,todayD);
   h+='</table></div></div>';
   return h;
 }
+// v7.68 — có mặt = ít nhất 1 buổi ✓ hoặc ⏰ (dùng chung cho ∑, chọn ngày, %)
+function _attIsPres(v){return !!v&&(v[0]==='yes'||v[0]==='late'||v[1]==='yes'||v[1]==='late'||v[2]==='yes'||v[2]==='late');}
+// v7.68 — NGÀY BẮT ĐẦU TÍNH của 1 ID (giống Năng lượng hiện diện v7.44): ID mới chỉ tính các buổi kể từ ngày vào hệ thống.
+//   addedAt (ngày gắn lên cây) → ngày đó; chỉ có "Vào ID tháng.năm" và vào tháng này/tháng trước → ngày đầu tiên
+//   được điểm danh (✓/⏰/✗) kể từ đầu tháng vào; vào lâu hơn → 0 (tính đủ). Trả về khoá yyyymmdd.
+function attStartKeyOf(n,m,cache){
+  if(!n)return 0;if(cache&&(n.id in cache))return cache[n.id];
+  var r=0;
+  if(n.addedAt){var a=new Date(n.addedAt);if(!isNaN(a))r=a.getFullYear()*10000+(a.getMonth()+1)*100+a.getDate();}
+  else{
+    var jd=parseJoinDate(n.joinDate),now=new Date(),curAbs=now.getFullYear()*12+now.getMonth()+1;
+    if(jd&&jd.abs>=curAbs-1){
+      r=jd.y*10000+jd.m*100+1;
+      if(m&&m.id){
+        for(var t=new Date(jd.y,jd.m-1,1);t<=now;t.setDate(t.getDate()+1)){
+          var yy=t.getFullYear(),m1=t.getMonth()+1,dd=t.getDate();
+          if(dGetAt(m.id,yy,m1,dd,'sang')||dGetAt(m.id,yy,m1,dd,'trua')||dGetAt(m.id,yy,m1,dd,'toi')){r=yy*10000+m1*100+dd;break;}
+        }
+      }
+    }
+  }
+  if(cache)cache[n.id]=r;
+  return r;
+}
 // v6.97 — Bảng hiện diện: DS từ 1 ID trở xuống theo cây Nhị phân + % hiện diện / số buổi đã điểm danh trong tháng
+// v7.68 — soát lại: (1) chỉ tính các buổi QTV đang bật; (2) ID mới chỉ tính từ ngày vào hệ thống (🆕);
+//   (3) mỗi NGƯỜI 1 dòng đại diện (ô ngày + ∑ + % gộp mọi ID của người đó); các ID phụ nằm ngay dưới, mờ,
+//   không tô xanh/không đánh số → số dòng xanh = số "⭐ ≥80%" và số thứ tự = số người.
 function attDashDrillHtml(root,o){
   var y=o.y,mo=o.mo,nDays=o.nDays,todayD=o.todayD,SES=['sang','trua','toi'];
   var selD=(_attDashSelDay&&_attDashSelDay>=1&&_attDashSelDay<=nDays)?_attDashSelDay:null;
-  // Buổi "đã được điểm danh" = có ít nhất 1 thành viên (hoặc khách) được chấm ✓/⏰/✗ ở buổi đó
+  var sesOn=attCfg().ses;
+  // Buổi "đã được điểm danh" = có ít nhất 1 thành viên (hoặc khách) được chấm ✓/⏰/✗ ở buổi đó (chỉ các buổi đang bật)
   var pool=members.concat(loadGuests()),held=[],nHeld=0;
   for(var d=1;d<=nDays;d++){
     var hd=[0,0,0];
     for(var s=0;s<3;s++){
+      if(sesOn.indexOf(SES[s])<0)continue;
       for(var i=0;i<pool.length;i++){if(pool[i]&&pool[i].id&&dGetAt(pool[i].id,y,mo+1,d,SES[s])){hd[s]=1;nHeld++;break;}}
     }
     held.push(hd);
   }
-  var mBy={};members.forEach(function(m){mBy[m.name]=m;});
-  var seq=[],_pm=attPersonMap(); // v7.55 — % của mỗi ID = % của NGƯỜI đó (gộp mọi ID)
+  var mBy={};members.forEach(function(m){if(m&&m.name&&!mBy[m.name])mBy[m.name]=m;});
+  var seq=[],_pm=attPersonMap(),_mt=_enMineTop(),_skC={},grpNodes={};
+  treeNodes.forEach(function(n){var ow=enOwnerOf(n,_mt).id;(grpNodes[ow]=grpNodes[ow]||[]).push(n);});
+  function personStart(n){ // ngày bắt đầu sớm nhất trong nhóm ID của người đó
+    var ow=enOwnerOf(n,_mt).id,sk=99999999;
+    (grpNodes[ow]||[n]).forEach(function(x){sk=Math.min(sk,attStartKeyOf(x,mBy[x.name],_skC));});
+    return sk===99999999?0:sk;
+  }
+  var RK={yes:3,late:2,no:1},mBase=y*10000+(mo+1)*100;
   (function walk(n,depth,br){
     var it=o.mkIt(mBy[n.name]||{id:'',name:n.name},n);
     it.depth=depth;it.br=br;it.side=n.side||'';
-    var pres=0;
     var _ids=it.m.id?_pm.ids(it.m.id):[];it.merged=_ids.length>1;
-    for(var d=0;d<nDays;d++)for(var s=0;s<3;s++){if(!held[d][s])continue;
-      for(var q=0;q<_ids.length;q++){var v=dGetAt(_ids[q],y,mo+1,d+1,SES[s]);if(v==='yes'||v==='late'){pres++;break;}}}
-    it.pres=pres;it.pct=nHeld?Math.round(pres/nHeld*100):null;it.hi=it.pct!==null&&it.pct>=80;
+    it.sk=personStart(n);it.ownDays=it.days;it.ownTot=it.tot;
+    if(it.merged){ // ô ngày của NGƯỜI = buổi tốt nhất trong mọi ID (✓ > ⏰ > ✗)
+      var md=[],mt=0;
+      for(var d1=1;d1<=nDays;d1++){
+        var v3=['','',''];
+        for(var s1=0;s1<3;s1++)for(var q1=0;q1<_ids.length;q1++){var vv=dGetAt(_ids[q1],y,mo+1,d1,SES[s1]);if((RK[vv]||0)>(RK[v3[s1]]||0))v3[s1]=vv;}
+        md.push(v3);if(_attIsPres(v3))mt++;
+      }
+      it.pDays=md;it.pTot=mt;
+    }else{it.pDays=it.days;it.pTot=it.tot;}
+    var pres=0,den=0;
+    for(var d2=0;d2<nDays;d2++){if(mBase+d2+1<it.sk)continue;
+      for(var s2=0;s2<3;s2++){if(!held[d2][s2])continue;den++;
+        for(var q=0;q<_ids.length;q++){var v=dGetAt(_ids[q],y,mo+1,d2+1,SES[s2]);if(v==='yes'||v==='late'){pres++;break;}}}}
+    it.pres=pres;it.den=den;it.fresh=den<nHeld;
+    it.pct=(den&&it.m.id)?Math.round(pres/den*100):null;
     seq.push(it);
     placementChildren(n.id).slice().sort(function(a,b){return (a.side==='L'?0:1)-(b.side==='L'?0:1);})
       .forEach(function(c){walk(c,depth+1,depth===0?(c.side==='L'?'L':'R'):br);});
   })(root,0,'');
   var _reps=enPersonReps(seq.map(function(it){return it.tn;}));
-  var nPeople=Object.keys(_reps).length,nHi=seq.filter(function(it){return it.hi&&it.tn&&_reps[it.tn.id];}).length;
+  var repOf={}; // id người → node đại diện trong khung
+  Object.keys(_reps).forEach(function(nid){repOf[_reps[nid]]=nid;});
+  var byTn={};seq.forEach(function(it){if(it.tn)byTn[it.tn.id]=it;});
+  seq.forEach(function(it){
+    it.isRep=!it.tn||!!_reps[it.tn.id];
+    if(!it.isRep){var rp=byTn[repOf[enOwnerOf(it.tn,_mt).id]];it.repIt=rp||null;}
+    it.hi=it.isRep&&it.pct!==null&&it.pct>=80;
+  });
+  var nPeople=Object.keys(_reps).length,nHi=seq.filter(function(it){return it.hi&&it.tn;}).length;
   var CLR={'yes':'#2E7D32','late':'#F9A825','no':'#E53935'};
   var cols=nDays+3;
   var rootMem=mBy[root.name];
   var abs=attAbsFor(new Date(y,mo,selD||todayD||nDays)); // v7.54
   var parent=root.parentId?treeNodes.find(function(t){return t.id===root.parentId;}):null;
+  function fmtK(k){return (k%100)+'/'+(Math.floor(k/100)%100);}
   function rowHtml(it,ord){
-    var isRoot=it.depth===0;
+    var isRoot=it.depth===0,sub=!it.isRep;
     var clk=isRoot?(it.m.id?' data-open-mid="'+it.m.id+'" data-open-type="kh" title="Mở chi tiết"':''):' data-attdash-drill="'+it.tn.id+'" title="Xem DS từ '+escHtml(it.m.name)+' trở xuống"';
-    var hh='<tr'+(it.hi?' class="adash-hirow"':'')+'><td class="adash-nm'+(it.hi?' adash-hi':'')+'"'+clk+'>';
-    hh+='<b class="adash-ord">'+ord+'.</b> '+attAbsBadge(abs.map[it.m.id]);
+    var hh='<tr class="'+(it.hi?'adash-hirow':'')+(sub?' adash-subrow':'')+'"><td class="adash-nm'+(it.hi?' adash-hi':'')+'"'+clk+'>';
+    hh+=(sub?'<b class="adash-subord">↳</b> ':'<b class="adash-ord">'+ord+'.</b> '+attAbsBadge(abs.map[it.m.id]));
     if(!isRoot)hh+='<span class="adash-lv">F'+it.depth+(it.side==='L'?'⬅':it.side==='R'?'➡':'')+'</span> ';
     if(it.rk>0)hh+='<span class="badge" style="background:'+RANKS[it.rk-1].color+';color:#fff">'+RANKS[it.rk-1].short+'</span> ';
     hh+='<span class="adash-nmtxt">'+(it.hi?'⭐ ':'')+escHtml(it.m.name)+'</span></td>';
+    var dys=sub?it.ownDays:it.pDays;
     for(var d=1;d<=nDays;d++){if(!_attShowD[d-1])continue;
-      var v=it.days[d-1];
+      var v=dys[d-1];
       var cls=[];if(new Date(y,mo,d).getDay()===0)cls.push('adash-sun');if(d===todayD)cls.push('adash-today');if(d===selD)cls.push('adash-selday');
       hh+='<td'+(cls.length?' class="'+cls.join(' ')+'"':'')+'><div class="ad-c">';
       hh+=_attCellsHtml(v,CLR);
       hh+='</div></td>';
     }
-    hh+='<td class="adash-tot">'+(it.tot||'')+'</td>';
-    hh+='<td class="adash-pct'+(it.hi?' adash-pct-hi':'')+'" title="'+it.pres+'/'+nHeld+' buổi'+(it.merged?' — gộp mọi ID của người này':'')+'">'+(it.merged?'🔗 ':'')+(it.pct===null?'—':it.pct+'%')+'</td></tr>';
+    var tt=sub?it.ownTot:it.pTot;
+    hh+='<td class="adash-tot">'+(tt||'')+'</td>';
+    if(sub){
+      var rn=it.repIt?it.repIt.m.name:'';
+      hh+='<td class="adash-pct adash-pct-sub" title="ID phụ của cùng 1 người — đã gộp vào dòng '+escHtml(rn)+'">🔗 theo<br>'+escHtml(rn.length>16?rn.slice(0,15)+'…':rn)+'</td></tr>';
+    }else{
+      var tip=it.pres+'/'+it.den+' buổi'+(it.merged?' — gộp mọi ID của người này':'')+(it.fresh&&it.sk?' — 🆕 tính từ ngày vào hệ thống '+fmtK(it.sk):'');
+      hh+='<td class="adash-pct'+(it.hi?' adash-pct-hi':'')+'" title="'+tip+'">'+(it.merged?'🔗 ':'')+(it.fresh&&it.pct!==null?'🆕 ':'')+(it.pct===null?'—':it.pct+'%')+'</td></tr>';
+    }
     return hh;
   }
   var h='<div class="adash-box">';
   h+='<div class="adash-ctl"><button class="db-btn" data-attdash-nav="-1">&lsaquo;</button><div class="adash-ttl">📊 Hiện diện tháng '+(mo+1)+'/'+y+'</div><button class="db-btn" data-attdash-nav="1">&rsaquo;</button></div>';
-  h+='<div class="adash-drillbar"><div>🌳 Từ <b>'+escHtml(root.name)+'</b> trở xuống theo cây Nhị phân: <b>'+seq.length+'</b> ID (<b>'+nPeople+'</b> người) · tháng này đã điểm danh <b>'+nHeld+'</b> buổi · <span class="adash-hichip">⭐ ≥80%: '+nHi+' người</span></div>';
+  h+='<div class="adash-drillbar"><div>🌳 Từ <b>'+escHtml(root.name)+'</b> trở xuống theo cây Nhị phân: <b>'+seq.length+'</b> ID (<b>'+nPeople+'</b> người, kể cả '+escHtml(root.name)+') · tháng này đã điểm danh <b>'+nHeld+'</b> buổi · <span class="adash-hichip">⭐ ≥80%: '+nHi+' người</span></div>';
   h+='<div class="adash-drillbtns">';
   if(parent)h+='<button class="btn btn-d btn-sm" data-attdash-drill="'+parent.id+'">⬆️ Lên '+escHtml(parent.name)+'</button>';
   if(rootMem)h+='<button class="btn btn-d btn-sm" data-open-mid="'+rootMem.id+'" data-open-type="kh">📋 Chi tiết '+escHtml(root.name)+'</button>';
   h+='<button class="btn btn-sm" style="background:#FCE4E4;color:#C62828;border:1px solid #F3B4B4" data-attdash-drill="">✕ Về bảng chung</button></div></div>';
   h+=attDashBranchStatsHtml(seq,{y:y,mo:mo,nDays:nDays,todayD:todayD,selD:selD,held:held,pool:pool});
-  h+=attAbsStripHtml(abs,seq.map(function(it){return it.m.id;}));
-  h+='<div class="att-legend">Cột <b>%</b> = số buổi có mặt (✓ hoặc ⏰) ÷ số buổi <b>đã được điểm danh</b> trong tháng (Sáng/Trưa/Tối có ít nhất 1 người được chấm). Dòng <b style="color:#14663F;background:#D7F2E0;padding:0 4px;border-radius:4px">⭐ tô xanh</b> = hiện diện ≥80%. Trong mỗi nhánh, <b>hiện diện càng cao xếp càng trên</b>. <b>F1⬅/F1➡</b> = tầng &amp; vị trí Trái/Phải. Bấm tên để xem tiếp từ ID đó trở xuống.</div>';
+  h+=attAbsStripHtml(abs,seq.filter(function(it){return it.depth>0&&it.isRep;}).map(function(it){return it.m.id;}));
+  h+='<div class="att-legend">Cột <b>%</b> = số buổi có mặt (✓ hoặc ⏰) ÷ số buổi <b>đã được điểm danh</b> trong tháng (buổi có ít nhất 1 người được chấm). <b>🆕</b> = ID mới: chỉ tính các buổi từ ngày vào hệ thống. Dòng <b style="color:#14663F;background:#D7F2E0;padding:0 4px;border-radius:4px">⭐ tô xanh</b> = hiện diện ≥80%. <b>Mỗi người 1 dòng có số thứ tự</b>: ô ngày, ∑ và % đã <b>🔗 gộp mọi ID</b> của người đó (có mặt ở ID nào cũng tính). Dòng mờ <b>↳ 🔗 theo …</b> = ID phụ của cùng người, chỉ để tham khảo, không tính thêm. Trong mỗi nhánh, <b>hiện diện càng cao xếp càng trên</b>. <b>F1⬅/F1➡</b> = tầng &amp; vị trí Trái/Phải. Bấm tên để xem tiếp từ ID đó trở xuống.</div>';
   h+='<div class="adash-wrap"><table class="adash adash-drill'+(attCfg().ses.length===1?' adash-1s':'')+'"><tr><th class="adash-nm">Thành viên</th>';
-  for(var d2=1;d2<=nDays;d2++){if(!_attShowD[d2-1])continue;
-    var thc='adash-dayh';if(new Date(y,mo,d2).getDay()===0)thc+=' adash-sun';if(d2===todayD)thc+=' adash-today';if(d2===selD)thc+=' adash-selday';
-    h+='<th class="'+thc+'" data-attdash-selday="'+d2+'">'+d2+'</th>';
+  for(var d3=1;d3<=nDays;d3++){if(!_attShowD[d3-1])continue;
+    var thc='adash-dayh';if(new Date(y,mo,d3).getDay()===0)thc+=' adash-sun';if(d3===todayD)thc+=' adash-today';if(d3===selD)thc+=' adash-selday';
+    h+='<th class="'+thc+'" data-attdash-selday="'+d3+'" title="Bấm để đổi ngày đang tính">'+d3+'</th>';
   }
   h+='<th>&sum;</th><th>%</th></tr>';
   // v6.99 — trong mỗi nhánh (Trái/Phải): hiện diện CÀNG CAO đứng CÀNG TRÊN (% → số buổi → số ngày), hoà thì giữ thứ tự cây
   seq.forEach(function(it,i){it._ix=i;});
-  var brW={'':0,'L':1,'R':2};
-  seq.sort(function(a,b){
-    if(brW[a.br]!==brW[b.br])return brW[a.br]-brW[b.br];
+  function cmp(a,b){
     var pa=a.pct===null?-1:a.pct,pb=b.pct===null?-1:b.pct;
     if(pa!==pb)return pb-pa;
     if(a.pres!==b.pres)return b.pres-a.pres;
-    if(a.tot!==b.tot)return b.tot-a.tot;
+    if(a.pTot!==b.pTot)return b.pTot-a.pTot;
     return a._ix-b._ix;
-  });
-  var lastBr=null,ord=0;
-  seq.forEach(function(it){
-    if(it.depth===0){h+='<tr class="adash-sec adash-secOn"><td colspan="'+cols+'">👑 '+escHtml(root.name)+'</td></tr>';h+=rowHtml(it,'★');return;}
-    if(_absFilter){var _a=abs.map[it.m.id];if(!_a||_a.lv!==_absFilter)return;} // v7.54
-    if(it.br!==lastBr){
-      lastBr=it.br;ord=0;
-      var cnt=seq.filter(function(x){return x.br===it.br;}),ppl=cnt.filter(function(x){return x.tn&&_reps[x.tn.id];}),hiC=ppl.filter(function(x){return x.hi;}).length;
-      h+='<tr class="adash-sec"><td colspan="'+cols+'">'+(it.br==='L'?'⬅️ Nhánh Trái':'➡️ Nhánh Phải')+' ('+cnt.length+' ID · '+ppl.length+' người · ⭐ ≥80%: '+hiC+' người)</td></tr>';
+  }
+  var rootIt=seq[0];
+  h+='<tr class="adash-sec adash-secOn"><td colspan="'+cols+'">👑 '+escHtml(root.name)+'</td></tr>';
+  h+=rowHtml(rootIt,'★');
+  ['L','R'].forEach(function(br){
+    var all=seq.filter(function(x){return x.br===br;});
+    if(!all.length)return;
+    var reps=all.filter(function(x){return x.isRep;}).sort(cmp);
+    var subs=all.filter(function(x){return !x.isRep;}); // giữ thứ tự cây
+    var hiC=reps.filter(function(x){return x.hi;}).length;
+    h+='<tr class="adash-sec"><td colspan="'+cols+'">'+(br==='L'?'⬅️ Nhánh Trái':'➡️ Nhánh Phải')+' ('+all.length+' ID · '+reps.filter(function(x){return x.tn;}).length+' người · ⭐ ≥80%: '+hiC+' người)</td></tr>';
+    var used={},ord=0,shown=0;
+    reps.forEach(function(it){
+      if(_absFilter){var _a=abs.map[it.m.id];if(!_a||_a.lv!==_absFilter)return;} // v7.54 — lọc theo người
+      h+=rowHtml(it,++ord);shown++;
+      subs.forEach(function(sx){if(sx.repIt===it){h+=rowHtml(sx);used[sx._ix]=1;}});
+    });
+    if(_absFilter&&!shown)h+='<tr><td colspan="'+cols+'" style="color:#999;padding:8px;text-align:left">Không có ai ở mức này</td></tr>';
+    var rest=_absFilter?[]:subs.filter(function(sx){return !used[sx._ix];});
+    if(rest.length){
+      h+='<tr class="adash-subsec"><td colspan="'+cols+'">🔗 '+rest.length+' ID phụ — người đứng tên nằm ở nhánh khác / là ID gốc (đã tính theo dòng chính, không đếm thêm)</td></tr>';
+      rest.forEach(function(sx){h+=rowHtml(sx);});
     }
-    h+=rowHtml(it,++ord);
   });
   if(seq.length===1)h+='<tr><td colspan="'+cols+'" style="color:#999;padding:8px;text-align:left">ID này chưa có tuyến dưới trên cây Nhị phân</td></tr>';
   h+='</table></div></div>';
@@ -7075,13 +7160,14 @@ function attDashBranchStatsHtml(seq,o){
   var ref=new Date(y,mo,d0),wd=(ref.getDay()+6)%7;
   var wS=new Date(y,mo,d0-wd),wE=new Date(y,mo,d0-wd+6);
   function rangeDates(a,b){var r=[];for(var t=new Date(a);t<=b;t.setDate(t.getDate()+1))r.push(new Date(t));return r;}
-  var heldCache={};
+  var heldCache={},_sesOn=attCfg().ses; // v7.68 — chỉ các buổi QTV đang bật (khớp cột %)
+  function dKey(dt){return dt.getFullYear()*10000+(dt.getMonth()+1)*100+dt.getDate();}
   function dayHeld(dt){
     var key=dt.getFullYear()+'-'+dt.getMonth()+'-'+dt.getDate();
     if(key in heldCache)return heldCache[key];
     var res=false;
     if(dt.getFullYear()===y&&dt.getMonth()===mo){var hh=o.held[dt.getDate()-1];res=!!(hh[0]||hh[1]||hh[2]);}
-    else{for(var i=0;i<o.pool.length&&!res;i++){var p=o.pool[i];if(!p||!p.id)continue;for(var s=0;s<3;s++)if(dGetAt(p.id,dt.getFullYear(),dt.getMonth()+1,dt.getDate(),SES[s])){res=true;break;}}}
+    else{for(var i=0;i<o.pool.length&&!res;i++){var p=o.pool[i];if(!p||!p.id)continue;for(var s=0;s<3;s++)if(_sesOn.indexOf(SES[s])>=0&&dGetAt(p.id,dt.getFullYear(),dt.getMonth()+1,dt.getDate(),SES[s])){res=true;break;}}}
     return heldCache[key]=res;
   }
   var pm=attPersonMap();
@@ -7111,10 +7197,14 @@ function attDashBranchStatsHtml(seq,o){
     var tot=grp.length;if(!tot)return '<td class="adst-c"><span class="adst-na">—</span></td>';
     var hd=p.dates.filter(dayHeld);
     if(!hd.length)return '<td class="adst-c"><span class="adst-na">chưa điểm danh</span><small>0/'+tot+'</small></td>';
-    var n=0,sumPct=0;
-    grp.forEach(function(it){if(hd.some(function(dt){return presOn(it,dt);}))n++;});
-    hd.forEach(function(dt){var c=0;grp.forEach(function(it){if(presOn(it,dt))c++;});sumPct+=c/tot*100;});
-    var pct=Math.round(n/tot*100),avg=Math.round(sumPct/hd.length);
+    // v7.68 — 🆕 người vào hệ thống SAU ngày cuối của kỳ thì chưa tính vào kỳ đó; mỗi ngày chỉ tính người đã vào
+    var lastK=dKey(hd[hd.length-1]);
+    var el=grp.filter(function(it){return !it.sk||it.sk<=lastK;});tot=el.length;
+    if(!tot)return '<td class="adst-c"><span class="adst-na">—</span></td>';
+    var n=0,sumPct=0,nDy=0;
+    el.forEach(function(it){if(hd.some(function(dt){return presOn(it,dt);}))n++;});
+    hd.forEach(function(dt){var k=dKey(dt),c=0,eg=0;el.forEach(function(it){if(it.sk&&it.sk>k)return;eg++;if(presOn(it,dt))c++;});if(eg){sumPct+=c/eg*100;nDy++;}});
+    var pct=Math.round(n/tot*100),avg=nDy?Math.round(sumPct/nDy):0;
     var cls=pct>=80?' adst-hi':pct>=50?' adst-mid':'';
     var sub='<small><b>'+n+'</b>/'+tot+' người'+(p.dates.length>1?' · TB/ngày '+avg+'%':'')+'</small>';
     return '<td class="adst-c'+cls+'" title="'+n+'/'+tot+' người có mặt ≥1 buổi'+(p.dates.length>1?' · '+hd.length+' ngày có điểm danh':'')+'"><span class="adst-p">'+pct+'%</span><div class="adst-bar"><i style="width:'+pct+'%"></i></div>'+sub+'</td>';
@@ -7128,7 +7218,7 @@ function attDashBranchStatsHtml(seq,o){
     periods.forEach(function(p){h+=cell(r[1],p);});
     h+='</tr>';
   });
-  h+='</table></div><div class="adst-note">Người <b>hiện diện</b> trong kỳ = có ít nhất 1 buổi ✓/⏰ ở bất kỳ ID nào của họ; ID chính nằm ngoài khung thì đếm theo ID cao nhất trong khung. Ngày đang tính: <b>'+d0+'/'+(mo+1)+'</b> — <b>bấm số ngày ở đầu cột</b> để đổi ngày (tuần đổi theo, Thứ 2 → CN). Cột <b>✍️ Tự chọn</b>: chọn ngày đầu – ngày cuối bất kỳ ('+rA.getDate()+'/'+(rA.getMonth()+1)+'/'+rA.getFullYear()+' → '+rB.getDate()+'/'+(rB.getMonth()+1)+'/'+rB.getFullYear()+(rCut?', tối đa 366 ngày':'')+'). Không tính ID gốc ('+escHtml(seq[0]?seq[0].m.name:'')+').</div></div>';
+  h+='</table></div><div class="adst-note">Người <b>hiện diện</b> trong kỳ = có ít nhất 1 buổi ✓/⏰ ở bất kỳ ID nào của họ; ID chính nằm ngoài khung thì đếm theo ID cao nhất trong khung. 🆕 Người vào hệ thống sau kỳ đang xem chưa tính vào kỳ đó. Ngày đang tính: <b>'+d0+'/'+(mo+1)+'</b> — <b>bấm số ngày ở đầu cột</b> để đổi ngày (tuần đổi theo, Thứ 2 → CN). Cột <b>✍️ Tự chọn</b>: chọn ngày đầu – ngày cuối bất kỳ ('+rA.getDate()+'/'+(rA.getMonth()+1)+'/'+rA.getFullYear()+' → '+rB.getDate()+'/'+(rB.getMonth()+1)+'/'+rB.getFullYear()+(rCut?', tối đa 366 ngày':'')+'). Không tính ID gốc ('+escHtml(seq[0]?seq[0].m.name:'')+').</div></div>';
   return h;
 }
 var _attDashRange=null; // v7.01 — {a:'YYYY-MM-DD',b:'YYYY-MM-DD'} khoảng tự chọn; null = mặc định
