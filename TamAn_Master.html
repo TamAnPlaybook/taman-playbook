@@ -1,4 +1,5 @@
-<!-- VERSION: v7.68-soat-hien-dien -->
+<!-- VERSION: v7.69-dieu-kien-1-sao -->
+<!-- v7.69 — ĐIỀU KIỆN 1★ MỚI: 2 nhánh F1, mỗi nhánh ≥4 ID vào từ 11/2026, CỘNG DỒN không giới hạn thời gian (không cần Future Star trước). Cấp đã đạt theo luật cũ (4 ID/2 tháng liên tiếp, tính trên ID vào đến hết 12/2026) GIỮ NGUYÊN. Xem STAR1_FROM / STAR1_OLD_UNTIL. -->
 <!-- v7.67 — 🖼 Hình giải phẫu thật thay hình nộm: mỗi vùng (271) có hình cùng kiểu màn hình máy (lát cắt, cơ quan, mạch, thần kinh, khớp) để khớp chữ với hình; mỗi bộ phận (79) có mô hình giải phẫu (da trong suốt, xương, bộ phận tô đỏ + ảnh phóng to); 18 hình lát cắt mô minh họa cho cấp HISTOLOGICAL SECTION. Dùng trong 📖 Cẩm nang (trang bộ phận, trang vùng, thẻ bộ phận cơ thể) và 📷 Quét màn hình máy (giải thích vùng, Tổng hợp có mô hình tô màu theo mức). Ảnh ở mgimg/ (dựng từ BodyParts3D – DBCLS và Human Reference Atlas – HuBMAP, CC BY 4.0), tải khi cần; không lấy hình của máy, không có dữ liệu khách. Không đổi Firestore, Rules, dữ liệu cẩm nang. -->
 <!-- v7.65 — Cẩm nang v2.3: mỗi bộ phận có 🧍 hình minh họa vị trí (tự vẽ, không lấy hình của máy), 🧭 Đọc bản đồ năng lượng cấp 1–6 (Trung y + Tây y), 🩻 giải phẫu hình ảnh + số đo tham khảo + xét nghiệm nên làm; thẻ bộ phận cơ thể có hình nhỏ; mục A7 đọc báo cáo PDF của máy; trang đầu có ô A7; tìm kiếm gồm cả giải phẫu hình ảnh. 📷 Quét màn hình máy: hình vị trí trong giải thích vùng, bản đồ cơ thể tô màu trong Tổng hợp, nghĩa cấp 1–6 theo từng bộ phận; chú giải cấp 1–6 đúng báo cáo của máy. Kiểm tra file nạp: trường mới không bắt buộc, có thì đúng kiểu. Không đổi dữ liệu khách, Rules. -->
 <!-- v7.64 — 🔬 MagnoSeek: nút 📷 Quét màn hình máy (kiểu dịch bằng camera): rà camera lên màn hình máy → chữ tiếng Anh hiện tiếng Việt đè lên hình, chạm để xem giải thích (vùng → bộ phận, biểu hiện hay gặp để hỏi khách, Trung y, VĐ liên quan, thứ tự cân bằng, khi nào đi khám; từ quét sâu; nhãn gen = nội bộ); 📋 Tổng hợp các vùng đã nhận theo màu chữ đỏ/cam/xanh + cấp 1–6 trên hình cơ quan (KTV chọn) → bộ phận cần chú ý, câu nói với khách, gợi ý thứ tự cân bằng; 👥 chế độ cho khách ẩn nhãn gen/vi sinh/dịch từng từ; 🖼 đọc ảnh có sẵn. Nhận dạng chữ Tesseract 5.1.1 (eng) chạy trên máy – ảnh không lưu, không gửi; không ghi Firestore, không localStorage; Thoát = xoá. Dữ liệu dịch lấy từ Cẩm nang đã nạp (không đổi file Cẩm nang). -->
@@ -5300,6 +5301,8 @@ async function doGoogle(){
 //   • Xong tour → chain sang cổng cập nhật thông tin BẮT BUỘC (checkRequiredUpdates).
 // ================================================================
 var WHATS_NEW=[
+  { id:'v769-dieu-kien-1-sao', ver:'7.69', icon:'⭐', title:'Điều kiện lên 1★ mới: cộng dồn, không giới hạn thời gian',
+    desc:'Từ <b>tháng 11/2026</b>, lên <b>Leader 1★</b> khi có <b>2 nhánh F1, mỗi nhánh đủ 4 ID</b> vào từ 11/2026 trở đi — <b>cộng dồn, không giới hạn thời gian</b>, không còn buộc phải đủ trong 2 tháng liên tiếp. <b>Các vị trí sao đã đạt giữ nguyên.</b> Xem tiến độ từng nhánh ở tab <b>⚡ Thăng tiến</b>.' },
   { id:'v768-soat-hien-dien', ver:'7.68', icon:'📊', title:'Bảng hiện diện: mỗi người 1 dòng, số liệu khớp nhau',
     desc:'Bấm tên trong <b>Hiện diện tháng</b> → DS từ người đó trở xuống: <b>mỗi người 1 dòng có số thứ tự</b> (ô ngày, ∑ và % đã gộp mọi ID của người đó); các ID phụ hiện mờ <b>↳ 🔗 theo …</b> ngay dưới, không tô xanh nữa → số dòng xanh đúng bằng số ⭐ ≥80%. <b>⏰ Trễ</b> nay tính là có mặt ở cả cột ∑. <b>🆕 ID mới</b> chỉ tính % từ ngày vào hệ thống.' },
   { id:'v767-mg-hinh-giai-phau', ver:'7.67', icon:'🖼', title:'MagnoSeek: hình giải phẫu thật cho từng vùng và bộ phận',
@@ -5391,7 +5394,7 @@ var WHATS_NEW=[
   { id:'v685-ketqua-sk', ver:'6.85', icon:'🩺', title:'Kết quả Sức Khỏe — kho bằng chứng chăm sóc toàn team',
     desc:'Nút <b>🩺 Kết quả SK</b> trên thanh menu (thay vị trí Đo DISC — <b>Đo DISC vẫn nằm trong thông tin từng ID</b>). Trong đó: <b>danh sách xổ xuống 38 tình trạng sức khỏe</b>, mỗi tình trạng có <b>số ca đã chăm sóc thành công</b> ngay trước tên. Chọn 1 tình trạng → bấm <b>➕ Thêm kết quả</b> để ghi: <b>Tên CLB, đầu nhánh</b> (tự lấy từ Vị trí CLB), tình hình <b>trước – trong – sau</b>, kèm <b>link tư liệu</b> (ảnh/video/phiếu xét nghiệm). Có <b>biểu đồ %</b> các loại tình trạng được cải thiện trên toàn team. Kết quả <b>chia sẻ chung cho cả team</b>; người nhập sửa/xoá của mình, QTV kiểm duyệt được tất cả.' },
   { id:'v684-tieuchi-thidua', ver:'6.84', icon:'📜', title:'Tiêu chí thi đua hiện ngay trong ô Thăng tiến',
-    desc:'Mở tab <b>⚡ Thăng tiến</b> sẽ thấy khối <b>📜 Tiêu chí thi đua — Quy định thăng tiến</b> ghi đầy đủ chuẩn 10 cấp để ai cũng nắm rõ mình cần gì. Trong đó <b>Future Star</b> theo phương án chuẩn: <b>bảo trợ 2 F1 trong cùng 1 tháng</b>, HOẶC <b>phát sinh 2 ID ở 2 nhánh F1 khác nhau trong cùng 1 tháng</b>. Tiếp đó là <b>1★</b> (2 nhánh, mỗi nhánh ≥4 ID trong 2 tháng liên tiếp) → <b>2★, 3★</b> → <b>Sapphire → Crown Ambassador</b>. App vẫn tự chấm cấp và nhắc khi bạn đạt ≥50% tiêu chí kế tiếp.' },
+    desc:'Mở tab <b>⚡ Thăng tiến</b> sẽ thấy khối <b>📜 Tiêu chí thi đua — Quy định thăng tiến</b> ghi đầy đủ chuẩn 10 cấp để ai cũng nắm rõ mình cần gì. Trong đó <b>Future Star</b> theo phương án chuẩn: <b>bảo trợ 2 F1 trong cùng 1 tháng</b>, HOẶC <b>phát sinh 2 ID ở 2 nhánh F1 khác nhau trong cùng 1 tháng</b>. Tiếp đó là <b>1★</b> (2 nhánh, mỗi nhánh ≥4 ID từ 11/2026, cộng dồn) → <b>2★, 3★</b> → <b>Sapphire → Crown Ambassador</b>. App vẫn tự chấm cấp và nhắc khi bạn đạt ≥50% tiêu chí kế tiếp.' },
   { id:'v680-start-module', ver:'6.80', icon:'🚀', title:'Màn hình mở đầu do quản trị viên điều phối',
     desc:'Quản trị viên nay có thể chọn <b>module hiện đầu tiên khi mở app</b> cho cả đội — ví dụ lúc cần tập trung xây <b>Sơ đồ</b>, lúc chạy sự kiện thì mở thẳng <b>Vị trí các CLB</b>. Vì vậy màn hình đầu tiên bạn thấy khi đăng nhập có thể thay đổi theo từng giai đoạn. QTV chỉnh trong <b>⚙️ Quản trị → 🚀 Module mở đầu khi đăng nhập</b>.' },
   { id:'v679-prospect-source', ver:'6.79', icon:'🔗', title:'DS kim cương Tiềm năng: ghi rõ mối quan hệ này từ ai',
@@ -10764,13 +10767,13 @@ var RANKS=[
 ];
 var _rankMemo=null;
 function clearRankMemo(){_rankMemo={};}
-function branchWindowCount(f1node,need,winMonths){
+function branchWindowCount(f1node,need,winMonths,untilAbs){
   // Nhánh (F1 + toàn bộ team bảo trợ) có >= need ID vào trong winMonths tháng liên tiếp
   var all=[f1node].concat(sponsorDescendants(f1node));
   var byMonth={};
   all.forEach(function(d){
     var jd=parseJoinDate(d.joinDate);
-    if(jd)byMonth[jd.abs]=(byMonth[jd.abs]||0)+1;
+    if(jd&&(!untilAbs||jd.abs<=untilAbs))byMonth[jd.abs]=(byMonth[jd.abs]||0)+1;
   });
   var ms=Object.keys(byMonth).map(Number).sort(function(a,b){return a-b;});
   for(var i=0;i<ms.length;i++){
@@ -10779,6 +10782,27 @@ function branchWindowCount(f1node,need,winMonths){
     if(sum>=need)return true;
   }
   return false;
+}
+// v7.69 — LUẬT 1★ MỚI: mỗi nhánh đủ STAR1_NEED ID vào từ 11/2026, cộng dồn không giới hạn thời gian.
+//   Luật cũ (4 ID trong 2 tháng liên tiếp + đạt Future Star) chỉ còn để GIỮ NGUYÊN sao đã đạt: chỉ xét ID vào đến hết 12/2026.
+var STAR1_NEED=4,STAR1_FROM=2026*12+11,STAR1_OLD_UNTIL=2026*12+12;
+function branchCountSince(f1node){return branchCountInWindow(f1node,STAR1_FROM,1e6);}
+function star1OldBranches(f1s){ // số nhánh đạt luật cũ; 0 nếu không giữ được sao theo luật cũ
+  var ok=f1s.filter(function(f){return branchWindowCount(f,STAR1_NEED,2,STAR1_OLD_UNTIL);}).length;
+  return (ok>=2&&fsBestMonth(f1s,STAR1_OLD_UNTIL)>=2)?ok:0;
+}
+function fsBestMonth(f1s,untilAbs){
+  // v7 — Future Star: 2 nhánh F1 KHÁC NHAU cùng phát sinh ≥1 ID trong CÙNG 1 tháng.
+  // (Bao trùm cả trường hợp "bảo trợ 2 F1 trong cùng 1 tháng" — 2 F1 head là 2 nhánh khác nhau.)
+  var mB={},best=0;
+  f1s.forEach(function(f,idx){
+    [f].concat(sponsorDescendants(f)).forEach(function(d){
+      var jd=parseJoinDate(d.joinDate);
+      if(jd&&(!untilAbs||jd.abs<=untilAbs))(mB[jd.abs]=mB[jd.abs]||{})[idx]=1;
+    });
+  });
+  for(var mm in mB){var c=Object.keys(mB[mm]).length;if(c>best)best=c;}
+  return best; // so với rankNeedCount(1)=2 → đạt Future Star
 }
 function branchMaxRank(f1node){
   var best=nodeRank(f1node.id);
@@ -10793,21 +10817,8 @@ function rankQualifiedBranches(nid,rankId){
   var n=treeNodes.find(function(x){return x.id===nid;});
   if(!n)return 0;
   var f1s=sponsorKids(n);
-  if(rankId===1){
-    // v7 — Future Star: 2 nhánh F1 KHÁC NHAU cùng phát sinh ≥1 ID trong CÙNG 1 tháng.
-    // (Bao trùm cả trường hợp "bảo trợ 2 F1 trong cùng 1 tháng" — 2 F1 head là 2 nhánh khác nhau.)
-    var mB={};
-    f1s.forEach(function(f,idx){
-      [f].concat(sponsorDescendants(f)).forEach(function(d){
-        var jd=parseJoinDate(d.joinDate);
-        if(jd)(mB[jd.abs]=mB[jd.abs]||{})[idx]=1;
-      });
-    });
-    var best=0;
-    for(var mm in mB){var c=Object.keys(mB[mm]).length;if(c>best)best=c;}
-    return best; // so với rankNeedCount(1)=2 → đạt Future Star
-  }
-  if(rankId===2)return f1s.filter(function(f){return branchWindowCount(f,4,2);}).length;
+  if(rankId===1)return fsBestMonth(f1s);
+  if(rankId===2)return star1OldBranches(f1s)||f1s.filter(function(f){return branchCountSince(f)>=STAR1_NEED;}).length;
   var def=RANKS[rankId-1];
   var needR=def.needRank||(rankId-1);
   return f1s.filter(function(f){return branchMaxRank(f)>=needR;}).length;
@@ -10823,7 +10834,7 @@ function nodeRank(nid){
   var r=0;
   for(var k=1;k<=10;k++){
     if(rankQualifiedBranches(nid,k)>=rankNeedCount(k))r=k;
-    else break;
+    else if(k!==1)break; // v7.69 — đủ mã 1★ thì lên 1★ dù chưa từng đạt Future Star
   }
   _rankMemo[nid]=r;
   return r;
@@ -10906,12 +10917,9 @@ function rankAlertInfo(nid){
     else if(actB.length<1)detail.push('cần <b>2</b> nhánh F1 khác nhau cùng phát sinh ID trong tháng này');
     if(f1s.length<2)detail.push('(hiện mới có <b>'+f1s.length+'</b> nhánh F1)');
   }else if(nextId===2){
-    var need=4;
-    var win=2;
-    // Cửa sổ realtime 1★: [tháng trước, tháng này]
-    var winStart=cur-1;
+    var need=STAR1_NEED; // v7.69 — cộng dồn từ 11/2026
     var counts=f1s.map(function(f){
-      return {f:f,c:branchCountInWindow(f,winStart,win)};
+      return {f:f,c:branchCountSince(f)};
     }).sort(function(a,b){return b.c-a.c;});
     var top2=counts.slice(0,2);
     var got=top2.reduce(function(s,x){return s+Math.min(x.c,need);},0);
@@ -10936,9 +10944,10 @@ function rankAlertInfo(nid){
   if(pct>=1||pct<0.5)return null;
   var html='\u26A1 <b>'+escHtml(n.name)+'</b>: <b style="color:'+nextDef.color+'">'+Math.round(pct*100)+'%</b> l\u00ean <b style="color:'+nextDef.color+'">'+nextDef.name+'</b> \u2014 '+detail.join('; ');
   // M\u1ed1c th\u1eddi gian: c\u1eeda s\u1ed5 qualify ch\u1ea1y theo th\u00e1ng \u2192 c\u1ea7n ho\u00e0n th\u00e0nh tr\u01b0\u1edbc cu\u1ed1i th\u00e1ng
-  var dl=monthDeadline(),timeWindowed=(nextId===1||nextId===2);
+  var dl=monthDeadline(),timeWindowed=(nextId===1);
   var dlLabel=timeWindowed?'H\u1ea1n c\u1eeda s\u1ed5 th\u00e1ng n\u00e0y':'M\u1ed1c ch\u1ed1t th\u00e1ng';
   var deadlineHtml='<div style="margin-top:5px;font-size:12px;font-weight:700;color:'+dl.color+'">\u23f3 '+dlLabel+': '+dl.dstr+' \u2014 c\u00f2n '+dl.days+' ng\u00e0y'+(timeWindowed&&dl.days<=10?' (kh\u1ea9n!)':'')+'</div>';
+  if(nextId===2)deadlineHtml='<div style="margin-top:5px;font-size:12px;font-weight:700;color:#2E7D32">♾️ Cộng dồn từ 11/2026 — không giới hạn thời gian</div>';
   return {pct:pct,html:html,nid:nid,color:nextDef.color,deadlineHtml:deadlineHtml};
 }
 function rankRulesHtml(){
@@ -10946,10 +10955,10 @@ function rankRulesHtml(){
   var h='<details open style="margin-bottom:12px">';
   h+='<summary style="cursor:pointer;font-size:14px;font-weight:800;color:#7A5C00;padding:10px 12px;background:linear-gradient(180deg,#FFF8E1,#FFF3E0);border:1px solid #FFE082;border-radius:12px">📜 Tiêu chí thi đua — Quy định thăng tiến <span style="font-weight:600;font-size:12px;color:#B08900">(bấm để thu gọn)</span></summary>';
   h+='<div style="border:1px solid #F0E4C0;border-top:none;border-radius:0 0 12px 12px;padding:12px 14px;font-size:12.5px;line-height:1.8;color:#3a3a3a;background:#fffdf5">';
-  h+='<div style="font-weight:800;color:#E65100;margin-bottom:3px">Nhóm 1 · Tự gây dựng đội (đếm ID phát sinh theo tháng)</div>';
+  h+='<div style="font-weight:800;color:#E65100;margin-bottom:3px">Nhóm 1 · Tự gây dựng đội (đếm ID phát sinh)</div>';
   h+='<div style="margin-bottom:9px">';
   h+='• <b style="color:#FBC02D">Future Star:</b> bảo trợ <b>2 F1 trong cùng 1 tháng</b>, HOẶC phát sinh <b>2 ID ở 2 nhánh F1 khác nhau</b> trong cùng 1 tháng.<br>';
-  h+='• <b style="color:#FFA000">Leader 1★:</b> 2 nhánh F1, mỗi nhánh phát sinh <b>≥ 4 ID trong 2 tháng liên tiếp</b>.';
+  h+='• <b style="color:#FFA000">Leader 1★:</b> 2 nhánh F1, mỗi nhánh đủ <b>≥ 4 ID</b> vào từ <b>tháng 11/2026</b> — <b>cộng dồn, không giới hạn thời gian</b>. <span style="color:#8a7a4a">(Vị trí sao đã đạt trước đây giữ nguyên.)</span>';
   h+='</div>';
   h+='<div style="font-weight:800;color:#E65100;margin-bottom:3px">Nhóm 2 · Nhân bản thủ lĩnh (đếm số nhánh có ID đạt cấp dưới)</div>';
   h+='<div>';
@@ -10957,7 +10966,7 @@ function rankRulesHtml(){
   h+='• <b style="color:#E64A19">Leader 3★:</b> 2 nhánh khác nhau có ID đạt 2★.<br>';
   h+='• <b style="color:#1565C0">Sapphire</b> / <b style="color:#C62828">Ruby</b> / <b style="color:#78909C">Pearl</b> / <b style="color:#2E7D32">Emerald</b> / <b style="color:#00ACC1">Diamond</b> / <b style="color:#6A1B9A">Crown Ambassador</b>: lần lượt <b>2 / 3 / 4 / 5 / 6 / 8 nhánh</b> khác nhau có ID đạt 3★.';
   h+='</div>';
-  h+='<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #E8D9A8;font-size:11.5px;color:#8a7a4a">💡 "Nhánh" = 1 F1 trực hệ + toàn bộ đội bảo trợ bên dưới F1 đó · cửa sổ tính theo tháng dương lịch · app tự chấm cấp và cảnh báo khi đạt ≥ 50% tiêu chí kế tiếp.</div>';
+  h+='<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #E8D9A8;font-size:11.5px;color:#8a7a4a">💡 "Nhánh" = 1 F1 trực hệ + toàn bộ đội bảo trợ bên dưới F1 đó · Future Star tính theo tháng dương lịch · app tự chấm cấp và cảnh báo khi đạt ≥ 50% tiêu chí kế tiếp.</div>';
   h+='</div></details>';
   return h;
 }
@@ -11634,8 +11643,8 @@ function poStarHtml(rootId){
     if(act.length<2&&idle.length)tips.push('ID mới tháng này nên do người trong nhánh <b>'+idle.slice(0,3).map(function(f){return escHtml(f.name);}).join('</b>, <b>')+'</b> bảo trợ.');
     if(f1s.length<2)tips.push('Mới có '+f1s.length+' F1 → <b>tự bảo trợ thêm 1 F1</b> (tính là nhánh mới).');
   }else if(nx.id===2){
-    var cs=f1s.map(function(f){return {f:f,c:branchCountInWindow(f,cm-1,2)};}).sort(function(a,b){return b.c-a.c;});
-    tips.push('Cần <b>2 nhánh F1</b>, mỗi nhánh <b>≥4 ID</b> trong 2 tháng liên tiếp (tháng trước + tháng này).');
+    var cs=f1s.map(function(f){return {f:f,c:branchCountSince(f)};}).sort(function(a,b){return b.c-a.c;});
+    tips.push('Cần <b>2 nhánh F1</b>, mỗi nhánh <b>≥4 ID</b> vào từ <b>11/2026</b> (cộng dồn, không giới hạn thời gian).');
     cs.slice(0,2).forEach(function(x){tips.push(x.c>=4?'Nhánh <b>'+escHtml(x.f.name)+'</b>: ✓ đủ ('+x.c+' ID)':'Dồn ID mới vào nhánh <b>'+escHtml(x.f.name)+'</b>: còn thiếu <b>'+(4-x.c)+'</b> ID ('+x.c+'/4)');});
     if(cs.length<2)tips.push('Cần thêm <b>1 nhánh F1</b> mới.');
   }else{
@@ -13424,7 +13433,7 @@ function showStarCriteria(nid){
   h+='<div style="background:#FFF8E1;border-radius:10px;padding:12px;margin:10px 0;font-size:12px;line-height:1.7">';
   h+='<b>Thang cấp bậc:</b><br>';
   h+='\u2022 <b>Future Star:</b> bảo trợ 2 F1 trong cùng 1 tháng, hoặc phát sinh 2 ID ở 2 nhánh F1 khác nhau trong cùng 1 tháng<br>';
-  h+='\u2022 <b>1\u2605:</b> 2 nhánh F1, mỗi nhánh 4 ID trong 2 tháng liên tiếp<br>';
+  h+='\u2022 <b>1\u2605:</b> 2 nhánh F1, mỗi nhánh 4 ID vào từ 11/2026 (cộng dồn, không giới hạn thời gian; sao đã đạt giữ nguyên)<br>';
   h+='\u2022 <b>2\u2605:</b> 2 nhánh khác nhau có ID đạt 1\u2605<br>';
   h+='\u2022 <b>3\u2605:</b> 2 nhánh khác nhau có ID đạt 2\u2605<br>';
   h+='\u2022 <b>Sapphire/Ruby/Pearl/Emerald/Diamond/CA:</b> 2/3/4/5/6/8 nhánh khác nhau có ID đạt 3\u2605</div>';
@@ -14793,7 +14802,7 @@ function renderGuide(){
     {icon:'\u2B50',title:'Kỹ năng',color:'#FFF8E1',body:'Tab Kỹ năng: bấm vào tên \u2192 tick các kỹ năng đã đạt.\u2022 2 bậc thang riêng — Thần Tài (phát triển hệ thống) & Thần Y (chăm sóc CLB), hình người leo từ bậc 0 lên 10 theo % kỹ năng đã đạt.\u2022 Đạt đủ tất cả kỹ năng sẽ được tính vào chỉ số "Đủ kỹ năng".'},
     {icon:'\uD83D\uDC65',title:'Kế hoạch ngày',color:'#F3E5F5',body:'Tab Theo dõi ngày \u2192 Kế hoạch ngày: theo dõi hoạt động mỗi TV.\u2022 Bài đăng Zalo/FB/TikTok, cuộc gọi, follow-up, bảo trợ TV mới.\u2022 Cuối ngày tự đánh giá % hoàn thành.'},
     {icon:'\uD83D\uDCC5',title:'KPI Tháng',color:'#E8F5F0',body:'Tab Tháng: nhập 4 chỉ số mỗi TV.\u2022 Học viên đến lớp, người vào Zoom, ID mới, buổi CLB.\u2022 Tổng cả team hiện tự động ở trên cùng.'},
-    {icon:'\uD83C\uDF33',title:'Sơ đồ nhị phân',color:'#E3F2FD',body:'Bấm nút + trên mỗi ô để thêm nhánh Trái/Phải.\u2022 Bấm vào ô để xem chi tiết, sửa, đổi bên.\u2022 Màu dây theo nhánh F1. Đường vàng = ranh giới T3\u2194T4. M\u1EB7t tr\u1EDDi: \u0111\u01B0\u1EDDng xanh=F6\u2194F7, v\u00E0ng=F9\u2194F10.\u2022 \u2B50 = đạt tiêu chí sao Prife (2 F1, mỗi F1 \u22654 ID trong 2 tháng liên tiếp).'},
+    {icon:'\uD83C\uDF33',title:'Sơ đồ nhị phân',color:'#E3F2FD',body:'Bấm nút + trên mỗi ô để thêm nhánh Trái/Phải.\u2022 Bấm vào ô để xem chi tiết, sửa, đổi bên.\u2022 Màu dây theo nhánh F1. Đường vàng = ranh giới T3\u2194T4. M\u1EB7t tr\u1EDDi: \u0111\u01B0\u1EDDng xanh=F6\u2194F7, v\u00E0ng=F9\u2194F10.\u2022 \u2B50 = đạt tiêu chí sao Prife (2 F1, mỗi F1 \u22654 ID vào từ 11/2026, cộng dồn không giới hạn thời gian).'},
     {icon:'\uD83C\uDFC6',title:'Cấp bậc & Cảnh báo',color:'#FFF8E1',body:'10 cấp: Future Star \u2192 1\u2605 \u2192 2\u2605 \u2192 3\u2605 \u2192 Sapphire \u2192 Ruby \u2192 Pearl \u2192 Emerald \u2192 Diamond \u2192 Crown Ambassador.\u2022 ID đạt cấp có huy hiệu màu trên sơ đồ.\u2022 ID đạt \u226550% tiêu chí cấp kế tiếp sẽ NHẤP NHÁY + hiện trong bảng cảnh báo vàng phía trên sơ đồ.\u2022 Bấm vào ID trong Hệ mặt trời để xem chi tiết tiêu chí.'},
     {icon:'🔬',title:'MagnoSeek: Cẩm nang + Khách & chăm sóc',color:'#EEF3FB',body:'Tab 🔬 MagnoSeek có 3 mục.\u2022 <b>📖 Cẩm nang</b>: tra cứu bộ phận, vấn đề A–Z, chữ tiếng Anh trên máy, cấp cứu… Gõ có dấu hoặc không dấu, chọn gợi ý hoặc bấm Tìm. Nút ◀ Lui / Tới ▶ quay lại bước trước; A− A+ đổi cỡ chữ. Chỉ thành viên đăng nhập xem được (lưu hành nội bộ TTHC).\u2022 <b>🧾 Khách &amp; buổi quét</b>: ➕ Thêm khách (hỏi khách đồng ý trước) → 📝 Ghi buổi quét theo Phiếu ghi buổi: an toàn, mục tiêu, vùng lệch, thứ tự cân bằng, phản ứng, hẹn. Trên mỗi thẻ vấn đề ở Cẩm nang có nút “📝 Ghi buổi quét với mục này”.\u2022 <b>📅 Chăm sóc hôm nay</b>: app tự lên danh sách khách có hẹn, cần hỏi thăm sau 24 giờ, nên quét lại để so sánh (≥ 72 giờ), lâu chưa liên lạc (≥ 14 ngày). Bấm 💬 Ghi chăm sóc (có câu mẫu) hoặc ➕ Kế hoạch ngày.\u2022 <b>Bảo mật</b>: hồ sơ khách chỉ bạn và Quản trị viên xem; chỉ ghi chữ, không lưu ảnh; không ghi chẩn đoán; cần mạng để lưu. Nút ⬇️ Xuất CSV để giữ bản riêng (giữ kín file).\u2022 <b>📷 Quét màn hình máy</b>: rà camera lên màn hình máy → chữ tiếng Việt hiện đè lên hình; chạm để xem giải thích; 📋 Tổng hợp gom vùng đỏ / cam + cấp 1–6, gợi ý câu nói với khách và thứ tự cân bằng; 👥 Cho khách ẩn nhãn gen. Ảnh không lưu, không gửi đi.\u2022 <b>QTV</b>: nạp file Cẩm nang (.json) ở cuối mục 📖 — không đưa file này lên GitHub hay nhóm chung.'},
     
