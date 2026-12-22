@@ -1,4 +1,5 @@
-<!-- VERSION: v7.70-future-star-cong-don -->
+<!-- VERSION: v7.71-khoa-luat-cu -->
+<!-- v7.71 — KHOÁ LUẬT CŨ: ID ghi vào 12/2026 mà gắn lên cây từ 23/12/2026 trở đi KHÔNG còn được dùng để giữ/lên cấp theo luật cũ (trước đó có thể ghép với nhánh cũ trước 11/2026 để lên 1★). Vẫn tính bình thường theo luật mới. Xem oldRuleJd(). -->
 <!-- v7.70 — FUTURE STAR MỚI: 2 nhánh F1 khác nhau, mỗi nhánh có ≥1 ID vào từ 11/2026, CỘNG DỒN không giới hạn thời gian (không cần cùng 1 tháng). Cấp đã đạt theo luật cũ (ID vào đến hết 12/2026) GIỮ NGUYÊN. -->
 <!-- v7.69 — ĐIỀU KIỆN 1★ MỚI: 2 nhánh F1, mỗi nhánh ≥4 ID vào từ 11/2026, CỘNG DỒN không giới hạn thời gian (không cần Future Star trước). Cấp đã đạt theo luật cũ (4 ID/2 tháng liên tiếp, tính trên ID vào đến hết 12/2026) GIỮ NGUYÊN. Xem STAR1_FROM / STAR1_OLD_UNTIL. -->
 <!-- v7.67 — 🖼 Hình giải phẫu thật thay hình nộm: mỗi vùng (271) có hình cùng kiểu màn hình máy (lát cắt, cơ quan, mạch, thần kinh, khớp) để khớp chữ với hình; mỗi bộ phận (79) có mô hình giải phẫu (da trong suốt, xương, bộ phận tô đỏ + ảnh phóng to); 18 hình lát cắt mô minh họa cho cấp HISTOLOGICAL SECTION. Dùng trong 📖 Cẩm nang (trang bộ phận, trang vùng, thẻ bộ phận cơ thể) và 📷 Quét màn hình máy (giải thích vùng, Tổng hợp có mô hình tô màu theo mức). Ảnh ở mgimg/ (dựng từ BodyParts3D – DBCLS và Human Reference Atlas – HuBMAP, CC BY 4.0), tải khi cần; không lấy hình của máy, không có dữ liệu khách. Không đổi Firestore, Rules, dữ liệu cẩm nang. -->
@@ -10770,13 +10771,13 @@ var RANKS=[
 ];
 var _rankMemo=null;
 function clearRankMemo(){_rankMemo={};}
-function branchWindowCount(f1node,need,winMonths,untilAbs){
-  // Nhánh (F1 + toàn bộ team bảo trợ) có >= need ID vào trong winMonths tháng liên tiếp
+function branchWindowCount(f1node,need,winMonths){
+  // LUẬT CŨ — nhánh (F1 + toàn bộ team bảo trợ) có >= need ID vào trong winMonths tháng liên tiếp
   var all=[f1node].concat(sponsorDescendants(f1node));
   var byMonth={};
   all.forEach(function(d){
-    var jd=parseJoinDate(d.joinDate);
-    if(jd&&(!untilAbs||jd.abs<=untilAbs))byMonth[jd.abs]=(byMonth[jd.abs]||0)+1;
+    var jd=oldRuleJd(d);
+    if(jd)byMonth[jd.abs]=(byMonth[jd.abs]||0)+1;
   });
   var ms=Object.keys(byMonth).map(Number).sort(function(a,b){return a-b;});
   for(var i=0;i<ms.length;i++){
@@ -10789,19 +10790,28 @@ function branchWindowCount(f1node,need,winMonths,untilAbs){
 // v7.69 — LUẬT 1★ MỚI: mỗi nhánh đủ STAR1_NEED ID vào từ 11/2026, cộng dồn không giới hạn thời gian.
 //   Luật cũ (4 ID trong 2 tháng liên tiếp + đạt Future Star) chỉ còn để GIỮ NGUYÊN sao đã đạt: chỉ xét ID vào đến hết 12/2026.
 var STAR1_NEED=4,STAR1_FROM=2026*12+11,STAR1_OLD_UNTIL=2026*12+12;
+// v7.71 — Tháng vào ID dùng cho LUẬT CŨ; null = không được tính.
+//   Luật cũ dừng ở 22/12/2026: ID ghi 12/2026 nhưng gắn lên cây (addedAt; cây mơ ước: planAt) từ 23/12/2026 thì chỉ tính theo luật mới.
+var STAR1_OLD_LOCK=Date.parse('2026-12-23T00:00:00+07:00');
+function oldRuleJd(d){
+  var jd=parseJoinDate(d.joinDate);
+  if(!jd||jd.abs>STAR1_OLD_UNTIL)return null;
+  if(jd.abs===STAR1_OLD_UNTIL&&Date.parse(d.addedAt||d.planAt||'')>=STAR1_OLD_LOCK)return null;
+  return jd;
+}
 function branchCountSince(f1node){return branchCountInWindow(f1node,STAR1_FROM,1e6);}
 function star1OldBranches(f1s){ // số nhánh đạt luật cũ; 0 nếu không giữ được sao theo luật cũ
-  var ok=f1s.filter(function(f){return branchWindowCount(f,STAR1_NEED,2,STAR1_OLD_UNTIL);}).length;
-  return (ok>=2&&fsBestMonth(f1s,STAR1_OLD_UNTIL)>=2)?ok:0;
+  var ok=f1s.filter(function(f){return branchWindowCount(f,STAR1_NEED,2);}).length;
+  return (ok>=2&&fsBestMonth(f1s)>=2)?ok:0;
 }
-function fsBestMonth(f1s,untilAbs){
+function fsBestMonth(f1s){
   // Luật Future Star CŨ (từ v7.70 chỉ dùng để giữ cấp đã đạt): 2 nhánh F1 KHÁC NHAU cùng phát sinh ≥1 ID trong CÙNG 1 tháng.
   // (Bao trùm cả trường hợp "bảo trợ 2 F1 trong cùng 1 tháng" — 2 F1 head là 2 nhánh khác nhau.)
   var mB={},best=0;
   f1s.forEach(function(f,idx){
     [f].concat(sponsorDescendants(f)).forEach(function(d){
-      var jd=parseJoinDate(d.joinDate);
-      if(jd&&(!untilAbs||jd.abs<=untilAbs))(mB[jd.abs]=mB[jd.abs]||{})[idx]=1;
+      var jd=oldRuleJd(d);
+      if(jd)(mB[jd.abs]=mB[jd.abs]||{})[idx]=1;
     });
   });
   for(var mm in mB){var c=Object.keys(mB[mm]).length;if(c>best)best=c;}
@@ -10821,7 +10831,7 @@ function rankQualifiedBranches(nid,rankId){
   if(!n)return 0;
   var f1s=sponsorKids(n);
   if(rankId===1){ // v7.70 — giữ cấp đã đạt theo luật cũ; còn lại cộng dồn từ 11/2026
-    var fsOld=fsBestMonth(f1s,STAR1_OLD_UNTIL);
+    var fsOld=fsBestMonth(f1s);
     return fsOld>=2?fsOld:f1s.filter(function(f){return branchCountSince(f)>=1;}).length;
   }
   if(rankId===2)return star1OldBranches(f1s)||f1s.filter(function(f){return branchCountSince(f)>=STAR1_NEED;}).length;
