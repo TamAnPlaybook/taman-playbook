@@ -83,7 +83,7 @@ var ST=[
 ];
 var MAIN_CH={home:1,tree:1,guide:1,disc:1,tp:2,prospect:4,kynang:4,sk:4,map:4,mg:4};
 var SUB_CH={'tp:laban':2,'tp:goals':3,'tp:overview':5,'tp:actions':5,'act:today':5,'act:ngay':5,'act:lich168':5,'act:journal':6,'tp:results':7};
-var BTN_CH={'#btn-fullscreen':1,'[data-treemode="star"]':1,'#btn-legend':1,'#btn-nangdong':1,'#btn-tzoom-in':1,'#btn-tzoom-out':1,
+var BTN_CH={'#btn-fullscreen':1,'[data-treemode="star"]':1,'#btn-legend':1,'#btn-nangdong':1,
   '[data-treemode="dream"]':3,'#btn-incprobe':3,'#btn-myids':3,'#btn-placeopt':3,'#btn-thangtien':3,
   '#btn-export-branch':7,'#btn-import-branch':7,'#btn-idstats':7,'#fab-att':7,'#btn-gm-team':7};
 var MAP_FLAG={'locate-me':1,'map-locate':1,'focus-club':1,'dir-to':1,'gp-view':1,'set-radius':1,'map-dir-ab':1};

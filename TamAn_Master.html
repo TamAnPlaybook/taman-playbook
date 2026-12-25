@@ -1,4 +1,5 @@
-<!-- VERSION: v7.71-khoa-luat-cu -->
+<!-- VERSION: v7.72-bo-nut-phong-thu -->
+<!-- v7.72 — Sơ đồ: bỏ 2 nút + và − trên thanh công cụ. Phóng to / thu nhỏ bằng lăn chuột, chụm 2 ngón, chạm đúp (setupWheelZoom, setupPan) như trước. -->
 <!-- v7.71 — KHOÁ LUẬT CŨ: ID ghi vào 12/2026 mà gắn lên cây từ 23/12/2026 trở đi KHÔNG còn được dùng để giữ/lên cấp theo luật cũ (trước đó có thể ghép với nhánh cũ trước 11/2026 để lên 1★). Vẫn tính bình thường theo luật mới. Xem oldRuleJd(). -->
 <!-- v7.70 — FUTURE STAR MỚI: 2 nhánh F1 khác nhau, mỗi nhánh có ≥1 ID vào từ 11/2026, CỘNG DỒN không giới hạn thời gian (không cần cùng 1 tháng). Cấp đã đạt theo luật cũ (ID vào đến hết 12/2026) GIỮ NGUYÊN. -->
 <!-- v7.69 — ĐIỀU KIỆN 1★ MỚI: 2 nhánh F1, mỗi nhánh ≥4 ID vào từ 11/2026, CỘNG DỒN không giới hạn thời gian (không cần Future Star trước). Cấp đã đạt theo luật cũ (4 ID/2 tháng liên tiếp, tính trên ID vào đến hết 12/2026) GIỮ NGUYÊN. Xem STAR1_FROM / STAR1_OLD_UNTIL. -->
@@ -2360,8 +2361,6 @@ html.skin-kualalumpur .nmod-title,html.skin-kualalumpur .modal-name{color:var(--
       <button class="stab on" data-treemode="binary">&#127795; Nhị phân</button>
       <button class="stab" data-treemode="star">&#11088; Mặt trời</button>
       <button class="stab" data-treemode="dream">&#127776; Cây mơ ước</button>
-      <button class="tbtn" id="btn-tzoom-in">+</button>
-      <button class="tbtn" id="btn-tzoom-out">&minus;</button>
       <button class="tbtn" id="btn-legend" style="background:#EEF2FF;border-color:#C7D2FE;color:#3730A3">&#10067; Chú thích</button>
       <button class="tbtn gold" id="btn-export-branch">&#127795; Xuất nhánh</button>
       <button class="tbtn" id="btn-import-branch" style="background:#EDE7F6;border-color:#B39DDB;color:#5E35B1">&#127795; Nhập nhánh</button>
@@ -18742,14 +18741,6 @@ function bindStatic(){
   document.getElementById('btn-copy-table').addEventListener('click',function(){copyText(buildTableText());});
   document.getElementById('btn-send-huy').addEventListener('click',sendToHuy);
 
-  document.getElementById('btn-tzoom-in').addEventListener('click',function(){
-    if(currentTreeMode==='binary'){treeScale=Math.min(treeScale*1.2,MAXZ);applyTreeTransform();}
-    else{starScale=Math.min(starScale*1.2,MAXZ);applyStarTransform();}
-  });
-  document.getElementById('btn-tzoom-out').addEventListener('click',function(){
-    if(currentTreeMode==='binary'){treeScale=Math.max(treeScale/1.2,MINZ);applyTreeTransform();}
-    else{starScale=Math.max(starScale/1.2,MINZ);applyStarTransform();}
-  });
   // v7 — nút "+ ID Gốc" đã gỡ khỏi thanh công cụ (ID Gốc nhập ở cổng bắt buộc lần đầu). Giữ guard cho an toàn.
   var _bar=document.getElementById('btn-add-root');
   if(_bar)_bar.addEventListener('click',function(){
@@ -22674,6 +22665,6 @@ function mgScanPanel(kind,arg,keep){
   upd();
 })();
 </script>
-<script src="TamAn_Game.js?v=7"></script>
+<script src="TamAn_Game.js?v=8"></script>
 </body>
 </html>
