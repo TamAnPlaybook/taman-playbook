@@ -1,4 +1,5 @@
-<!-- VERSION: v7.72-bo-nut-phong-thu -->
+<!-- VERSION: v7.73-noi-thanh-chu-nhat-ky -->
+<!-- v7.73 — NHẬT KÝ: nút 🎤 Nói ở từng mục (Quan sát, Phân tích, Đúc kết, 2 ô Bài học, Việc ngày mai) chuyển giọng nói tiếng Việt thành chữ bằng bộ nhận giọng có sẵn của trình duyệt; app không lưu ghi âm. Module _jrMic*, không cần Rules mới. -->
 <!-- v7.72 — Sơ đồ: bỏ 2 nút + và − trên thanh công cụ. Phóng to / thu nhỏ bằng lăn chuột, chụm 2 ngón, chạm đúp (setupWheelZoom, setupPan) như trước. -->
 <!-- v7.71 — KHOÁ LUẬT CŨ: ID ghi vào 12/2026 mà gắn lên cây từ 23/12/2026 trở đi KHÔNG còn được dùng để giữ/lên cấp theo luật cũ (trước đó có thể ghép với nhánh cũ trước 11/2026 để lên 1★). Vẫn tính bình thường theo luật mới. Xem oldRuleJd(). -->
 <!-- v7.70 — FUTURE STAR MỚI: 2 nhánh F1 khác nhau, mỗi nhánh có ≥1 ID vào từ 11/2026, CỘNG DỒN không giới hạn thời gian (không cần cùng 1 tháng). Cấp đã đạt theo luật cũ (ID vào đến hết 12/2026) GIỮ NGUYÊN. -->
@@ -601,6 +602,19 @@ body.fs-mode #tree-canvas-wrap,body.fs-mode #star-canvas-wrap{height:auto!import
 .tip::after{content:attr(data-tip);position:absolute;bottom:150%;left:50%;transform:translateX(-50%);background:#14201A;color:#fff;font-size:12px;font-weight:400;line-height:1.5;padding:9px 12px;border-radius:9px;width:250px;max-width:74vw;text-align:left;opacity:0;visibility:hidden;transition:opacity .14s;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.28);white-space:normal;pointer-events:none}
 .tip::before{content:"";position:absolute;bottom:150%;left:50%;transform:translate(-50%,95%);border:6px solid transparent;border-top-color:#14201A;opacity:0;visibility:hidden;transition:opacity .14s;z-index:9999}
 .tip:hover::after,.tip.show::after,.tip:hover::before,.tip.show::before{opacity:1;visibility:visible}
+/* v7.73 — nút 🎤 nói thành chữ trong Nhật ký */
+.jr-lblrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.jr-mic{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 13px;border:1px solid #BFE3D6;border-radius:20px;background:#fff;color:#1A7A5E;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;touch-action:manipulation}
+.jr-mic:hover{background:#E8F5F0}
+.jr-mic:focus-visible{outline:2px solid #1A7A5E;outline-offset:2px}
+.jr-mic.on{background:#C62828;border-color:#C62828;color:#fff;animation:jrMicPulse 1.6s ease-out infinite}
+.jr-live{margin-top:5px;padding:7px 11px;border-radius:9px;background:#F3F4F4;color:#555;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.jr-live[hidden]{display:none}
+.jr-live.talk{color:#222;font-style:italic}
+.jr-live.ok{background:#E8F5F0;color:#0E5C46}
+.jr-live.err{background:#FDECEA;color:#A32020}
+@keyframes jrMicPulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.5)}70%,100%{box-shadow:0 0 0 10px rgba(198,40,40,0)}}
+@media (prefers-reduced-motion:reduce){.jr-mic.on{animation:none}}
 .ac-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;flex-wrap:wrap;gap:6px}
 .ac-title{font-size:15px;font-weight:800;color:#1A1A1A;font-family:Arial}
 .ac-date{font-size:12px;font-weight:600;color:#999;margin-left:5px}
@@ -5302,6 +5316,8 @@ async function doGoogle(){
 //   • Xong tour → chain sang cổng cập nhật thông tin BẮT BUỘC (checkRequiredUpdates).
 // ================================================================
 var WHATS_NEW=[
+  { id:'v773-noi-thanh-chu', ver:'7.73', icon:'🎤', title:'Nhật ký: bấm micro, nói là thành chữ',
+    desc:'Vào <b>Hành động → 📔 Nhật ký</b>, mỗi mục có nút <b>🎤 Nói</b>. Bấm, nói tiếng Việt bình thường, xong bấm <b>⏹ Dừng</b> — chữ tự ghi vào ô và tự lưu. Muốn ngắt câu, nói <b>“dấu chấm”</b>, <b>“dấu phẩy”</b>, <b>“xuống dòng”</b>. Lần đầu trình duyệt hỏi quyền micro, bấm <b>Cho phép</b>. Dùng tốt nhất trên <b>Chrome</b> hoặc <b>Safari</b>; mở link trong Zalo/Facebook có thể không dùng được. Máy có thể nghe nhầm tên riêng, nên đọc lại một lượt.' },
   { id:'v770-future-star-cong-don', ver:'7.70', icon:'🌟', title:'Future Star cũng cộng dồn, không giới hạn thời gian',
     desc:'Từ <b>tháng 11/2026</b>, đạt <b>Future Star</b> khi có <b>2 nhánh F1 khác nhau, mỗi nhánh phát sinh ít nhất 1 ID</b> vào từ 11/2026 trở đi — <b>không còn buộc phải trong cùng 1 tháng</b>. <b>Cấp đã đạt giữ nguyên.</b>' },
   { id:'v769-dieu-kien-1-sao', ver:'7.69', icon:'⭐', title:'Điều kiện lên 1★ mới: cộng dồn, không giới hạn thời gian',
@@ -8372,17 +8388,192 @@ var JR_FIELDS=[
   {k:'win', ic:'✅', lbl:'Bài học thành công — giữ để lặp lại', hint:'Điều gì đã hiệu quả → tiếp tục làm', c:'#1A7A5E', bg:'#E8F5F0', bd:'#BFE3D6'},
   {k:'warn',ic:'⚠️', lbl:'Bài học cần rút kinh nghiệm', hint:'Điều gì chưa ổn → lần sau làm khác đi thế nào', c:'#C25A1B', bg:'#FBEEE1', bd:'#EFD3B8'}
 ];
+// ================================================================
+// v7.73 — 🎤 NÓI THÀNH CHỮ trong Nhật ký (5 mục + ô "Việc cần làm ngày mai")
+//   • Dùng bộ nhận giọng có sẵn của trình duyệt (SpeechRecognition, vi-VN). App KHÔNG lưu file ghi âm.
+//   • Chữ đang nghe hiện ở dòng xem trước; chỉ câu đã chốt mới ghi vào ô → không lặp, không ghi chữ đoán dở.
+//   • Điện thoại: nghe từng câu rồi tự nghe tiếp (chế độ liên tục trên Android/iOS hay trả câu bị lặp).
+//   • Tự dừng: 45 giây im lặng, rời Nhật ký, đổi ngày, tắt màn hình. Câu nói dở vẫn được ghi.
+// ================================================================
+var JR_MIC_SILENCE=45000;
+var _jrMic=null,_jrMicNote=null;
+function _jrMicBtn(k,lbl){
+  if(viewOnlyMode)return '';
+  return '<button type="button" class="jr-mic" data-jr-mic="'+k+'" aria-pressed="false" aria-label="Nói để ghi: '+escHtml(lbl)+'" title="Nói để ghi thành chữ"><span class="jr-mic-ic">🎤</span><span class="jr-mic-tx">Nói</span></button>';
+}
+function _jrMicLive(k){return '<div class="jr-live" data-jr-live="'+k+'" aria-live="polite" hidden></div>';}
+// Chuẩn hoá câu nhận được: dấu câu đọc bằng lời + tên riêng hay dùng trong đội.
+// Không dùng \b vì \b của JS không hiểu chữ có dấu tiếng Việt.
+var JR_SAY=[['dấu chấm phẩy',';'],['dấu chấm hỏi','?'],['dấu chấm than','!'],['dấu hai chấm',':'],['dấu chấm','.'],['dấu phẩy',','],['xuống dòng','\n']];
+var JR_TERMS=[['i ?tera ?care|itera care','iTeraCare'],['magno ?seek|magno ?sick','MagnoSeek'],['future star','Future Star'],['thần tài','Thần Tài'],
+  ['(clb|câu lạc bộ|team|đội) tâm an',function(m,p){return (p.toLowerCase()==='clb'?'CLB':p)+' Tâm An';}],['clb','CLB'],['huy chi','Huy Chi'],['zoom','Zoom'],['prife','Prife'],['disc','DISC']];
+function _jrWordRe(src){return new RegExp('(^|[^\\p{L}\\p{N}])(?:'+src+')(?![\\p{L}\\p{N}])','giu');}
+function _jrSpeechFix(t){
+  t=(t||'').normalize('NFC').replace(/[ \t\u00a0]+/g,' ').trim();if(!t)return '';
+  JR_SAY.forEach(function(a){t=t.replace(_jrWordRe(a[0]),function(m,pre){return pre+a[1];});});
+  JR_TERMS.forEach(function(a){t=t.replace(_jrWordRe(a[0]),function(){
+    var pre=arguments[1],whole=arguments[0].slice(pre.length);
+    return pre+(typeof a[1]==='function'?a[1](whole,arguments[2]):a[1]);});});
+  return t.replace(/ +([.,;:!?])/g,'$1').replace(/ *\n */g,'\n').replace(/^ +| +$/g,'');
+}
+function _jrCap(t){return t.replace(/^(\s*)(\p{Ll})/u,function(m,a,b){return a+b.toUpperCase();}).replace(/([.!?]\s+|\n\s*)(\p{Ll})/gu,function(m,a,b){return a+b.toUpperCase();});}
+function _jrJoin(old,add,newLine){ // nối câu mới vào chữ đã có, viết hoa đầu câu, giữ nguyên phần cũ
+  old=(old||'').replace(/[ \t]+$/,'');
+  if(!old)return _jrCap(add.replace(/^[\s.,;:!?]+/,''));
+  if(newLine)return old.replace(/\s+$/,'')+'\n'+_jrCap(add.replace(/^[\s.,;:!?]+/,''));
+  if(/^[.,;:!?\n]/.test(add)){var c=add.match(/^[.,;:!?\n]+/)[0],r=add.slice(c.length).trim();return old+c+(r?(/\n$/.test(c)?'':' ')+(/[.!?\n]$/.test(c)?_jrCap(r):r):'');}
+  if(/\n$/.test(old))return old+_jrCap(add);
+  return old+' '+(/[.!?]$/.test(old)?_jrCap(add):_jrCap('x '+add).slice(2));
+}
+function _jrParts(results,mobile){ // danh sách kết quả của 1 lượt nghe → các đoạn {t,fin,conf}, bỏ đoạn lặp dồn của Android
+  var out=[];
+  for(var i=0;i<results.length;i++){
+    var r=results[i],a=r[0],t=((a&&a.transcript)||'').trim();if(!t)continue;
+    var p=out[out.length-1],o={t:t,fin:!!r.isFinal,conf:(a&&a.confidence)||0,i:i};
+    if(mobile&&p){
+      var x=p.t.toLowerCase(),y=t.toLowerCase();
+      if(y===x||y.indexOf(x+' ')===0){out[out.length-1]=o;continue;}
+      if(x.indexOf(y+' ')===0)continue;
+    }
+    out.push(o);
+  }
+  return out;
+}
+function _jrSaveFields(el){var j=dayJournal();el.querySelectorAll('[data-jr-field]').forEach(function(x){j[x.getAttribute('data-jr-field')]=x.value;});setDayJournal(j);}
+function _jrMicBox(k){var el=document.getElementById('journal');return el&&el.querySelector(k==='next'?'[data-jr-newinput]':'[data-jr-field="'+k+'"]');}
+function _jrMicPut(s,raw){ // ghi 1 câu đã chốt vào đúng ô, đúng ngày lúc bắt đầu nói
+  var txt=_jrSpeechFix(raw);if(!txt)return;
+  var box=_jrMicBox(s.k),nl=s.first&&s.k!=='next';
+  if(s.k==='next'){
+    s.val=_jrJoin(box?box.value:(s.val||''),txt.replace(/\s*\n\s*/g,' '),false);if(box)box.value=s.val;
+  }else if(box&&dk()===s.day){
+    box.value=_jrJoin(box.value,txt,nl);_jrMicGrow(box);_jrSaveFields(document.getElementById('journal'));
+  }else{
+    var o=loadJournal(),j=o[s.day]||blankJr();j[s.k]=_jrJoin(j[s.k]||'',txt,nl);o[s.day]=j;saveJournal(o);
+  }
+  s.first=false;s.got=true;
+}
+function _jrMicGrow(b){if(b.tagName!=='TEXTAREA')return;if(b.scrollHeight>b.clientHeight)b.style.height=Math.min(b.scrollHeight+4,340)+'px';b.scrollTop=b.scrollHeight;}
+function _jrMicFlush(s){ // hết 1 lượt nghe: ghi nốt phần chưa chốt để không mất chữ
+  if(!s.parts)return;
+  var rest=s.parts.filter(function(p){return !s.done[p.i];});s.parts=null;s.done={};
+  if(!rest.length)return;
+  rest.forEach(function(p){if(p.fin&&p.conf>0&&p.conf<0.6)s.low=true;});
+  _jrMicPut(s,rest.map(function(p){return p.t;}).join(' '));
+}
+function _jrMicPaint(){
+  var el=document.getElementById('journal');if(!el)return;
+  var s=_jrMic,n=_jrMicNote;
+  el.querySelectorAll('[data-jr-mic]').forEach(function(b){
+    var on=!!(s&&s.k===b.getAttribute('data-jr-mic'));
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+    b.querySelector('.jr-mic-ic').textContent=on?'⏹':'🎤';
+    var sec=on?Math.floor((Date.now()-s.t0)/1000):0;
+    b.querySelector('.jr-mic-tx').textContent=on?(s.stopping?'Đang ghi…':'Dừng '+Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)):'Nói';
+  });
+  el.querySelectorAll('[data-jr-live]').forEach(function(d){
+    var k=d.getAttribute('data-jr-live'),t='',cls='jr-live';
+    if(s&&s.k===k){
+      var live=(s.parts||[]).filter(function(p){return !s.done[p.i];}).map(function(p){return p.t;}).join(' ');
+      t=live?'… '+live:(s.ready?'Đang nghe, anh/chị cứ nói.':'Đang mở micro…');cls+=live?' talk':'';
+    }else if(n&&n.k===k){t=n.t;cls+=n.err?' err':' ok';}
+    d.className=cls;d.hidden=!t;if(d.textContent!==t)d.textContent=t;
+  });
+}
+function _jrMicSay(k,t,err){
+  var n={k:k,t:t,err:!!err};_jrMicNote=n;_jrMicPaint();
+  if(!err)setTimeout(function(){if(_jrMicNote===n){_jrMicNote=null;_jrMicPaint();}},9000);
+}
+function _jrMicErr(code){
+  if(code==='not-allowed')return 'Micro đang bị chặn. Bấm biểu tượng ổ khoá cạnh địa chỉ trang → Micro → Cho phép, rồi bấm 🎤 lại.';
+  if(code==='service-not-allowed')return 'Máy chưa cho dùng nhận giọng nói. iPhone: Cài đặt → Cài đặt chung → Bàn phím → bật Đọc chính tả, rồi mở app bằng Safari. Android: mở app bằng Chrome.';
+  if(code==='audio-capture')return 'Không tìm thấy micro. Kiểm tra micro hoặc tai nghe, rồi bấm 🎤 lại.';
+  if(code==='network')return 'Không kết nối được dịch vụ nhận giọng nói. Kiểm tra mạng và mở app bằng Chrome, Edge hoặc Safari.';
+  if(code==='language-not-supported')return 'Trình duyệt này chưa nhận được tiếng Việt. Mở app bằng Chrome hoặc Safari.';
+  return 'Micro không phản hồi. Đóng ứng dụng khác đang dùng micro (Zoom, Zalo gọi), rồi bấm 🎤 lại.';
+}
+function _jrMicStart(k){
+  if(viewOnlyMode)return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){_jrMicSay(k,'Trình duyệt này không hỗ trợ nói thành chữ (hay gặp khi mở link trong Zalo, Facebook). Mở app bằng Chrome hoặc Safari để dùng.',true);return;}
+  var ua=navigator.userAgent||'',mobile=/Android|iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  _jrMicNote=null;
+  var s=_jrMic={k:k,day:dk(),mobile:mobile,first:true,done:{},parts:null,t0:Date.now(),heard:Date.now(),fails:0};
+  s.tick=setInterval(function(){
+    if(_jrMic!==s){clearInterval(s.tick);return;}
+    var b=_jrMicBox(k),now=Date.now();
+    if(!s.stopping){
+      if(document.hidden||!b||!b.getClientRects().length||dk()!==s.day)_jrMicStop();
+      else if(!s.ready&&now-s.t0>30000){s.err=_jrMicErr('');_jrMicStop();}
+      else if(now-s.heard>JR_MIC_SILENCE){s.quiet=true;_jrMicStop();}
+    }
+    _jrMicPaint();
+  },500);
+  _jrMicListen(s,SR);_jrMicPaint();
+}
+function _jrMicListen(s,SR){
+  var rec=new SR(),began=Date.now(),any=false;s.rec=rec;s.parts=null;s.done={};
+  rec.lang='vi-VN';rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=!s.mobile;
+  function mine(){return _jrMic===s&&s.rec===rec;}
+  rec.onstart=function(){if(!mine())return;s.ready=true;_jrMicPaint();};
+  rec.onresult=function(e){
+    if(!mine())return;
+    any=true;s.ready=true;s.heard=Date.now();s.fails=0;
+    s.parts=_jrParts(e.results,s.mobile);
+    if(!s.mobile)s.parts.forEach(function(p){ // máy tính: câu nào chốt thì ghi ngay
+      if(!p.fin||s.done[p.i])return;
+      s.done[p.i]=true;if(p.conf>0&&p.conf<0.6)s.low=true;_jrMicPut(s,p.t);
+    });
+    _jrMicPaint();
+  };
+  rec.onerror=function(e){
+    if(!mine())return;
+    if(e.error==='no-speech'||e.error==='aborted')return; // im lặng → onend tự nghe tiếp
+    s.err=_jrMicErr(e.error);_jrMicStop();
+  };
+  rec.onend=function(){
+    if(!mine())return;
+    _jrMicFlush(s);
+    if(s.stopping){_jrMicDone(s);return;}
+    if(!any&&Date.now()-began<800&&++s.fails>=4){s.err=_jrMicErr('');_jrMicDone(s);return;}
+    setTimeout(function(){if(mine()&&!s.stopping)_jrMicListen(s,SR);},120);
+    _jrMicPaint();
+  };
+  try{rec.start();}catch(e){s.err=_jrMicErr('');_jrMicDone(s);}
+}
+function _jrMicStop(cb){
+  var s=_jrMic;if(!s){if(cb)cb();return;}
+  if(cb)s.cb=cb;if(s.stopping)return;
+  s.stopping=true;
+  s.kill=setTimeout(function(){if(_jrMic===s){try{s.rec.abort();}catch(e){}_jrMicDone(s);}},2500); // iOS có lúc không báo kết thúc
+  try{s.rec.stop();}catch(e){}
+  _jrMicPaint();
+}
+function _jrMicDone(s){
+  if(_jrMic!==s)return;
+  _jrMicFlush(s);clearInterval(s.tick);clearTimeout(s.kill);_jrMic=null;
+  if(s.err)_jrMicSay(s.k,s.err,true);
+  else if(!s.got)_jrMicSay(s.k,'Chưa nghe được câu nào. Nói gần micro hơn rồi bấm 🎤 thử lại.',true);
+  else _jrMicSay(s.k,(s.quiet?'Im lặng 45 giây nên micro đã tự tắt. ':'')+(s.low?'⚠️ Có chỗ máy nghe chưa chắc, anh/chị đọc lại và sửa giúp.':'✓ Đã ghi thành chữ. Đọc lại một lượt cho đúng ý.')+(s.k==='next'?' Bấm ＋ để thêm việc.':''));
+  if(s.cb)s.cb();
+}
+function _jrMicSync(){ // Nhật ký vừa vẽ lại (đồng bộ đám mây…) khi đang nói → giữ trạng thái và chữ
+  var s=_jrMic;
+  if(s&&s.k==='next'&&s.val){var b=_jrMicBox('next');if(b&&!b.value)b.value=s.val;}
+  _jrMicPaint();
+}
 function renderJournal(){
   var el=document.getElementById('journal');if(!el)return;
   var j=dayJournal();
   var h='<div class="ac-head"><div class="ac-title">📔 Nhật ký hôm nay<span class="ac-date">'+fmtDate(currentDay)+'</span></div></div>';
   h+='<div style="font-size:12.5px;color:#777;line-height:1.55;margin:2px 0 12px">Cuối ngày, dành 3–5 phút nhìn lại: <b>quan sát → phân tích → đúc kết → bài học → hành động lần sau</b>. Việc rút ra ở cuối đưa thẳng sang <b>ngày mai</b>.</div>';
   h+='<div style="background:#E8F5F0;border:1px solid #BFE3D6;border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:12.5px;color:#0E5C46;line-height:1.5">⚡ Số liệu hôm nay: <b>'+escHtml(_jrAutoObs())+'</b> <button data-jr-fillobs="1" style="margin-left:4px;font-size:11px;font-weight:700;color:#1A7A5E;background:#fff;border:1px solid #BFE3D6;border-radius:20px;padding:2px 10px;cursor:pointer">＋ chèn vào Quan sát</button></div>';
+  if(!viewOnlyMode)h+='<div style="font-size:12px;color:#666;line-height:1.55;margin:0 0 12px">🎤 Bấm <b>Nói</b> ở từng mục để ghi bằng giọng nói. Ngắt câu bằng cách nói <b>“dấu chấm”</b>, <b>“dấu phẩy”</b>, <b>“xuống dòng”</b>. Giọng nói do dịch vụ của trình duyệt (Google, Apple…) xử lý; app không lưu ghi âm.</div>';
   JR_FIELDS.forEach(function(f){
     var col=f.c||'#333',bg=f.bg||'var(--card,#fff)',bd=f.bd||'#E0E0E0';
     h+='<div style="margin-bottom:11px">';
-    h+='<div style="font-size:13px;font-weight:700;color:'+col+';margin-bottom:4px">'+f.ic+' '+escHtml(f.lbl)+'</div>';
-    h+='<textarea data-jr-field="'+f.k+'" placeholder="'+escHtml(f.hint)+'" style="width:100%;min-height:56px;resize:vertical;border:1px solid '+bd+';border-radius:10px;padding:9px 11px;font-size:13.5px;font-family:inherit;line-height:1.5;background:'+bg+';color:#222;box-sizing:border-box">'+escHtml(j[f.k]||'')+'</textarea>';
+    h+='<div class="jr-lblrow"><div style="font-size:13px;font-weight:700;color:'+col+'">'+f.ic+' '+escHtml(f.lbl)+'</div>'+_jrMicBtn(f.k,f.lbl)+'</div>';
+    h+='<textarea data-jr-field="'+f.k+'" placeholder="'+escHtml(f.hint)+'" style="width:100%;min-height:56px;resize:vertical;border:1px solid '+bd+';border-radius:10px;padding:9px 11px;font-size:13.5px;font-family:inherit;line-height:1.5;background:'+bg+';color:#222;box-sizing:border-box">'+escHtml(j[f.k]||'')+'</textarea>'+_jrMicLive(f.k);
     h+='</div>';
   });
   h+='<div style="background:#FBF4DD;border:1.5px solid #E2CB82;border-radius:12px;padding:12px 14px;margin-top:6px">';
@@ -8396,7 +8587,7 @@ function renderJournal(){
     h+='<button data-jr-del="'+it.id+'" title="Xoá" style="font-size:13px;color:#C62828;background:none;border:none;cursor:pointer">✕</button>';
     h+='</div>';
   });
-  h+='<div style="display:flex;gap:7px;margin-top:4px"><input data-jr-newinput="1" placeholder="Việc cần làm ngày mai…" style="flex:1;border:1px solid #EAD9A8;border-radius:9px;padding:8px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"><button data-jr-add="1" style="font-size:15px;font-weight:800;color:#fff;background:#C8A84B;border:none;border-radius:9px;padding:0 15px;cursor:pointer">＋</button></div>';
+  h+='<div style="display:flex;gap:7px;margin-top:4px"><input data-jr-newinput="1" placeholder="Việc cần làm ngày mai…" style="flex:1;min-width:0;border:1px solid #EAD9A8;border-radius:9px;padding:8px 10px;font-size:13px;font-family:inherit;box-sizing:border-box">'+_jrMicBtn('next','Việc cần làm ngày mai')+'<button data-jr-add="1" style="font-size:15px;font-weight:800;color:#fff;background:#C8A84B;border:none;border-radius:9px;padding:0 15px;cursor:pointer">＋</button></div>'+_jrMicLive('next');
   h+='</div>';
   h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">';
   h+='<button data-jr-goto="lich168" style="font-size:12px;font-weight:600;color:#0D47A1;background:#E3F2FD;border:1px solid #BBDEFB;border-radius:20px;padding:6px 12px;cursor:pointer">🗓️ Chỉnh khung 168</button>';
@@ -8405,6 +8596,7 @@ function renderJournal(){
   h+=_jrPrinciplesHtml(7,false);
   el.innerHTML=h;
   _jrBind(el);
+  _jrMicSync();
 }
 function _jrCollect(days){
   var o=loadJournal(),wins=[],warns=[],base=new Date(currentDay.getFullYear(),currentDay.getMonth(),currentDay.getDate());
@@ -8429,14 +8621,15 @@ function renderPrinciplesRes(){var el=document.getElementById('principles-res');
 function _jrBind(el){
   if(el._jrBound)return;el._jrBound=true;
   var _saveT=null;
-  function saveAll(){var j=dayJournal();el.querySelectorAll('[data-jr-field]').forEach(function(x){j[x.getAttribute('data-jr-field')]=x.value;});setDayJournal(j);}
+  function saveAll(){_jrSaveFields(el);}
   el.addEventListener('input',function(e){if(!e.target.closest('[data-jr-field]'))return;clearTimeout(_saveT);_saveT=setTimeout(saveAll,450);});
   el.addEventListener('focusout',function(e){if(e.target.closest('[data-jr-field]'))saveAll();});
   el.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest('[data-jr-newinput]')){e.preventDefault();var b=el.querySelector('[data-jr-add]');if(b)b.click();}});
   el.addEventListener('click',function(e){
     var t;
+    if(t=e.target.closest('[data-jr-mic]')){var mk=t.getAttribute('data-jr-mic');if(_jrMic&&_jrMic.k===mk)_jrMicStop();else if(_jrMic)_jrMicStop(function(){_jrMicStart(mk);});else _jrMicStart(mk);return;}
     if(t=e.target.closest('[data-jr-fillobs]')){var ta=el.querySelector('[data-jr-field="obs"]');if(ta){ta.value=(ta.value?ta.value.replace(/\s*$/,'')+'\n':'')+_jrAutoObs();saveAll();ta.focus();}return;}
-    if(t=e.target.closest('[data-jr-add]')){var inp=el.querySelector('[data-jr-newinput]'),v=(inp&&inp.value||'').trim();if(!v){showToast('Nhập việc cần làm');return;}var j=dayJournal();j.next.push({id:'jn'+Date.now().toString(36),text:v,pushed:false});setDayJournal(j);renderJournal();return;}
+    if(t=e.target.closest('[data-jr-add]')){if(_jrMic&&_jrMic.k==='next'){_jrMicStop(function(){_jrMicNote=null;var ab=el.querySelector('[data-jr-add]');if(ab)ab.click();});return;}var inp=el.querySelector('[data-jr-newinput]'),v=(inp&&inp.value||'').trim();if(!v){showToast('Nhập việc cần làm');return;}var j=dayJournal();j.next.push({id:'jn'+Date.now().toString(36),text:v,pushed:false});setDayJournal(j);renderJournal();return;}
     if(t=e.target.closest('[data-jr-del]')){var id=t.getAttribute('data-jr-del'),j2=dayJournal();j2.next=j2.next.filter(function(x){return x.id!==id;});setDayJournal(j2);renderJournal();return;}
     if(t=e.target.closest('[data-jr-push]')){var id3=t.getAttribute('data-jr-push'),j3=dayJournal(),it=null;j3.next.forEach(function(x){if(x.id===id3)it=x;});if(it){var tmr=new Date(currentDay.getFullYear(),currentDay.getMonth(),currentDay.getDate()+1);addActForKey(dkOf(tmr),'sang','📔 '+it.text);it.pushed=true;setDayJournal(j3);renderJournal();showToast('✓ Đã đưa vào việc ngày mai');}return;}
     if(t=e.target.closest('[data-jr-goto]')){var g=t.getAttribute('data-jr-goto'),b=document.querySelector('.stab[data-sub="act:'+g+'"]');if(b)b.click();return;}
