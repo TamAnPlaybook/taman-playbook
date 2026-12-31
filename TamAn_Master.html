@@ -1,4 +1,5 @@
-<!-- VERSION: v7.73-noi-thanh-chu-nhat-ky -->
+<!-- VERSION: v7.74-bat-buoc-sdt-sinh-nhat -->
+<!-- v7.74 — BẮT BUỘC SĐT + SINH NHẬT của ID Gốc: thiếu 1 trong 2 → đăng nhập hiện bảng #ctgate-ov, không bỏ qua được. Hai thông tin này chỉ đồng bộ lên cây của QTV; ngừng chia SĐT cho tuyến trên (bỏ phonebook v7.59). -->
 <!-- v7.73 — NHẬT KÝ: nút 🎤 Nói ở từng mục (Quan sát, Phân tích, Đúc kết, 2 ô Bài học, Việc ngày mai) chuyển giọng nói tiếng Việt thành chữ bằng bộ nhận giọng có sẵn của trình duyệt; app không lưu ghi âm. Module _jrMic*, không cần Rules mới. -->
 <!-- v7.72 — Sơ đồ: bỏ 2 nút + và − trên thanh công cụ. Phóng to / thu nhỏ bằng lăn chuột, chụm 2 ngón, chạm đúp (setupWheelZoom, setupPan) như trước. -->
 <!-- v7.71 — KHOÁ LUẬT CŨ: ID ghi vào 12/2026 mà gắn lên cây từ 23/12/2026 trở đi KHÔNG còn được dùng để giữ/lên cấp theo luật cũ (trước đó có thể ghép với nhánh cũ trước 11/2026 để lên 1★). Vẫn tính bình thường theo luật mới. Xem oldRuleJd(). -->
@@ -2493,6 +2494,27 @@ html.skin-kualalumpur .nmod-title,html.skin-kualalumpur .modal-name{color:var(--
       <button class="btn btn-g" id="requp-next" data-requp="save">&#128190; L&#432;u &amp; ti&#7871;p t&#7909;c</button>
       <button class="requp-later" data-requp="later">&#272;&#7875; sau</button>
     </div>
+  </div>
+</div>
+
+<!-- v7.74 — CỔNG BẮT BUỘC SĐT + SINH NHẬT (không đóng được) -->
+<div class="requp-ov" id="ctgate-ov" style="z-index:100000" role="dialog" aria-modal="true">
+  <div class="requp-card">
+    <div class="requp-hd"><span>&#9888; Bắt buộc cập nhật thông tin</span></div>
+    <div class="requp-body">
+      <div class="requp-desc">Mỗi người tự điền <b>Số điện thoại</b> và <b>Sinh nhật</b> của chính mình. Hai thông tin này chỉ gửi lên cây của <b>quản trị viên</b>.</div>
+      <div id="ctgate-who" style="font-size:13px;color:#333;margin-bottom:10px"></div>
+      <label class="requp-lbl">Số điện thoại *</label>
+      <input class="map-inp" id="ctgate-phone" type="tel" inputmode="tel" placeholder="0901 234 567">
+      <label class="requp-lbl" style="margin-top:10px">Sinh nhật * (năm tùy chọn)</label>
+      <div style="display:flex;gap:6px">
+        <select class="map-inp" id="ctgate-d" aria-label="Ngày sinh"></select>
+        <select class="map-inp" id="ctgate-m" aria-label="Tháng sinh"></select>
+        <select class="map-inp" id="ctgate-y" aria-label="Năm sinh"></select>
+      </div>
+      <div id="ctgate-err" style="color:#E53935;font-size:13px;margin-top:8px"></div>
+    </div>
+    <div class="requp-foot"><button class="btn btn-g" type="button" onclick="ctGateSave()">&#128190; Lưu &amp; vào app</button></div>
   </div>
 </div>
 
@@ -5482,15 +5504,6 @@ function wnFinish(){
 var _requpQueue=[],_requpIdx=0,_requpSkipped=false;
 function _requpHasClub(l){return !!(l&&(l.clubName||l.lat!=null||l.address));} // có CLB chính đáng kể
 var REQUIRED_UPDATES=[
-  { id:'root-phone', // v7.58
-    title:'📱 Bổ sung Số điện thoại cho ID Gốc',
-    desc:'Số điện thoại của ID Gốc (chính bạn) nay là thông tin <b>bắt buộc</b>. Số này tự cập nhật lên cây hệ thống của tuyến trên theo <b>Mã ID</b>, để tuyến trên liên lạc hỗ trợ bạn khi cần. Các thông tin khác của bạn giữ nguyên.',
-    need:function(){if(dreamMode)return false;var r=_findRootNode();return !!r&&String(r.phone||'').replace(/\D/g,'').length<9;},
-    html:function(){var r=_findRootNode()||{};return '<div style="font-size:13px;color:#333;margin-bottom:10px">ID Gốc: <b>'+escHtml(r.name||'')+'</b>'+(r.idCode?' · Mã ID '+escHtml(r.idCode):'')+'</div><label class="requp-lbl">Số điện thoại</label><input class="map-inp" id="requp-phone" type="tel" inputmode="tel" placeholder="0901 234 567" value="'+escHtml(r.phone||'')+'">';},
-    save:function(){var v=((document.getElementById('requp-phone')||{}).value||'').trim(),d=v.replace(/\D/g,'');
-      if(d.length<9||d.length>15){showToast('⚠ Số điện thoại cần 9–15 chữ số');return false;}
-      var r=_findRootNode();if(!r){showToast('⚠ Chưa có ID Gốc');return false;}
-      r.phone=v;saveTree2();try{syncTreeToMembers(false);}catch(e){}return true;} },
   { id:'club-branchhead',
     title:'🔗 Chọn "đầu nhánh liên hệ" cho câu lạc bộ của bạn',
     desc:'Bản nâng cấp mới yêu cầu mỗi CLB phải chọn <b>đầu nhánh liên hệ</b> (thay cho số điện thoại) để bảo mật. Hãy chọn đầu nhánh của bạn để tiếp tục.',
@@ -5556,7 +5569,39 @@ async function startOnboarding(){
   try{var t=await fsGet('tree');if(t&&t.nodes){treeNodes=t.nodes;nmSet('tree_v2',JSON.stringify(treeNodes));}}catch(e){}
   try{var n=await fsGet('nangdong');if(n&&n.m)nmSet('nangdong',JSON.stringify(n));}catch(e){}
   _prefs.loginCount=(parseInt(_prefs.loginCount,10)||0)+1;try{savePrefs();}catch(e){}
-  checkWelcome(function(){ checkRootGate(function(){ checkTutorial(function(){ checkWhatsNew(); }); }); });
+  checkContactGate(function(){ checkWelcome(function(){ checkRootGate(function(){ checkTutorial(function(){ checkWhatsNew(); }); }); }); });
+}
+// v7.74 — CỔNG BẮT BUỘC: SĐT + Sinh nhật của ID Gốc (chính chủ tài khoản). Không có nút bỏ qua.
+//   Chưa có ID Gốc → để checkRootGate lo (form ID Gốc cũng bắt buộc 2 ô này).
+var _ctGateNext=null;
+function _ctPhoneOk(p){var d=String(p||'').replace(/\D/g,'');return d.length>=9&&d.length<=15;}
+function _ctMissing(r){return !!r&&(!_ctPhoneOk(r.phone)||!parseBirthday(r.birthday));}
+function checkContactGate(next){
+  next=next||function(){};
+  var r=_findRootNode();
+  if(!fbUser||viewOnlyMode||dreamMode||!_ctMissing(r)){next();return;}
+  _ctGateNext=next;
+  var b=parseBirthday(r.birthday);
+  document.getElementById('ctgate-who').innerHTML='ID Gốc: <b>'+escHtml(r.name||'')+'</b>'+(r.idCode?' · Mã ID '+escHtml(r.idCode):'');
+  document.getElementById('ctgate-phone').value=r.phone||'';
+  document.getElementById('ctgate-d').innerHTML=_dpDayOpts(b?b.d:'');
+  document.getElementById('ctgate-m').innerHTML=_dpMonthOpts(b?b.m:'');
+  document.getElementById('ctgate-y').innerHTML=_dpBirthYearOpts((b&&b.y)?b.y:'');
+  document.getElementById('ctgate-err').textContent='';
+  document.getElementById('ctgate-ov').classList.add('open');
+}
+function ctGateSave(){
+  var v=function(id){return String((document.getElementById(id)||{}).value||'').trim();};
+  var err=function(t){document.getElementById('ctgate-err').textContent=t;};
+  var phone=v('ctgate-phone'),d=v('ctgate-d'),mo=v('ctgate-m'),y=v('ctgate-y');
+  if(!_ctPhoneOk(phone)){err('⚠ Số điện thoại cần 9–15 chữ số.');return;}
+  if(!d||!mo){err('⚠ Hãy chọn Ngày và Tháng sinh (Năm tùy chọn).');return;}
+  var r=_findRootNode();if(!r){err('⚠ Chưa tải được ID Gốc, hãy tải lại trang.');return;}
+  r.phone=phone;r.birthday=d+'/'+mo+(y?('/'+y):'');
+  saveTree2();try{syncTreeToMembers(false);}catch(e){}
+  document.getElementById('ctgate-ov').classList.remove('open');
+  showToast('✅ Đã lưu Số điện thoại và Sinh nhật');
+  var cb=_ctGateNext;_ctGateNext=null;if(cb)cb();
 }
 // 1) Popup chào mừng — hiện 1 lần/tài khoản; bấm "Bắt đầu" → mở luôn bảng nhập ID Gốc
 function checkWelcome(next){
@@ -5725,7 +5770,6 @@ function enterAppFirebase(user){
   startBanner();loadBannerCloud(); // v6.5 — banner chạy chữ (động lực mặc định + thông báo/chúc mừng QTV)
   trackInit();trackEvent('tree'); // v6.13 — bật lớp theo dõi hành vi (Analytics) + tab mặc định
   startOnboarding(); // v7 — Chào mừng → BẮT BUỘC ID Gốc → Tutorial → "Có gì mới" → cổng cập nhật thông tin
-  setTimeout(function(){try{pbPullUpline(false);}catch(e){}},25000); // v7.59 — nhận SĐT tuyến dưới (chỉ tuyến trên được đọc)
 }
 function applyBranchFeatureUI(){
   // QTV LUÔN thấy cả 2 nút; thành viên theo cấu hình QTV chính
@@ -5858,7 +5902,7 @@ function loadBranchFeature(){
     branchImportEnabled=!(reg&&reg.branchImportEnabled===false);
     startModuleCfg=(reg&&reg.startModule&&_isStartModuleValid(reg.startModule))?reg.startModule:'tree'; // v6.80
     applyBranchFeatureUI();
-    if(isBranchAdmin&&!viewOnlyMode)setTimeout(function(){try{pbSyncQtv(false);}catch(e){}},40000); // v7.59 — QTV dựng danh bạ SĐT tuyến trên (≤ 6 giờ/lần)
+    if(isBranchAdmin&&!viewOnlyMode)setTimeout(function(){try{pbSyncQtv(false);}catch(e){}},40000); // v7.74 — QTV tự nhận SĐT + Sinh nhật (≤ 6 giờ/lần)
     applyStartModule(); // v6.80 — mở module QTV đã đặt (nếu khác Sơ đồ)
   }).catch(function(){applyBranchFeatureUI();});
 }
@@ -8901,113 +8945,55 @@ function applyDownlineDiscToTree(list){
   return cnt+bcnt+pcnt;
 }
 // ================================================================
-// v7.59 — DANH BẠ SĐT ID GỐC: CHỈ TUYẾN TRÊN (trực hệ parentId + phả hệ f1of) VÀ QTV ĐỌC ĐƯỢC
-//   • SĐT nằm trong cây riêng của từng tài khoản (users/{uid}/data/tree — Rules: chỉ chủ + QTV đọc).
-//   • QTV (cây hệ thống) đọc SĐT ID Gốc từng tài khoản, tính các TÀI KHOẢN tuyến trên của người đó trên cây hệ thống
-//     (đi ngược cả nhánh đặt cây lẫn tuyến bảo trợ, gộp ID 2+ theo người), ghi phonebook/{uid}={c,n,phone,readers:[uid…]}.
-//   • Firestore Rules (FIRESTORE_RULES, mục phonebook): chỉ QTV ghi; chỉ QTV + uid có trong readers đọc.
-//   • Mỗi tài khoản đọc phonebook where readers array-contains uid của mình → điền SĐT vào đúng ID theo MÃ ID.
-//   • Chưa publish Rules mới → ghi/đọc bị từ chối → không ai thấy gì thêm (an toàn), QTV được nhắc cập nhật Rules.
+// v7.74 — SĐT + SINH NHẬT ID GỐC: CHỈ đồng bộ lên cây của QTV (khớp theo MÃ ID). Tuyến trên không nhận.
+//   Đồng thời xoá danh bạ chia sẻ 'phonebook' của v7.59.
 // ================================================================
 function _pbNorm(s){return noAccent(String(s||'').trim()).toLowerCase();}
-function _pbPhoneOk(p){var d=String(p||'').replace(/\D/g,'');return d.length>=9&&d.length<=15;}
-// THUẦN (test được): accts=[{uid,code,name,phone}], nodes = cây hệ thống → {uid:{uid,c,n,phone,readers:[uid…]}}
-function pbBuildDocs(accts,nodes){
-  nodes=nodes||[];
-  var byId={},byName={},uidByCode={},out={};
-  nodes.forEach(function(n){if(!n)return;byId[n.id]=n;if(n.name&&!byName[n.name])byName[n.name]=n;});
-  (accts||[]).forEach(function(a){var c=a&&_pbNorm(a.code);if(c&&!uidByCode[c])uidByCode[c]=a.uid;});
-  function nodeByCode(c){c=_pbNorm(c);if(!c)return null;for(var i=0;i<nodes.length;i++)if(nodes[i]&&_pbNorm(nodes[i].idCode)===c)return nodes[i];return null;}
-  function ownerNode(n){var cur=n,seen={};for(var k=0;k<6&&cur&&cur.mainId&&!seen[cur.id];k++){seen[cur.id]=1;var nx=byId[cur.mainId];if(!nx)break;cur=nx;}return cur||n;}
-  function uidOf(n){if(!n)return '';var u=uidByCode[_pbNorm(n.idCode)];if(u)return u;var o=ownerNode(n);return (o&&o!==n)?(uidByCode[_pbNorm(o.idCode)]||''):'';}
-  (accts||[]).forEach(function(a){
-    if(!a||!a.uid||!_pbPhoneOk(a.phone))return;
-    var me=nodeByCode(a.code);if(!me)return; // chưa có trên cây hệ thống (thiếu / sai Mã ID) → không ai được đọc
-    var meOwner=ownerNode(me),readers={},seen={},g=0;
-    var q=nodes.filter(function(n){return n&&ownerNode(n)===meOwner;}); // mọi ID của cùng 1 người
-    while(q.length&&g<20000){
-      var cur=q.shift();g++;if(!cur||seen[cur.id])continue;seen[cur.id]=1;
-      if(ownerNode(cur)!==meOwner){var u=uidOf(cur);if(u&&u!==a.uid)readers[u]=1;}
-      if(cur.parentId&&byId[cur.parentId])q.push(byId[cur.parentId]);  // trực hệ (nhánh đặt cây)
-      if(cur.f1of&&byName[cur.f1of])q.push(byName[cur.f1of]);           // phả hệ (bảo trợ)
-    }
-    out[a.uid]={uid:a.uid,c:String(a.code||'').trim(),n:a.name||'',phone:String(a.phone).trim(),readers:Object.keys(readers).sort()};
-  });
-  return out;
-}
 var _pbSyncing=false;
 async function pbSyncQtv(force,_t){ // _t: chỉ dùng khi kiểm thử {m,accts,getTree,nodes,meUid}
   if(_pbSyncing)return null;
   if(!_t&&(!isBranchAdmin||viewOnlyMode||!fbDb||!fbUser))return null;
-  if(!force&&!_t){var last=+(acctGet('pbsync_at')||0);if(Date.now()-last<6*3600e3)return null;}
+  if(!force&&!_t){var last=+(acctGet('ctsync_at')||0);if(Date.now()-last<6*3600e3)return null;}
   _pbSyncing=true;
   try{
-    var m=(_t&&_t.m)||await import(FB_STORE);
     var meUid=(_t&&_t.meUid)||fbUser.uid;
     var accts=(_t&&_t.accts)||await fetchAccounts();
     var getT=(_t&&_t.getTree)||function(uid){return fsGetUser(uid,'tree');};
-    var failed={};
     var list=await Promise.all(accts.map(function(a){
-      var p=(a.uid===meUid&&!_t)?Promise.resolve({nodes:_realTreeNodes()}):getT(a.uid);
-      return Promise.resolve(p).then(function(t){
+      if(a.uid===meUid)return Promise.resolve(null);
+      return Promise.resolve(getT(a.uid)).then(function(t){
         var r=((t&&t.nodes)||[]).find(function(n){return n&&!n.parentId;});
-        return r?{uid:a.uid,code:r.idCode||'',name:r.name||'',phone:r.phone||''}:null;
-      },function(){failed[a.uid]=1;return null;});
+        return r?{uid:a.uid,acctName:a.name||'',email:a.email||'',code:r.idCode||'',phone:r.phone||'',birthday:String(r.birthday||'').trim()}:null;
+      },function(){return null;});
     }));
-    list=list.filter(Boolean);
-    var sys=(_t&&_t.nodes)||_realTreeNodes(); // cây hệ thống = cây thật của QTV (kể cả khi đang mở Cây mơ ước)
-    var want=pbBuildDocs(list,sys);
-    // Cây hệ thống của QTV cũng nhận SĐT (giống DISC / Sinh nhật) — chỉ khi khớp Mã ID
-    var sysRoot=sys.find(function(n){return n&&!n.parentId;}),qc=0;
-    list.forEach(function(x){if(!_pbPhoneOk(x.phone))return;var c=_pbNorm(x.code);if(!c)return;
+    var sys=(_t&&_t.nodes)||_realTreeNodes(); // cây thật của QTV (kể cả khi đang mở Cây mơ ước)
+    var sysRoot=sys.find(function(n){return n&&!n.parentId;}),pc=0,bnotes=[];
+    list.forEach(function(x){
+      if(!x)return;var c=_pbNorm(x.code);if(!c)return;
       var n=sys.find(function(t){return t&&_pbNorm(t.idCode)===c;});if(!n||(sysRoot&&n.id===sysRoot.id))return;
-      if(String(n.phone||'').trim()!==String(x.phone).trim()){n.phone=String(x.phone).trim();qc++;}});
-    if(qc&&!_t){if(dreamMode&&_dreamSaved){nmSet('tree_v2',JSON.stringify(sys));if(fbDb&&fbUser)fsSet('tree',{nodes:sys}).catch(function(){});}else saveTree2();}
-    var have={},snap=await m.getDocs(m.collection(fbDb,'phonebook'));
-    snap.forEach(function(d){have[d.id]=d.data()||{};});
-    var w=0,del=0,now=new Date().toISOString();
-    for(var uid in want){
-      var x=want[uid],h=have[uid];
-      if(h&&h.phone===x.phone&&h.c===x.c&&h.n===x.n&&JSON.stringify((h.readers||[]).slice().sort())===JSON.stringify(x.readers))continue;
-      x.at=now;await m.setDoc(m.doc(fbDb,'phonebook',uid),x);w++;
+      if(_ctPhoneOk(x.phone)&&String(n.phone||'').trim()!==String(x.phone).trim()){n.phone=String(x.phone).trim();pc++;}
+      var old=String(n.birthday||'').trim();
+      if(parseBirthday(x.birthday)&&old!==x.birthday){n.birthday=x.birthday;
+        bnotes.push({node:n.name||n.id,idCode:n.idCode||'',birthday:x.birthday,prev:old,acctName:x.acctName,acctEmail:x.email,uid:x.uid});}
+    });
+    if((pc||bnotes.length)&&!_t){
+      if(dreamMode&&_dreamSaved){nmSet('tree_v2',JSON.stringify(sys));if(fbDb&&fbUser)fsSet('tree',{nodes:sys}).catch(function(){});}
+      else{saveTree2();try{var pg=document.getElementById('page-tree');if(pg&&pg.classList.contains('on')){if(currentTreeMode==='binary')renderTree();else renderStarChart();}}catch(e){}}
+      try{_pushBdayInbox(bnotes);}catch(e){}
     }
-    for(var uid2 in have){ // gỡ khi người đó xoá SĐT / không còn trên cây hệ thống (KHÔNG gỡ khi chỉ là đọc lỗi)
-      if(want[uid2]||failed[uid2])continue;
-      await m.deleteDoc(m.doc(fbDb,'phonebook',uid2));del++;
-    }
-    if(!_t)acctSet('pbsync_at',String(Date.now()));
-    if(force&&!_t)showToast('📒 Danh bạ tuyến trên: '+Object.keys(want).length+' người có SĐT · cập nhật '+w+(del?' · gỡ '+del:'')+(qc?' · cây hệ thống +'+qc+' SĐT':''));
-    return {want:want,written:w,deleted:del,sysPhones:qc};
+    try{ // gỡ SĐT đã chia cho tuyến trên
+      var m=(_t&&_t.m)||await import(FB_STORE);
+      var snap=await m.getDocs(m.collection(fbDb,'phonebook')),ids=[];
+      snap.forEach(function(d){ids.push(d.id);});
+      for(var i=0;i<ids.length;i++)await m.deleteDoc(m.doc(fbDb,'phonebook',ids[i]));
+    }catch(e){}
+    if(!_t)acctSet('ctsync_at',String(Date.now()));
+    if(force&&!_t)showToast('📇 Đã đồng bộ lên cây của bạn: '+pc+' SĐT · '+bnotes.length+' sinh nhật');
+    return {phones:pc,birthdays:bnotes.length};
   }catch(e){
-    if(!_t&&/permission/i.test(String((e&&e.code)||e)))showToast('📒 Danh bạ SĐT tuyến trên chưa chạy: QTV chính cần cập nhật Firestore Rules (Quản trị → 🔧 Firestore Rules nâng cao → Copy → Publish).');
+    if(!_t&&force)showToast('⚠ Chưa đồng bộ được — kiểm tra mạng rồi thử lại.');
     return null;
   }finally{_pbSyncing=false;}
-}
-var _pbPulling=false;
-async function pbPullUpline(force,_t){ // _t: chỉ dùng khi kiểm thử {m,uid}
-  if(_pbPulling)return 0;
-  if(!_t&&(!fbDb||!fbUser||viewOnlyMode))return 0;
-  if(!force&&!_t){var last=+(acctGet('pbpull_at')||0);if(Date.now()-last<30*60e3)return 0;}
-  _pbPulling=true;
-  try{
-    var m=(_t&&_t.m)||await import(FB_STORE),uid=(_t&&_t.uid)||fbUser.uid;
-    var snap=await m.getDocs(m.query(m.collection(fbDb,'phonebook'),m.where('readers','array-contains',uid)));
-    if(viewOnlyMode)return 0;
-    var nodes=_realTreeNodes(),root=nodes.find(function(n){return n&&!n.parentId;}),cnt=0;
-    snap.forEach(function(d){
-      var x=d.data()||{};if(!_pbPhoneOk(x.phone))return;var c=_pbNorm(x.c);if(!c)return;
-      var n=nodes.find(function(t){return t&&_pbNorm(t.idCode)===c;});if(!n||(root&&n.id===root.id))return; // không ghi đè ID Gốc của chính mình
-      if(String(n.phone||'').trim()!==String(x.phone).trim()){n.phone=String(x.phone).trim();cnt++;}
-    });
-    if(!_t)acctSet('pbpull_at',String(Date.now()));
-    if(cnt){
-      if(dreamMode&&_dreamSaved){nmSet('tree_v2',JSON.stringify(nodes));if(fbDb&&fbUser)fsSet('tree',{nodes:nodes}).catch(function(){});}
-      else{saveTree2();try{syncTreeToMembers(false);}catch(e){}
-        try{var pg=document.getElementById('page-tree');if(pg&&pg.classList.contains('on')){if(currentTreeMode==='binary')renderTree();else renderStarChart();}}catch(e){}}
-      showToast('📱 '+cnt+' số điện thoại tuyến dưới vừa cập nhật lên cây của bạn');
-    }
-    return cnt;
-  }catch(e){return 0;}finally{_pbPulling=false;}
 }
 // v6.63 — đẩy thông báo "hoàn thành đo DISC" vào hộp thư QTV (dùng chung badge với ID mới)
 function _pushDiscInbox(notes){
@@ -13005,7 +12991,7 @@ function buildNodeForm(node,addOpts){
   h+='<input id="nf-f1of-filter" class="sel-filter" style="width:160px;margin-bottom:4px" placeholder="\uD83D\uDD0D G\u00f5 t\u00ecm t\u00ean...">';
   h+='<select id="nf-f1of-sel" class="nmod-inp" style="width:160px"><option value="">\u2014 Ch\u1ecdn \u2014</option>'+tnOpts+'</select>';
   h+='<input id="nf-f1of" class="nmod-inp" style="width:160px" value="'+escHtml(defF1)+'" placeholder="Ho\u1eb7c nh\u1eadp t\u00ean..."></div></div>';
-  h+='<div class="nmod-row"><div class="nmod-lbl">S\u0110T'+((_isRoot&&!dreamMode)?' <span style="color:#E53935">*</span><div style="font-size:11px;color:#AAA">Bắt buộc với ID Gốc — tự cập nhật lên cây hệ thống tuyến trên theo Mã ID</div>':'')+'</div>'; // v7.58
+  h+='<div class="nmod-row"><div class="nmod-lbl">S\u0110T'+((_isRoot&&!dreamMode)?' <span style="color:#E53935">*</span><div style="font-size:11px;color:#AAA">Bắt buộc với ID Gốc — chỉ gửi lên cây của quản trị viên</div>':'')+'</div>'; // v7.58
   h+='<input id="nf-phone" class="nmod-inp" type="tel" inputmode="tel" style="width:140px" value="'+escHtml(v.phone||'')+'" placeholder="0901..."></div>';
   if(_isRoot){
     h+='<div class="nmod-row"><div class="nmod-lbl">DISC <span style="color:#E53935">*</span><div style="font-size:11px;color:#AAA">Bấm "Đo DISC" để làm bài (không gõ tay) — hoàn thành trong 3 lần đăng nhập đầu</div></div>';
@@ -14179,9 +14165,9 @@ var FIRESTORE_RULES="rules_version = '2';\n"+
 "      allow write, delete: if isAdmin();\n"+
 "    }\n"+
 "    // v7.17 — Hồ sơ khách MagnoSeek users/{uid}/mgkh/{khId}: dùng luật users/** ở trên (chủ + QTV đọc, chủ ghi)\n"+
-"    // v7.59 — Danh bạ SĐT ID Gốc: CHỈ QTV ghi; CHỈ QTV + tài khoản tuyến trên (uid có trong readers) đọc\n"+
+"    // v7.74 — Danh bạ SĐT cũ: đã ngừng dùng, chỉ QTV đọc / xoá\n"+
 "    match /phonebook/{uid} {\n"+
-"      allow read: if isAdmin() || (request.auth != null && request.auth.uid in resource.data.readers);\n"+
+"      allow read: if isAdmin();\n"+
 "      allow write, delete: if isAdmin();\n"+
 "    }\n"+
 "    match /appConfig/registration {\n"+
@@ -14529,8 +14515,8 @@ function renderAdminPage(){
         h+='<button class="btn btn-d btn-sm" id="btn-copy-rules" style="margin-top:8px">📋 Copy Rules (mới nhất)</button></div></details>';
         // v6.40 — danh sách tài khoản đã GỘP vào box "Đang online & Tài khoản đã đăng ký" phía trên
       }
-      // v7.59 — Danh bạ SĐT chỉ tuyến trên đọc
-      h+='<div class="adm-box"><div class="adm-title">📒 Danh bạ SĐT tuyến trên</div><div style="font-size:13px;color:#666;line-height:1.7;margin-bottom:10px">Số điện thoại ID Gốc của mỗi người chỉ <b>tuyến trên</b> (trực hệ + phả hệ, tính theo cây hệ thống của QTV) và QTV đọc được. App tự đồng bộ khi QTV đăng nhập (tối đa 6 giờ/lần). Cần <b>Firestore Rules</b> bản mới có mục <code>phonebook</code> (QTV chính: 🔧 Firestore Rules nâng cao → Copy → Publish).</div><button class="btn btn-g btn-sm" id="btn-pb-sync">🔄 Đồng bộ danh bạ ngay</button><div style="font-size:12px;color:#888;margin-top:6px">Lần gần nhất trên máy này: '+(function(){var t=+(acctGet('pbsync_at')||0);return t?fmtDT(new Date(t).toISOString()):'chưa chạy';})()+'</div></div>';
+      // v7.74 — SĐT + Sinh nhật chỉ về cây QTV
+      h+='<div class="adm-box"><div class="adm-title">📇 SĐT &amp; Sinh nhật toàn đội</div><div style="font-size:13px;color:#666;line-height:1.7;margin-bottom:10px">Số điện thoại và sinh nhật ID Gốc mỗi người tự điền được đưa lên <b>cây của quản trị viên</b> theo Mã ID, không chia cho ai khác. App tự đồng bộ khi QTV đăng nhập (tối đa 6 giờ/lần).</div><button class="btn btn-g btn-sm" id="btn-pb-sync">🔄 Đồng bộ ngay</button><div style="font-size:12px;color:#888;margin-top:6px">Lần gần nhất trên máy này: '+(function(){var t=+(acctGet('ctsync_at')||0);return t?fmtDT(new Date(t).toISOString()):'chưa chạy';})()+'</div></div>';
       h+='<div class="adm-box"><div class="adm-title">🌿 Chức năng Xuất nhánh (tách nhánh)</div>';
       h+='<div style="font-size:13px;color:#666;line-height:1.7;margin-bottom:10px">Cho phép xuất 1 nhánh ra file để chuyển sang tài khoản khác. <b>Tắt</b> = ẩn nút "Xuất nhánh" trên trang <b>thành viên</b> (quản trị viên luôn dùng được).</div>';
       if(isMainAdmin){
@@ -16143,7 +16129,7 @@ document.addEventListener('click',function(e){
 
   // Copy Firestore Rules
   if(e.target.id==='btn-copy-rules'){copyText(FIRESTORE_RULES);return;}
-  if(e.target.id==='btn-pb-sync'){showToast('⏳ Đang đồng bộ danh bạ SĐT tuyến trên…');rdCacheClear();pbSyncQtv(true);return;} // v7.59
+  if(e.target.id==='btn-pb-sync'){showToast('⏳ Đang đồng bộ SĐT và sinh nhật…');rdCacheClear();pbSyncQtv(true);return;} // v7.59
 
   // Focus nhánh (pill)
   t=e.target.closest('[data-hidelk]'); // v7.40 — ẩn nhánh F1 khỏi hàng tiếp cận nhanh
